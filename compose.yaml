@@ -1,0 +1,139 @@
+name: minha-escolinha
+services:
+  school-core:
+    build:
+      context: .
+      dockerfile: docker/service.Dockerfile
+      args:
+        SERVICE: school-core
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://school-core-db:5432/core
+      SPRING_DATASOURCE_USERNAME: core
+      CORE_BOOTSTRAP_EMAIL: ${CORE_BOOTSTRAP_EMAIL:-}
+      CORE_BOOTSTRAP_PASSWORD: ${CORE_BOOTSTRAP_PASSWORD:-}
+      SPRING_DATASOURCE_PASSWORD: ${CORE_DB_PASSWORD:-local-core}
+    depends_on:
+      school-core-db:
+        condition: service_healthy
+
+  school-core-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: core
+      POSTGRES_USER: core
+      POSTGRES_PASSWORD: ${CORE_DB_PASSWORD:-local-core}
+    volumes:
+      - school-core-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U core -d core"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  communication:
+    build:
+      context: .
+      dockerfile: docker/service.Dockerfile
+      args:
+        SERVICE: communication
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://communication-db:5432/communication
+      SPRING_DATASOURCE_USERNAME: communication
+      SPRING_DATASOURCE_PASSWORD: ${COMMUNICATION_DB_PASSWORD:-local-communication}
+    depends_on:
+      communication-db:
+        condition: service_healthy
+
+  communication-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: communication
+      POSTGRES_USER: communication
+      POSTGRES_PASSWORD: ${COMMUNICATION_DB_PASSWORD:-local-communication}
+    volumes:
+      - communication-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U communication -d communication"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  digital-agenda:
+    build:
+      context: .
+      dockerfile: docker/service.Dockerfile
+      args:
+        SERVICE: digital-agenda
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://digital-agenda-db:5432/agenda
+      SPRING_DATASOURCE_USERNAME: agenda
+      SPRING_DATASOURCE_PASSWORD: ${AGENDA_DB_PASSWORD:-local-agenda}
+    depends_on:
+      digital-agenda-db:
+        condition: service_healthy
+
+  digital-agenda-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: agenda
+      POSTGRES_USER: agenda
+      POSTGRES_PASSWORD: ${AGENDA_DB_PASSWORD:-local-agenda}
+    volumes:
+      - digital-agenda-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agenda -d agenda"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  billing:
+    build:
+      context: .
+      dockerfile: docker/service.Dockerfile
+      args:
+        SERVICE: billing
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://billing-db:5432/billing
+      SPRING_DATASOURCE_USERNAME: billing
+      SPRING_DATASOURCE_PASSWORD: ${BILLING_DB_PASSWORD:-local-billing}
+    depends_on:
+      billing-db:
+        condition: service_healthy
+
+  billing-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: billing
+      POSTGRES_USER: billing
+      POSTGRES_PASSWORD: ${BILLING_DB_PASSWORD:-local-billing}
+    volumes:
+      - billing-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U billing -d billing"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  school-web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      args:
+        APP: school
+    ports:
+      - "3000:80"
+
+  platform-admin:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      args:
+        APP: platform-admin
+    ports:
+      - "127.0.0.1:3001:80"
+
+volumes:
+  school-core-data:
+  communication-data:
+  digital-agenda-data:
+  billing-data:

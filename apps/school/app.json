@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Minha Escolinha",
+    "slug": "minha-escolinha",
+    "scheme": "minha-escolinha",
+    "plugins": [
+      "expo-router"
+    ],
+    "ios": {
+      "bundleIdentifier": "com.minhaescolinha.app"
+    },
+    "android": {
+      "package": "com.minhaescolinha.app"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+package com.minhaescolinha.core.application.services;
+
+import com.minhaescolinha.core.application.repositories.SchoolRepository;
+import com.minhaescolinha.core.domain.Actor;
+import com.minhaescolinha.core.domain.ContactDetails;
+import com.minhaescolinha.core.domain.CoreFailure;
+import com.minhaescolinha.core.domain.School;
+import java.time.DateTimeException;
+import java.time.ZoneId;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import org.springframework.transaction.annotation.Transactional;
+
+public class SchoolService {
+    private final SchoolRepository schools;
+    private final SchoolAccess access;
+
+    public SchoolService(SchoolRepository schools, SchoolAccess access) {
+        this.schools = schools;
+        this.access = access;
+    }
+
+    public List<School> list(Actor actor) {
+        return actor.platformAdmin() ? schools.list() : schools.listAdministeredBy(actor.id());
+    }
+
+    public School get(Actor actor, UUID id) {
+        return access.read(actor, id);
+    }
+
+    @Transactional
+    public School create(Actor actor, Input input) {
+        SchoolAccess.requirePlatformAdmin(actor);
+        School school = input.toSchool(UUID.randomUUID());
+        schools.insert(school);
+        return school;
+    }
+
+    @Transactional
+    public School update(Actor actor, UUID id, Input input) {
+        School existing = access.lockForWrite(actor, id);
+        if (input.active() != existing.active()) SchoolAccess.requirePlatformAdmin(actor);
+        School updated = input.toSchool(id);
+        schools.update(updated);
+        return updated;
+    }
+
+    @Transactional
+    public void deactivate(Actor actor, UUID id) {
+        SchoolAccess.requirePlatformAdmin(actor);
+        School school = access.lockForWrite(actor, id);
+        schools.update(new School(id, school.name(), school.slug(), school.timezone(), school.locale(),
+            school.email(), school.phone(), school.cnpj(), false));
+    }
+
+    public record Input(String name, String slug, String timezone, String locale, Optional<String> email,
+                        Optional<String> phone, Optional<String> cnpj, boolean active) {
+        private School toSchool(UUID id) {
+            try {
+                ZoneId.of(timezone);
+            } catch (DateTimeException exception) {
+                throw CoreFailure.invalid("Use a valid time zone such as America/Sao_Paulo");
+            }
+            return new School(id, name.strip(), slug, timezone, locale.strip(),
+                email.map(ContactDetails::normalizeEmail), ContactDetails.normalizePhone(phone), cnpj, active);
+        }
+    }
+}

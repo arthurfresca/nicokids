@@ -1,0 +1,72 @@
+package com.minhaescolinha.core.infrastructure.persistence;
+
+import static com.minhaescolinha.core.infrastructure.persistence.generated.Tables.MEMBERSHIPS;
+import static com.minhaescolinha.core.infrastructure.persistence.generated.Tables.SCHOOLS;
+import static org.jooq.impl.DSL.exists;
+import static org.jooq.impl.DSL.selectOne;
+
+import com.minhaescolinha.core.application.repositories.SchoolRepository;
+import com.minhaescolinha.core.domain.School;
+import com.minhaescolinha.core.domain.SchoolRole;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import org.jooq.DSLContext;
+import org.jooq.Record;
+import org.springframework.stereotype.Repository;
+
+@Repository
+class JooqSchools implements SchoolRepository {
+    private final DSLContext db;
+
+    JooqSchools(DSLContext db) {
+        this.db = db;
+    }
+
+    @Override
+    public List<School> list() {
+        return db.selectFrom(SCHOOLS).orderBy(SCHOOLS.NAME, SCHOOLS.ID).fetch(JooqSchools::toDomain);
+    }
+
+    @Override
+    public List<School> listAdministeredBy(UUID userId) {
+        return db.selectFrom(SCHOOLS)
+            .where(SCHOOLS.ACTIVE.isTrue(), exists(selectOne().from(MEMBERSHIPS)
+                .where(MEMBERSHIPS.SCHOOL_ID.eq(SCHOOLS.ID), MEMBERSHIPS.USER_ID.eq(userId),
+                    MEMBERSHIPS.ROLE.eq(SchoolRole.SCHOOL_ADMIN.name()), MEMBERSHIPS.REVOKED_AT.isNull())))
+            .orderBy(SCHOOLS.NAME, SCHOOLS.ID)
+            .fetch(JooqSchools::toDomain);
+    }
+
+    @Override
+    public Optional<School> find(UUID id) {
+        return db.selectFrom(SCHOOLS).where(SCHOOLS.ID.eq(id)).fetchOptional(JooqSchools::toDomain);
+    }
+
+    @Override
+    public Optional<School> findForUpdate(UUID id) {
+        return db.selectFrom(SCHOOLS).where(SCHOOLS.ID.eq(id)).forUpdate().fetchOptional(JooqSchools::toDomain);
+    }
+
+    @Override
+    public void insert(School school) {
+        db.insertInto(SCHOOLS, SCHOOLS.ID, SCHOOLS.NAME, SCHOOLS.SLUG, SCHOOLS.TIMEZONE,
+                SCHOOLS.LOCALE, SCHOOLS.EMAIL, SCHOOLS.PHONE, SCHOOLS.CNPJ, SCHOOLS.ACTIVE)
+            .values(school.id(), school.name(), school.slug(), school.timezone(), school.locale(),
+                school.email().orElse(null), school.phone().orElse(null), school.cnpj().orElse(null), school.active()).execute();
+    }
+
+    @Override
+    public void update(School school) {
+        db.update(SCHOOLS)
+            .set(SCHOOLS.NAME, school.name()).set(SCHOOLS.SLUG, school.slug()).set(SCHOOLS.TIMEZONE, school.timezone())
+            .set(SCHOOLS.LOCALE, school.locale()).set(SCHOOLS.EMAIL, school.email().orElse(null)).set(SCHOOLS.PHONE, school.phone().orElse(null))
+            .set(SCHOOLS.CNPJ, school.cnpj().orElse(null)).set(SCHOOLS.ACTIVE, school.active())
+            .where(SCHOOLS.ID.eq(school.id())).execute();
+    }
+
+    private static School toDomain(Record row) {
+        return new School(row.get(SCHOOLS.ID), row.get(SCHOOLS.NAME), row.get(SCHOOLS.SLUG), row.get(SCHOOLS.TIMEZONE),
+            row.get(SCHOOLS.LOCALE), Optional.ofNullable(row.get(SCHOOLS.EMAIL)), Optional.ofNullable(row.get(SCHOOLS.PHONE)), Optional.ofNullable(row.get(SCHOOLS.CNPJ)), row.get(SCHOOLS.ACTIVE));
+    }
+}

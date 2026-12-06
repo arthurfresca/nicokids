@@ -1,0 +1,16 @@
+{
+  "name": "minha-escolinha",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "school:start": "npm run start --workspace @minha-escolinha/school",
+    "admin:dev": "npm run dev --workspace @minha-escolinha/platform-admin",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}

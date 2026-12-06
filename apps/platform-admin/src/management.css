@@ -1,0 +1,98 @@
+.toolbar, .school-detail {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+nav, .actions {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+button[aria-current="page"], button[type="submit"] {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.signin {
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+.signin form, .editor {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+label {
+  display: grid;
+  gap: .35rem;
+  font-size: .93rem;
+  font-weight: 600;
+}
+
+input:not([type="checkbox"]), select {
+  width: 100%;
+  padding: .55rem .65rem;
+  border: 1px solid var(--border);
+  border-radius: .45rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+label.checkbox {
+  display: flex;
+  align-items: center;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .85rem 1rem;
+}
+
+.editor {
+  padding: 1rem;
+  border-radius: .6rem;
+  border: 1px solid var(--border);
+}
+
+.editor h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.record-list li {
+  flex-wrap: wrap;
+}
+
+.record-list small {
+  display: block;
+  color: var(--muted);
+  margin-top: .2rem;
+}
+
+.error {
+  color: var(--warning);
+}
+
+.school-detail > h2, .school-detail > section {
+  margin-top: 1rem;
+}
