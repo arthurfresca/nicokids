@@ -6,7 +6,7 @@ export type User = {
 };
 export type School = {
   id: string; name: string; slug: string; timezone: string; locale: string;
-  email: string | null; phone: string | null; cnpj: string | null; active: boolean;
+  email: string | null; phone: string | null; cnpj: string | null; status: "PENDING" | "ACTIVE" | "INACTIVE" | "BANNED"; active: boolean;
 };
 export type Classroom = { id: string; name: string; schoolYear: number; capacity: number | null; active: boolean };
 export type Membership = {

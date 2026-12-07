@@ -11,6 +11,7 @@ services:
       SPRING_DATASOURCE_USERNAME: core
       CORE_BOOTSTRAP_EMAIL: ${CORE_BOOTSTRAP_EMAIL:-}
       CORE_BOOTSTRAP_PASSWORD: ${CORE_BOOTSTRAP_PASSWORD:-}
+      CORE_INVITATION_PAGE: ${CORE_INVITATION_PAGE:-http://localhost:3000/invite}
       SPRING_DATASOURCE_PASSWORD: ${CORE_DB_PASSWORD:-local-core}
     depends_on:
       school-core-db:

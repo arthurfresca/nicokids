@@ -6,7 +6,6 @@ import com.fasterxml.jackson.annotation.Nulls;
 import com.minhaescolinha.core.application.services.SchoolService;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import java.util.Optional;
@@ -18,7 +17,7 @@ public record SchoolRequest(@JsonProperty(required = true) @NotBlank @Size(max =
                             @JsonSetter(nulls = Nulls.AS_EMPTY) Optional<@Email @Size(max = 254) String> email,
                             @JsonSetter(nulls = Nulls.AS_EMPTY) Optional<@Size(max = 32) String> phone,
                             @JsonSetter(nulls = Nulls.AS_EMPTY) Optional<@Pattern(regexp = "[A-Z0-9]{12}[0-9]{2}") String> cnpj,
-                            @JsonProperty(required = true) @NotNull Boolean active) {
+                            @JsonSetter(nulls = Nulls.AS_EMPTY) Optional<Boolean> active) {
     public SchoolService.Input toCommand() {
         return new SchoolService.Input(name, slug, timezone, locale, email, phone, cnpj, active);
     }

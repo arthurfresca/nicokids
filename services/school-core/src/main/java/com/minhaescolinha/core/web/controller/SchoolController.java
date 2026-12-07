@@ -2,6 +2,7 @@ package com.minhaescolinha.core.web.controller;
 
 import com.minhaescolinha.core.application.services.SchoolService;
 import com.minhaescolinha.core.domain.Actor;
+import com.minhaescolinha.core.web.dto.request.SchoolBanRequest;
 import com.minhaescolinha.core.web.dto.request.SchoolRequest;
 import com.minhaescolinha.core.web.dto.response.SchoolResponse;
 import jakarta.validation.Valid;
@@ -41,6 +42,12 @@ class SchoolController {
     SchoolResponse update(@AuthenticationPrincipal Actor actor, @PathVariable UUID schoolId,
                    @Valid @RequestBody SchoolRequest input) {
         return SchoolResponse.from(schools.update(actor, schoolId, input.toCommand()));
+    }
+
+    @PutMapping("/{schoolId}/ban")
+    SchoolResponse setBanned(@AuthenticationPrincipal Actor actor, @PathVariable UUID schoolId,
+                             @Valid @RequestBody SchoolBanRequest input) {
+        return SchoolResponse.from(schools.setBanned(actor, schoolId, input.banned()));
     }
 
     @DeleteMapping("/{schoolId}")

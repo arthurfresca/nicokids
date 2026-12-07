@@ -1,6 +1,7 @@
 package com.minhaescolinha.core.application.services;
 
 import com.minhaescolinha.core.application.readmodel.MembershipView;
+import com.minhaescolinha.core.application.readmodel.SchoolRoleView;
 import com.minhaescolinha.core.application.repositories.MembershipRepository;
 import com.minhaescolinha.core.application.repositories.UserRepository;
 import com.minhaescolinha.core.domain.Actor;
@@ -34,6 +35,10 @@ public class MembershipService {
         return memberships.list(school);
     }
 
+    public List<SchoolRoleView> listActiveRoles(Actor actor) {
+        return memberships.listActiveRoles(actor.id());
+    }
+
     public MembershipView get(Actor actor, UUID school, UUID id) {
         access.read(actor, school);
         return find(school, id);
@@ -41,7 +46,7 @@ public class MembershipService {
 
     @Transactional
     public MembershipView create(Actor actor, UUID school, String email, SchoolRole role) {
-        access.lockActiveForWrite(actor, school);
+        access.lockForWrite(actor, school);
         SchoolAccess.requirePlatformAdmin(actor);
         User user = users.findActiveByEmailForUpdate(ContactDetails.normalizeEmail(email))
             .orElseThrow(() -> CoreFailure.missing("Eligible user"));
@@ -65,11 +70,13 @@ public class MembershipService {
 
     @Transactional
     public MembershipView update(Actor actor, UUID school, UUID id, SchoolRole role, boolean active) {
-        access.lockActiveForWrite(actor, school);
+        access.lockForWrite(actor, school);
         MembershipView view = find(school, id);
         Membership existing = view.membership();
-        authorizeRole(actor, existing.role());
-        authorizeRole(actor, role);
+        if (!actor.platformAdmin() && role == SchoolRole.SCHOOL_ADMIN && active
+                && (existing.role() != role || !existing.active())) {
+            throw CoreFailure.forbidden("Use an invitation to appoint a school administrator");
+        }
         if (!active || role != existing.role()) protectLastAdmin(existing);
         if (active) {
             User user = users.findForUpdate(existing.userId()).orElseThrow(() -> CoreFailure.missing("User"));
@@ -85,7 +92,6 @@ public class MembershipService {
     public void revoke(Actor actor, UUID school, UUID id) {
         access.lockForWrite(actor, school);
         Membership existing = find(school, id).membership();
-        authorizeRole(actor, existing.role());
         protectLastAdmin(existing);
         memberships.update(existing.change(existing.role(), false, OffsetDateTime.now(clock)));
     }
@@ -94,9 +100,6 @@ public class MembershipService {
         return memberships.findView(school, id).orElseThrow(() -> CoreFailure.missing("Membership"));
     }
 
-    private static void authorizeRole(Actor actor, SchoolRole role) {
-        if (role == SchoolRole.SCHOOL_ADMIN) SchoolAccess.requirePlatformAdmin(actor);
-    }
 
     private void protectLastAdmin(Membership existing) {
         if (existing.role() == SchoolRole.SCHOOL_ADMIN && existing.active()

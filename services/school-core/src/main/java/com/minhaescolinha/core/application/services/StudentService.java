@@ -31,7 +31,7 @@ public class StudentService {
 
     @Transactional
     public Student create(Actor actor, UUID schoolId, Input input) {
-        access.lockActiveForWrite(actor, schoolId);
+        access.lockForWrite(actor, schoolId);
         Student student = input.toStudent(UUID.randomUUID(), schoolId);
         students.insert(student);
         return student;
@@ -39,7 +39,7 @@ public class StudentService {
 
     @Transactional
     public Student update(Actor actor, UUID schoolId, UUID id, Input input) {
-        access.lockActiveForWrite(actor, schoolId);
+        access.lockForWrite(actor, schoolId);
         find(schoolId, id);
         Student student = input.toStudent(id, schoolId);
         students.update(student);

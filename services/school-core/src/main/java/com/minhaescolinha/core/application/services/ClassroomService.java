@@ -31,14 +31,14 @@ public class ClassroomService {
     @Transactional
     public Classroom create(Actor actor, UUID school, Input input) {
         Classroom classroom = input.toClassroom(school, UUID.randomUUID());
-        access.lockActiveForWrite(actor, school);
+        access.lockForWrite(actor, school);
         classrooms.insert(classroom);
         return classroom;
     }
 
     @Transactional
     public Classroom update(Actor actor, UUID school, UUID id, Input input) {
-        access.lockActiveForWrite(actor, school);
+        access.lockForWrite(actor, school);
         find(school, id);
         Classroom updated = input.toClassroom(school, id);
         classrooms.update(updated);

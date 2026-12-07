@@ -23,6 +23,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -169,7 +170,7 @@ class SchoolCoreApiIT {
     }
 
     @Test
-    void inactiveSchoolBlocksNewClassroomsAndHidesSchoolFromItsAdmin() throws Exception {
+    void inactiveSchoolKeepsClassroomManagementAvailable() throws Exception {
         String school = school("inactive-school");
         String email = "inactive-school-admin@example.test";
         user(email);
@@ -177,8 +178,8 @@ class SchoolCoreApiIT {
         String manager = login(email);
 
         request(delete(school), admin, null).andExpect(status().isNoContent());
-        request(get(school), manager, null).andExpect(status().isNotFound());
-        request(post(school + "/classrooms"), admin, CLASSROOM).andExpect(status().isConflict());
+        request(get(school), manager, null).andExpect(status().isOk());
+        request(post(school + "/classrooms"), manager, CLASSROOM).andExpect(status().isCreated());
         request(get(school), admin, null).andExpect(status().isOk())
             .andExpect(jsonPath("$.active").value(false));
     }
@@ -233,7 +234,6 @@ class SchoolCoreApiIT {
             .andExpect(jsonPath("$.phone").value("1234"))
             .andExpect(jsonPath("$.cnpj").value("12345678000199"));
         request(post(SCHOOLS), admin, schoolBody("profile-own", true)).andExpect(status().isConflict());
-        request(post(SCHOOLS), manager, schoolBody("not-allowed", false)).andExpect(status().isForbidden());
         request(delete(ownSchool), manager, null).andExpect(status().isForbidden());
     }
 
@@ -271,7 +271,7 @@ class SchoolCoreApiIT {
             """;
 
         request(get(other + "/memberships/" + memberId), admin, null).andExpect(status().isNotFound());
-        request(put(school + "/memberships/" + managerId), manager, guardian).andExpect(status().isForbidden());
+        request(put(school + "/memberships/" + managerId), manager, guardian).andExpect(status().isConflict());
         request(put(school + "/memberships/" + managerId), admin, guardian).andExpect(status().isConflict());
         request(put(membership), manager, guardian).andExpect(status().isOk())
             .andExpect(jsonPath("$.role").value("GUARDIAN"))
@@ -462,8 +462,7 @@ class SchoolCoreApiIT {
         String token = login(email);
 
         request(get(first), token, null).andExpect(status().isOk());
-        request(delete(membership), token, null).andExpect(status().isForbidden());
-        request(delete(membership), admin, null).andExpect(status().isNoContent());
+        request(delete(membership), token, null).andExpect(status().isNoContent());
         request(get(SESSION), token, null).andExpect(status().isOk());
         request(get(first), token, null).andExpect(status().isNotFound());
         request(get(second), token, null).andExpect(status().isOk());
@@ -519,32 +518,86 @@ class SchoolCoreApiIT {
             .andExpect(jsonPath("$.length()").value(1));
     }
 
-    @Test
-    void inactiveSchoolRejectsChildUpdatesAndStillAllowsPlatformCleanup() throws Exception {
-        String school = school("inactive-cleanup");
-        String email = "inactive-cleanup-teacher@example.test";
-        user(email);
-        String classroom = school + "/classrooms/" + createdId(request(post(school + "/classrooms"), admin, CLASSROOM));
-        String membership = school + "/memberships/" + member(school, email, "TEACHER");
-        String updateRole = """
-            {"role":"GUARDIAN","active":true}
-            """;
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void schoolAdminCanManageStudentsInvitationsAndMembershipsWithoutModuleActivation(boolean deactivate) throws Exception {
+        String slug = deactivate ? "manage-inactive" : "manage-pending";
+        String ownerEmail = slug + "-owner@example.test";
+        String guestEmail = slug + "-guest@example.test";
+        user(ownerEmail);
+        user(guestEmail);
+        String owner = login(ownerEmail);
+        String school = SCHOOLS + "/" + createdId(request(post(SCHOOLS), owner, schoolBody(slug, false)));
+        if (deactivate) request(delete(school), admin, null).andExpect(status().isNoContent());
+        String students = school + "/students";
+        String invitations = school + "/invitations";
+        String student = createdId(request(post(students), owner, """
+            {"name":"Student Example","active":true}
+            """));
+        request(delete(students + "/" + student), owner, null).andExpect(status().isNoContent());
 
-        request(delete(school), admin, null).andExpect(status().isNoContent());
-        request(post(school + "/memberships"), admin, membershipBody(email, "GUARDIAN"))
-            .andExpect(status().isConflict());
-        request(put(membership), admin, updateRole).andExpect(status().isConflict());
-        request(put(classroom), admin, CLASSROOM.replace("Blue", "Red")).andExpect(status().isConflict());
-        request(get(classroom), admin, null).andExpect(status().isOk())
-            .andExpect(jsonPath("$.name").value("Blue Room"));
-        request(get(membership), admin, null).andExpect(status().isOk())
-            .andExpect(jsonPath("$.role").value("TEACHER"));
-        request(delete(classroom), admin, null).andExpect(status().isNoContent());
-        request(delete(membership), admin, null).andExpect(status().isNoContent());
-        request(get(classroom), admin, null).andExpect(status().isOk())
-            .andExpect(jsonPath("$.active").value(false));
-        request(get(membership), admin, null).andExpect(status().isOk())
-            .andExpect(jsonPath("$.revokedAt").isNotEmpty());
+        JsonNode invite = body(request(post(invitations), owner, membershipBody(guestEmail, "GUARDIAN"))
+            .andExpect(status().isCreated()));
+        String guest = login(guestEmail);
+        String membership = body(request(post("/v1/invitations/accept"), guest, """
+            {"token":"%s"}
+            """.formatted(invite.required("token").asText())).andExpect(status().isOk())).required("id").asText();
+        request(get("/v1/session/memberships"), guest, null).andExpect(status().isOk())
+            .andExpect(jsonPath("$[0].role").value("GUARDIAN"))
+            .andExpect(jsonPath("$[0].schoolActive").value(false));
+        request(delete(school + "/memberships/" + membership), owner, null).andExpect(status().isNoContent());
+
+        JsonNode pending = body(request(post(invitations), owner, membershipBody(guestEmail, "TEACHER"))
+            .andExpect(status().isCreated()));
+        request(delete(invitations + "/" + pending.required("invitation").required("id").asText()), owner, null)
+            .andExpect(status().isNoContent());
+    }
+
+    @Test
+    void banningStopsSchoolOperationsAndUnbanningDoesNotActivateModules() throws Exception {
+        String school = school("banned-school");
+        String ownerEmail = "banned-school-owner@example.test";
+        String teacherEmail = "banned-school-teacher@example.test";
+        user(ownerEmail);
+        user(teacherEmail);
+        String ownerId = member(school, ownerEmail, "SCHOOL_ADMIN");
+        String owner = login(ownerEmail);
+        String teacher = login(teacherEmail);
+        String invites = school + "/invitations";
+        JsonNode invite = body(request(post(invites), owner, membershipBody(teacherEmail, "TEACHER"))
+            .andExpect(status().isCreated()));
+        String inviteId = invite.required("invitation").required("id").asText();
+        String ban = """
+            {"banned":true}
+            """;
+        String studentBody = """
+            {"name":"Before Ban","active":true}
+            """;
+        String student = school + "/students/" + createdId(request(post(school + "/students"), owner, studentBody));
+
+        request(put(school + "/ban"), owner, ban).andExpect(status().isForbidden());
+        request(put(school + "/ban"), admin, ban).andExpect(status().isOk())
+            .andExpect(jsonPath("$.status").value("BANNED")).andExpect(jsonPath("$.active").value(false));
+        request(get(school), owner, null).andExpect(status().isNotFound());
+        request(get("/v1/session/memberships"), owner, null).andExpect(status().isOk())
+            .andExpect(jsonPath("$.length()").value(0));
+        request(get(school), admin, null).andExpect(status().isOk());
+        request(put(school), admin, schoolBody("banned-school", true)).andExpect(status().isForbidden());
+        request(delete(school), admin, null).andExpect(status().isForbidden());
+        request(get(student), admin, null).andExpect(status().isForbidden());
+        request(put(student), admin, studentBody).andExpect(status().isForbidden());
+        request(delete(student), owner, null).andExpect(status().isNotFound());
+        request(delete(school + "/memberships/" + ownerId), admin, null).andExpect(status().isForbidden());
+        request(post(invites), admin, membershipBody(teacherEmail, "TEACHER")).andExpect(status().isForbidden());
+        request(delete(invites + "/" + inviteId), admin, null).andExpect(status().isForbidden());
+        request(post("/v1/invitations/accept"), teacher, """
+            {"token":"%s"}
+            """.formatted(invite.required("token").asText())).andExpect(status().isForbidden());
+
+        request(put(school + "/ban"), admin, ban.replace("true", "false")).andExpect(status().isOk())
+            .andExpect(jsonPath("$.status").value("INACTIVE")).andExpect(jsonPath("$.active").value(false));
+        request(get(student), owner, null).andExpect(status().isOk());
+        request(delete(school + "/memberships/" + ownerId), owner, null).andExpect(status().isConflict());
     }
 
     @Test
@@ -591,7 +644,7 @@ class SchoolCoreApiIT {
             {"email":"admin@example.test","password":"example-password"}
             """;
         return Stream.of(
-            List.of("name", "slug", "timezone", "locale", "active").stream()
+            List.of("name", "slug", "timezone", "locale").stream()
                 .map(field -> Arguments.of(SCHOOLS, field, schoolBody("required-field", true))),
             List.of("email", "displayName", "password", "active").stream()
                 .map(field -> Arguments.of(USERS, field, validUser)),
@@ -641,8 +694,21 @@ class SchoolCoreApiIT {
             .andExpect(jsonPath("$.active").value(true));
         request(post("/v1/registration"), null, registration).andExpect(status().isConflict());
         String owner = login(email);
-        String school = SCHOOLS + "/" + createdId(request(post(SCHOOLS), owner, schoolBody("self-created", true)));
+        String school = SCHOOLS + "/" + createdId(request(post(SCHOOLS), owner, """
+            {"name":"New School","slug":"self-created","timezone":"UTC","locale":"pt-BR"}
+            """).andExpect(jsonPath("$.status").value("PENDING")).andExpect(jsonPath("$.active").value(false)));
         String other = school("unrelated-self-registration");
+        request(get(school), owner, null).andExpect(status().isOk())
+            .andExpect(jsonPath("$.status").value("PENDING"));
+        request(get(school), admin, null).andExpect(status().isOk())
+            .andExpect(jsonPath("$.active").value(false));
+        request(get(school + "/memberships"), owner, null).andExpect(status().isOk());
+        request(post(school + "/classrooms"), owner, CLASSROOM).andExpect(status().isCreated());
+        request(put(school), owner, schoolBody("self-created", true)).andExpect(status().isForbidden());
+        request(put(school), owner, schoolBody("self-created", false)).andExpect(status().isOk())
+            .andExpect(jsonPath("$.status").value("PENDING"));
+        request(put(school), admin, schoolBody("self-created", true)).andExpect(status().isOk())
+            .andExpect(jsonPath("$.status").value("ACTIVE")).andExpect(jsonPath("$.active").value(true));
         request(get(school + "/memberships"), owner, null).andExpect(status().isOk())
             .andExpect(jsonPath("$.length()").value(1))
             .andExpect(jsonPath("$[0].role").value("SCHOOL_ADMIN"));
@@ -690,8 +756,6 @@ class SchoolCoreApiIT {
         String invitations = school + "/invitations";
 
         request(post(school + "/memberships"), manager, membershipBody(email, "TEACHER"))
-            .andExpect(status().isForbidden());
-        request(post(invitations), manager, membershipBody(email, "SCHOOL_ADMIN"))
             .andExpect(status().isForbidden());
         JsonNode issued = body(request(post(invitations), manager, membershipBody(email, "TEACHER"))
             .andExpect(status().isCreated()));
@@ -767,6 +831,81 @@ class SchoolCoreApiIT {
         request(get(USERS), token, null).andExpect(status().isForbidden());
     }
 
+    @Test
+    void schoolAdminCanInviteAnotherAdminWithoutReplacingTheirExistingRoles() throws Exception {
+        String school = school("delegated-school-admin");
+        String other = school("delegated-other-school");
+        String ownerEmail = "delegated-owner@example.test";
+        String inviteeEmail = "delegated-invitee@example.test";
+        user(ownerEmail);
+        user(inviteeEmail);
+        String ownerId = member(school, ownerEmail, "SCHOOL_ADMIN");
+        String teacherId = member(school, inviteeEmail, "TEACHER");
+        member(school, inviteeEmail, "GUARDIAN");
+        member(other, inviteeEmail, "GUARDIAN");
+        String owner = login(ownerEmail);
+        String invitee = login(inviteeEmail);
+        String invitations = school + "/invitations";
+
+        request(delete(school + "/memberships/" + ownerId), owner, null).andExpect(status().isConflict());
+        request(post(other + "/invitations"), owner, membershipBody(inviteeEmail, "SCHOOL_ADMIN"))
+            .andExpect(status().isNotFound());
+        request(put(school + "/memberships/" + teacherId), owner, """
+            {"role":"SCHOOL_ADMIN","active":true}
+            """).andExpect(status().isForbidden());
+
+        JsonNode issued = body(request(post(invitations), owner, membershipBody(inviteeEmail, "SCHOOL_ADMIN"))
+            .andExpect(status().isCreated()));
+        String token = issued.required("token").asText();
+        assertThat(issued.required("link").asText()).isEqualTo("http://localhost:3000/invite#token=" + token);
+        String acceptance = """
+            {"token":"%s"}
+            """.formatted(token);
+        String delegatedId = body(request(post("/v1/invitations/accept"), invitee, acceptance)
+            .andExpect(status().isOk()).andExpect(jsonPath("$.role").value("SCHOOL_ADMIN"))).required("id").asText();
+
+        request(get("/v1/session/memberships"), null, null).andExpect(status().isUnauthorized());
+        JsonNode roles = body(request(get("/v1/session/memberships"), invitee, null).andExpect(status().isOk()));
+        assertThat(roles.findValuesAsText("role")).containsExactlyInAnyOrder("GUARDIAN", "GUARDIAN", "TEACHER", "SCHOOL_ADMIN");
+        assertThat(roles.findValuesAsText("schoolId"))
+            .containsExactlyInAnyOrder(school.substring(SCHOOLS.length() + 1), school.substring(SCHOOLS.length() + 1),
+                school.substring(SCHOOLS.length() + 1), other.substring(SCHOOLS.length() + 1));
+
+        JsonNode pending = body(request(post(invitations), owner, membershipBody("stale-invite@example.test", "SCHOOL_ADMIN"))
+            .andExpect(status().isCreated()));
+        request(delete(school + "/memberships/" + ownerId), invitee, null).andExpect(status().isNoContent());
+        request(post("/v1/invitations/accept"), null, """
+            {"token":"%s","account":{"displayName":"Stale invitation","password":"example-password"}}
+            """.formatted(pending.required("token").asText())).andExpect(status().isConflict());
+        request(delete(school + "/memberships/" + delegatedId), invitee, null).andExpect(status().isConflict());
+        request(delete(other), admin, null).andExpect(status().isNoContent());
+        request(get("/v1/session/memberships"), invitee, null).andExpect(status().isOk())
+            .andExpect(jsonPath("$.length()").value(4))
+            .andExpect(jsonPath("$[?(@.schoolActive == false)].role").value(org.hamcrest.Matchers.contains("GUARDIAN")));
+    }
+
+    @Test
+    void creationIgnoresActivationRequestedByAnyCallerAndDeactivationClearsPendingStatus() throws Exception {
+        String email = "forced-pending@example.test";
+        user(email);
+        String account = login(email);
+        String own = SCHOOLS + "/" + createdId(request(post(SCHOOLS), account, schoolBody("forced-pending", true))
+            .andExpect(jsonPath("$.status").value("PENDING"))
+            .andExpect(jsonPath("$.active").value(false)));
+        String managed = SCHOOLS + "/" + createdId(request(post(SCHOOLS), admin, schoolBody("platform-pending", true))
+            .andExpect(jsonPath("$.status").value("PENDING"))
+            .andExpect(jsonPath("$.active").value(false)));
+
+        request(delete(own), account, null).andExpect(status().isForbidden());
+        request(delete(own), admin, null).andExpect(status().isNoContent());
+        request(get(own), admin, null).andExpect(status().isOk())
+            .andExpect(jsonPath("$.status").value("INACTIVE"))
+            .andExpect(jsonPath("$.active").value(false));
+        request(get(own), account, null).andExpect(status().isOk()).andExpect(jsonPath("$.status").value("INACTIVE"));
+        request(put(managed), admin, schoolBody("platform-pending", true)).andExpect(status().isOk())
+            .andExpect(jsonPath("$.status").value("ACTIVE")).andExpect(jsonPath("$.active").value(true));
+    }
+
     private String login(String email) throws Exception {
         return body(request(post(SESSION), null, """
             {"email":"%s","password":"%s"}
@@ -774,7 +913,12 @@ class SchoolCoreApiIT {
     }
 
     private String school(String slug) throws Exception {
-        return SCHOOLS + "/" + createdId(request(post(SCHOOLS), admin, schoolBody(slug, true)));
+        String school = SCHOOLS + "/" + createdId(request(post(SCHOOLS), admin, schoolBody(slug, false))
+            .andExpect(jsonPath("$.status").value("PENDING"))
+            .andExpect(jsonPath("$.active").value(false)));
+        request(put(school), admin, schoolBody(slug, true)).andExpect(status().isOk())
+            .andExpect(jsonPath("$.status").value("ACTIVE"));
+        return school;
     }
 
     private static String schoolBody(String slug, boolean active) {

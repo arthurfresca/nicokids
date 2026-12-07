@@ -1,12 +1,15 @@
 package com.minhaescolinha.core.infrastructure.persistence;
 
 import static com.minhaescolinha.core.infrastructure.persistence.generated.Tables.MEMBERSHIPS;
+import static com.minhaescolinha.core.infrastructure.persistence.generated.Tables.SCHOOLS;
 import static com.minhaescolinha.core.infrastructure.persistence.generated.Tables.USERS;
 
 import com.minhaescolinha.core.application.readmodel.MembershipView;
+import com.minhaescolinha.core.application.readmodel.SchoolRoleView;
 import com.minhaescolinha.core.application.repositories.MembershipRepository;
 import com.minhaescolinha.core.domain.Membership;
 import com.minhaescolinha.core.domain.SchoolRole;
+import com.minhaescolinha.core.domain.SchoolStatus;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -30,6 +33,15 @@ class JooqMemberships implements MembershipRepository {
             .from(MEMBERSHIPS).join(USERS).on(USERS.ID.eq(MEMBERSHIPS.USER_ID))
             .where(MEMBERSHIPS.SCHOOL_ID.eq(schoolId)).orderBy(USERS.DISPLAY_NAME, MEMBERSHIPS.ROLE)
             .fetch(JooqMemberships::toView);
+    }
+
+    @Override
+    public List<SchoolRoleView> listActiveRoles(UUID userId) {
+        return db.select(SCHOOLS.ID, SCHOOLS.NAME, MEMBERSHIPS.ROLE, SCHOOLS.ACTIVE)
+            .from(MEMBERSHIPS).join(SCHOOLS).on(SCHOOLS.ID.eq(MEMBERSHIPS.SCHOOL_ID))
+            .where(MEMBERSHIPS.USER_ID.eq(userId), MEMBERSHIPS.REVOKED_AT.isNull(), SCHOOLS.STATUS.ne(SchoolStatus.BANNED.name()))
+            .orderBy(SCHOOLS.NAME, SCHOOLS.ID, MEMBERSHIPS.ROLE)
+            .fetch(row -> new SchoolRoleView(row.value1(), row.value2(), SchoolRole.valueOf(row.value3()), row.value4()));
     }
 
     @Override

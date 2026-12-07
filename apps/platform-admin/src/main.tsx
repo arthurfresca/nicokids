@@ -61,6 +61,25 @@ function Workspace({ session, onLogout }: { session: Session; onLogout: () => vo
   const [signingOut, setSigningOut] = useState(false);
   const { token, user } = session;
 
+  const [moderating, setModerating] = useState(false);
+  const [moderationError, setModerationError] = useState('');
+  const [schoolRevision, setSchoolRevision] = useState(0);
+
+  async function setBanned(item: School) {
+    const banned = item.status !== 'BANNED';
+    if (!window.confirm((banned ? 'Banir ' : 'Remover o banimento de ') + item.name + '?')) return;
+    setModerating(true);
+    setModerationError('');
+    try {
+      await coreRequest('/schools/' + item.id + '/ban', { token, method: 'PUT', data: { banned } });
+      setSchoolRevision(revision => revision + 1);
+    } catch (error) {
+      setModerationError(error instanceof Error ? error.message : 'Falha ao atualizar o banimento.');
+    } finally {
+      setModerating(false);
+    }
+  }
+
   async function signOut() {
     setSigningOut(true);
     try {
@@ -94,8 +113,20 @@ function Workspace({ session, onLogout }: { session: Session; onLogout: () => vo
           <Records key={school.id + '-rooms'} collection={classroomCollection(school.id)} token={token} />
         </div>
       ) : (
-        <Records collection={schoolCollection} token={token}
-          rowAction={(item) => <button type="button" onClick={() => setSchool(item)}>Gerenciar</button>} />
+        <>
+          {moderationError && <p className="error" role="alert">{moderationError}</p>}
+          <Records key={schoolRevision} collection={schoolCollection} token={token}
+            rowAction={(item) => (
+              <>
+                {item.status !== 'BANNED' && (
+                  <button type="button" disabled={moderating} onClick={() => setSchool(item)}>Gerenciar</button>
+                )}
+                <button type="button" disabled={moderating} onClick={() => void setBanned(item)}>
+                  {item.status === 'BANNED' ? 'Remover banimento' : 'Banir'}
+                </button>
+              </>
+            )} />
+        </>
       ))}
     </>
   );

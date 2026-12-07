@@ -2,7 +2,6 @@ package com.minhaescolinha.core.application.services;
 
 import com.minhaescolinha.core.application.readmodel.MembershipView;
 import com.minhaescolinha.core.application.repositories.InvitationRepository;
-import com.minhaescolinha.core.application.repositories.SchoolRepository;
 import com.minhaescolinha.core.application.repositories.UserRepository;
 import com.minhaescolinha.core.domain.Actor;
 import com.minhaescolinha.core.domain.ContactDetails;
@@ -20,7 +19,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 public class InvitationService {
     private final InvitationRepository invitations;
-    private final SchoolRepository schools;
     private final SchoolAccess access;
     private final UserRepository users;
     private final AccountService accounts;
@@ -28,14 +26,13 @@ public class InvitationService {
     private final Clock clock;
     private final Duration lifetime;
 
-    public InvitationService(InvitationRepository invitations, SchoolRepository schools, SchoolAccess access,
+    public InvitationService(InvitationRepository invitations, SchoolAccess access,
                              UserRepository users, AccountService accounts, MembershipService memberships,
                              Clock clock, Duration lifetime) {
         if (lifetime.isNegative() || lifetime.isZero()) {
             throw new IllegalArgumentException("Invitation lifetime must be positive");
         }
         this.invitations = invitations;
-        this.schools = schools;
         this.access = access;
         this.users = users;
         this.accounts = accounts;
@@ -51,8 +48,7 @@ public class InvitationService {
 
     @Transactional
     public Issued issue(Actor actor, UUID schoolId, String email, SchoolRole role) {
-        access.lockActiveForWrite(actor, schoolId);
-        authorizeRole(actor, role);
+        access.lockForWrite(actor, schoolId);
         String token = OpaqueTokens.generate();
         var invitation = new SchoolInvitation(UUID.randomUUID(), schoolId, ContactDetails.normalizeEmail(email),
             role, actor.id(), OffsetDateTime.now(clock).plus(lifetime), Optional.empty(), Optional.empty());
@@ -65,7 +61,6 @@ public class InvitationService {
         access.lockForWrite(actor, schoolId);
         SchoolInvitation invitation = invitations.find(schoolId, id)
             .orElseThrow(() -> CoreFailure.missing("Invitation"));
-        authorizeRole(actor, invitation.role());
         if (invitation.acceptedAt().isPresent()) throw CoreFailure.conflict("Invitation already accepted");
         if (invitation.revokedAt().isEmpty()) invitations.revoke(id, OffsetDateTime.now(clock));
     }
@@ -76,11 +71,13 @@ public class InvitationService {
         String hash = OpaqueTokens.fingerprint(token);
         SchoolInvitation initial = findByHash(hash);
         // Every operation on a school's invitations and memberships acquires this lock first.
-        schools.findForUpdate(initial.schoolId()).filter(school -> school.active())
-            .orElseThrow(() -> CoreFailure.conflict("School is inactive"));
+        SchoolAccess.requireOperational(access.lockSchool(initial.schoolId()));
         SchoolInvitation invitation = findByHash(hash);
         OffsetDateTime now = OffsetDateTime.now(clock);
-        if (!invitation.availableAt(now)) throw CoreFailure.conflict("Invitation is no longer available");
+        if (!invitation.availableAt(now) || (invitation.role() == SchoolRole.SCHOOL_ADMIN
+                && !access.canDelegateAdministration(invitation.schoolId(), invitation.createdBy()))) {
+            throw CoreFailure.conflict("Invitation is no longer available");
+        }
         if (actor.isPresent() && newAccount.isPresent()) {
             throw CoreFailure.invalid("Provide either an authenticated account or registration details");
         }
@@ -109,9 +106,6 @@ public class InvitationService {
         return invitations.findByTokenHash(hash).orElseThrow(() -> CoreFailure.missing("Invitation"));
     }
 
-    private static void authorizeRole(Actor actor, SchoolRole role) {
-        if (role == SchoolRole.SCHOOL_ADMIN) SchoolAccess.requirePlatformAdmin(actor);
-    }
 
     public record Issued(SchoolInvitation invitation, String token) {}
     public record NewAccount(String displayName, String password) {}

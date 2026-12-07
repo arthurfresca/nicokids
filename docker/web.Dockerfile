@@ -16,8 +16,8 @@ RUN npm run build --workspace "@minha-escolinha/${APP}" \
 
 FROM nginx:alpine
 ARG APP
-COPY docker/admin-core-api.conf /tmp/admin-core-api.conf
+COPY docker/admin-core-api.conf docker/school-core-access.conf /tmp/
 RUN mkdir -p /etc/nginx/core-api \
-    && if [ "$APP" = "platform-admin" ]; then mv /tmp/admin-core-api.conf /etc/nginx/core-api/; fi
+    && if [ "$APP" = "platform-admin" ]; then mv /tmp/admin-core-api.conf /etc/nginx/core-api/; else mv /tmp/school-core-access.conf /etc/nginx/core-api/; fi
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /web/ /usr/share/nginx/html/

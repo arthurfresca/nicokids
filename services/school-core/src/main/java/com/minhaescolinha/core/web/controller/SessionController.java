@@ -1,6 +1,9 @@
 package com.minhaescolinha.core.web.controller;
 
 import com.minhaescolinha.core.application.services.AuthenticationService;
+import com.minhaescolinha.core.application.services.MembershipService;
+import com.minhaescolinha.core.web.dto.response.SchoolRoleResponse;
+import java.util.List;
 import com.minhaescolinha.core.domain.Actor;
 import com.minhaescolinha.core.web.dto.request.LoginRequest;
 import com.minhaescolinha.core.web.dto.response.LoginResponse;
@@ -16,8 +19,11 @@ import org.springframework.web.bind.annotation.*;
 class SessionController {
     private final AuthenticationService auth;
 
-    SessionController(AuthenticationService auth) {
+    private final MembershipService memberships;
+
+    SessionController(AuthenticationService auth, MembershipService memberships) {
         this.auth = auth;
+        this.memberships = memberships;
     }
 
     @PostMapping
@@ -28,6 +34,11 @@ class SessionController {
     @GetMapping
     SessionUserResponse session(@AuthenticationPrincipal Actor actor) {
         return SessionUserResponse.from(actor);
+    }
+
+    @GetMapping("/memberships")
+    List<SchoolRoleResponse> memberships(@AuthenticationPrincipal Actor actor) {
+        return memberships.listActiveRoles(actor).stream().map(SchoolRoleResponse::from).toList();
     }
 
     @DeleteMapping

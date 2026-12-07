@@ -34,9 +34,10 @@
   <text class="mono" x="517" y="267">timezone · varchar(64) · locale · varchar(32)</text>
   <text class="mono" x="517" y="292">email · varchar(254)? · phone · varchar(32)?</text>
   <text class="mono" x="517" y="317">cnpj · varchar(14)?</text>
-  <text class="mono" x="517" y="342">active · boolean · default true</text>
+  <text class="mono" x="517" y="342">active · boolean · default false · only if ACTIVE</text>
   <text class="mono" x="517" y="367">created_at · timestamptz · default now()</text>
-  <text class="mono" x="517" y="392">CHECK slug and CNPJ formats.</text>
+  <text class="mono" x="517" y="389">status · text · default PENDING</text>
+  <text class="small" x="517" y="410">CHECK PENDING / ACTIVE / INACTIVE / BANNED</text>
   <rect x="964" y="126" width="440" height="300" rx="10" fill="#fff" stroke="#cbd6df" />
   <rect x="965" y="127" width="438" height="43" rx="9" fill="#e8f0f8" stroke="none" />
   <text class="heading" x="981" y="154">memberships</text>

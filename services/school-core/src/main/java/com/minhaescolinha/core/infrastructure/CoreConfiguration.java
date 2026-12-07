@@ -61,8 +61,8 @@ class CoreConfiguration {
     }
 
     @Bean
-    SchoolAccess schoolAccess(SchoolRepository schools, MembershipRepository memberships) {
-        return new SchoolAccess(schools, memberships);
+    SchoolAccess schoolAccess(SchoolRepository schools, MembershipRepository memberships, AuthenticationRepository auth) {
+        return new SchoolAccess(schools, memberships, auth);
     }
 
     @Bean
@@ -88,10 +88,10 @@ class CoreConfiguration {
     }
 
     @Bean
-    InvitationService invitationService(InvitationRepository invitations, SchoolRepository schools, SchoolAccess access,
+    InvitationService invitationService(InvitationRepository invitations, SchoolAccess access,
                                         UserRepository users, AccountService accounts, MembershipService memberships,
                                         Clock clock, @Value("${core.invitation-lifetime:P7D}") Duration lifetime) {
-        return new InvitationService(invitations, schools, access, users, accounts, memberships, clock, lifetime);
+        return new InvitationService(invitations, access, users, accounts, memberships, clock, lifetime);
     }
 
     @Bean

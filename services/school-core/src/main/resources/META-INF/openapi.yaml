@@ -103,6 +103,23 @@ paths:
           description: Operation completed. No response body.
         "401":
           $ref: "#/components/responses/Unauthorized"
+  /v1/session/memberships:
+    get:
+      tags: [Session]
+      summary: List the signed-in account's active school roles
+      description: Returns active roles in schools that are not banned. The schoolActive flag controls module eligibility. A school can appear more than once.
+      operationId: listSessionSchoolRoles
+      responses:
+        "200":
+          description: School roles available to this account.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SchoolRoleResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
   /v1/users:
     get:
       tags: [Users]
@@ -222,7 +239,7 @@ paths:
     get:
       tags: [Schools]
       summary: List schools
-      description: Platform admins see all schools. Other users see active schools where they have a SCHOOL_ADMIN membership.
+      description: Platform admins see all schools. Other users see schools that are not banned where they have an active SCHOOL_ADMIN membership.
       operationId: listSchools
       responses:
         "200":
@@ -238,7 +255,7 @@ paths:
     post:
       tags: [Schools]
       summary: Create a school
-      description: An authenticated account can create an active school and receives its initial SCHOOL_ADMIN membership atomically. A platform administrator can also create inactive schools and is not automatically assigned a membership.
+      description: Any authenticated account can register a school. The server creates it with PENDING status and active false regardless of the request. A self-service creator receives its initial SCHOOL_ADMIN membership atomically. A platform administrator creating a school on behalf of someone is not automatically assigned a membership.
       operationId: createSchool
       requestBody:
         required: true
@@ -268,7 +285,7 @@ paths:
     get:
       tags: [Schools]
       summary: Get a school
-      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school.
+      description: Platform administrators can inspect any school for moderation. School administrators can view their own school unless it is banned.
       operationId: getSchool
       responses:
         "200":
@@ -286,7 +303,7 @@ paths:
     put:
       tags: [Schools]
       summary: Update a school
-      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. Only a platform administrator can change the active flag. Omitted optional contact fields are cleared.
+      description: Platform administrators and school administrators can edit profiles of schools that are not banned. Only a platform administrator can activate it after confirming payment, or deactivate it. Omit active to keep the existing state. Omitted optional contact fields are cleared.
       operationId: updateSchool
       requestBody:
         required: true
@@ -327,6 +344,38 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+  /v1/schools/{schoolId}/ban:
+    parameters:
+      - $ref: "#/components/parameters/SchoolId"
+    put:
+      tags: [Schools]
+      summary: Ban a school or lift its ban
+      description: Platform administrators can block school operations. Lifting a ban restores INACTIVE status. Activation is a separate action.
+      operationId: setSchoolBan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [banned]
+              properties:
+                banned: {type: boolean}
+      responses:
+        "200":
+          description: Updated school.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SchoolResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /v1/schools/{schoolId}/memberships:
     parameters:
       -
@@ -334,7 +383,7 @@ paths:
     get:
       tags: [Memberships]
       summary: List memberships
-      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. Includes revoked memberships.
+      description: School operations are blocked when banned. Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. Includes revoked memberships.
       operationId: listMemberships
       responses:
         "200":
@@ -349,12 +398,14 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
     post:
       tags: [Memberships]
       summary: Create or reactivate a membership
-      description: Direct grants require a platform administrator and an active school and account. School administrators grant new memberships through invitations. An existing revoked membership for the same user and role is reactivated.
+      description: School operations are blocked when banned. Direct grants require a platform administrator, an active account, and a school that is not banned. School administrators grant new memberships through invitations. An existing revoked membership for the same user and role is reactivated.
       operationId: createMembership
       requestBody:
         required: true
@@ -388,7 +439,7 @@ paths:
     get:
       tags: [Memberships]
       summary: Get a membership
-      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school.
+      description: School operations are blocked when banned. Requires a platform administrator or an active SCHOOL_ADMIN membership for this school.
       operationId: getMembership
       responses:
         "200":
@@ -401,12 +452,14 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
     put:
       tags: [Memberships]
       summary: Update a membership
-      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. Only a platform administrator can assign or change SCHOOL_ADMIN memberships. The last active school administrator is protected.
+      description: School operations are blocked when banned. Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. School administrators appoint new administrators through invitations and can manage existing administrator memberships. The last active school administrator is protected.
       operationId: updateMembership
       requestBody:
         required: true
@@ -434,7 +487,7 @@ paths:
     delete:
       tags: [Memberships]
       summary: Revoke a membership
-      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. Only a platform administrator can revoke a SCHOOL_ADMIN membership. The last active administrator is protected.
+      description: School operations are blocked when banned. Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. School administrators can revoke other administrator memberships in their school. The last active administrator is protected.
       operationId: revokeMembership
       responses:
         "204":
@@ -456,7 +509,7 @@ paths:
     get:
       tags: [Classrooms]
       summary: List classrooms
-      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. Includes inactive classrooms.
+      description: School operations are blocked when banned. Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. Includes inactive classrooms.
       operationId: listClassrooms
       responses:
         "200":
@@ -471,12 +524,14 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
     post:
       tags: [Classrooms]
       summary: Create a classroom
-      description: "Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. The school must be active. Classroom names are unique per school and year, case-insensitively."
+      description: "School operations are blocked when banned. Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. The school must not be banned. Classroom names are unique per school and year, case-insensitively."
       operationId: createClassroom
       requestBody:
         required: true
@@ -495,6 +550,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
         "409":
@@ -508,7 +565,7 @@ paths:
     get:
       tags: [Classrooms]
       summary: Get a classroom
-      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school.
+      description: School operations are blocked when banned. Requires a platform administrator or an active SCHOOL_ADMIN membership for this school.
       operationId: getClassroom
       responses:
         "200":
@@ -521,12 +578,14 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
     put:
       tags: [Classrooms]
       summary: Update a classroom
-      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. The school must be active. Omitted capacity is cleared.
+      description: School operations are blocked when banned. Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. The school must not be banned. Omitted capacity is cleared.
       operationId: updateClassroom
       requestBody:
         required: true
@@ -545,6 +604,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
         "409":
@@ -552,7 +613,7 @@ paths:
     delete:
       tags: [Classrooms]
       summary: Deactivate a classroom
-      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. The classroom record is preserved.
+      description: School operations are blocked when banned. Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. The classroom record is preserved.
       operationId: deactivateClassroom
       responses:
         "204":
@@ -561,6 +622,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
   /v1/schools/{schoolId}/students:
@@ -570,7 +633,7 @@ paths:
     get:
       tags: [Students]
       summary: List students
-      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. Includes inactive students.
+      description: School operations are blocked when banned. Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. Includes inactive students.
       operationId: listStudents
       responses:
         "200":
@@ -585,12 +648,14 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
     post:
       tags: [Students]
       summary: Create a student
-      description: "Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. The school must be active."
+      description: "School operations are blocked when banned. Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. The school must not be banned."
       operationId: createStudent
       requestBody:
         required: true
@@ -609,6 +674,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
         "409":
@@ -622,7 +689,7 @@ paths:
     get:
       tags: [Students]
       summary: Get a student
-      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school.
+      description: School operations are blocked when banned. Requires a platform administrator or an active SCHOOL_ADMIN membership for this school.
       operationId: getStudent
       responses:
         "200":
@@ -635,12 +702,14 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
     put:
       tags: [Students]
       summary: Update a student
-      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. The school must be active. Omitted birth date is cleared.
+      description: School operations are blocked when banned. Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. The school must not be banned. Omitted birth date is cleared.
       operationId: updateStudent
       requestBody:
         required: true
@@ -659,6 +728,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
         "409":
@@ -666,7 +737,7 @@ paths:
     delete:
       tags: [Students]
       summary: Deactivate a student
-      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. The student record is preserved.
+      description: School operations are blocked when banned. Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. The student record is preserved.
       operationId: deactivateStudent
       responses:
         "204":
@@ -675,6 +746,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
   /v1/registration:
@@ -706,7 +779,7 @@ paths:
     get:
       tags: [Invitations]
       summary: List invitations for a school
-      description: Requires a platform administrator or active school administrator for this school. Tokens are omitted.
+      description: School operations are blocked when banned. Requires a platform administrator or active school administrator for this school. Tokens are omitted.
       operationId: listSchoolInvitations
       responses:
         "200":
@@ -719,12 +792,14 @@ paths:
                   $ref: "#/components/schemas/InvitationResponse"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
     post:
       tags: [Invitations]
       summary: Issue an invitation
-      description: The school must be active. School administrators can invite teachers and guardians. Platform administrators can invite any school role. The response contains the token once for manual sharing.
+      description: School operations are blocked when banned. The school must not be banned. School and platform administrators can invite any school role. Accepting adds the invited role without replacing other memberships. The response contains the shareable link and token once.
       operationId: createSchoolInvitation
       requestBody:
         required: true
@@ -772,7 +847,7 @@ paths:
     post:
       tags: [Invitations]
       summary: Accept an invitation once
-      description: Sign in with the invited email or provide details to create a new local account for that email. Accepting the invitation grants its school membership.
+      description: Sign in with the invited email or provide details to create a new local account for that email. Accepting the invitation grants its school membership. Banned schools reject acceptance. An administrator invitation requires the issuer to retain administration access.
       operationId: acceptSchoolInvitation
       security:
         - bearerAuth: []
@@ -897,11 +972,12 @@ components:
         revokedAt: {type: string, format: date-time, nullable: true}
     CreateInvitationResponse:
       type: object
-      required: [invitation, token]
+      required: [invitation, token, link]
       properties:
         invitation:
           $ref: "#/components/schemas/InvitationResponse"
         token: {type: string, minLength: 43, maxLength: 43, description: Single-use invitation secret shown only when issued.}
+        link: {type: string, format: uri, description: Shareable invitation page URL with the secret in its fragment.}
     AcceptInvitationRequest:
       type: object
       required: [token]
@@ -938,6 +1014,15 @@ components:
         instance:
           type: string
           format: uri-reference
+    SchoolRoleResponse:
+      type: object
+      required: [schoolId, schoolName, role, schoolActive]
+      properties:
+        schoolId: {type: string, format: uuid}
+        schoolName: {type: string}
+        schoolActive: {type: boolean, description: School activation flag for operational modules.}
+        role:
+          $ref: "#/components/schemas/SchoolRole"
     SchoolRole:
       type: string
       enum: [SCHOOL_ADMIN, TEACHER, GUARDIAN]
@@ -1068,7 +1153,7 @@ components:
           nullable: true
     SchoolRequest:
       type: object
-      required: [name, slug, timezone, locale, active]
+      required: [name, slug, timezone, locale]
       properties:
         name:
           type: string
@@ -1108,9 +1193,11 @@ components:
           description: Fourteen characters without punctuation. The last two characters are digits.
         active:
           type: boolean
+          nullable: true
+          description: Ignored on creation. On update, omit or send null to preserve the state. Only a platform administrator can change it.
     SchoolResponse:
       type: object
-      required: [id, name, slug, timezone, locale, email, phone, cnpj, active]
+      required: [id, name, slug, timezone, locale, email, phone, cnpj, status, active]
       properties:
         id:
           type: string
@@ -1151,8 +1238,13 @@ components:
           pattern: "^[A-Z0-9]{12}[0-9]{2}$"
           nullable: true
           description: Fourteen characters without punctuation. The last two characters are digits.
+        status:
+          type: string
+          enum: [PENDING, ACTIVE, INACTIVE, BANNED]
+          description: PENDING means awaiting payment confirmation.
         active:
           type: boolean
+          description: True only when status is ACTIVE.
     ClassroomRequest:
       type: object
       required: [name, schoolYear, active]

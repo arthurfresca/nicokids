@@ -9,6 +9,7 @@ import com.minhaescolinha.core.domain.CoreFailure;
 import com.minhaescolinha.core.domain.Membership;
 import com.minhaescolinha.core.domain.School;
 import com.minhaescolinha.core.domain.SchoolRole;
+import com.minhaescolinha.core.domain.SchoolStatus;
 import java.time.DateTimeException;
 import java.time.ZoneId;
 import java.util.List;
@@ -35,17 +36,14 @@ public class SchoolService {
     }
 
     public School get(Actor actor, UUID id) {
-        return access.read(actor, id);
+        return access.readProfile(actor, id);
     }
 
     @Transactional
     public School create(Actor actor, Input input) {
-        School school = input.toSchool(UUID.randomUUID());
-        if (!actor.platformAdmin()) {
-            if (!school.active()) throw CoreFailure.forbidden("Only platform administrators can create an inactive school");
-            users.findForUpdate(actor.id()).filter(user -> user.active())
-                .orElseThrow(() -> CoreFailure.unauthenticated("Account unavailable"));
-        }
+        School school = input.toSchool(UUID.randomUUID(), SchoolStatus.PENDING);
+        users.findForUpdate(actor.id()).filter(user -> user.active())
+            .orElseThrow(() -> CoreFailure.unauthenticated("Account unavailable"));
         schools.insert(school);
         if (!actor.platformAdmin()) {
             memberships.insert(new Membership(UUID.randomUUID(), school.id(), actor.id(),
@@ -57,8 +55,12 @@ public class SchoolService {
     @Transactional
     public School update(Actor actor, UUID id, Input input) {
         School existing = access.lockForWrite(actor, id);
-        if (input.active() != existing.active()) SchoolAccess.requirePlatformAdmin(actor);
-        School updated = input.toSchool(id);
+        SchoolStatus status = existing.status();
+        if (input.active().isPresent() && input.active().get() != existing.active()) {
+            SchoolAccess.requirePlatformAdmin(actor);
+            status = input.active().get() ? SchoolStatus.ACTIVE : SchoolStatus.INACTIVE;
+        }
+        School updated = input.toSchool(id, status);
         schools.update(updated);
         return updated;
     }
@@ -67,20 +69,30 @@ public class SchoolService {
     public void deactivate(Actor actor, UUID id) {
         SchoolAccess.requirePlatformAdmin(actor);
         School school = access.lockForWrite(actor, id);
-        schools.update(new School(id, school.name(), school.slug(), school.timezone(), school.locale(),
-            school.email(), school.phone(), school.cnpj(), false));
+        schools.update(school.withStatus(SchoolStatus.INACTIVE));
+    }
+
+    @Transactional
+    public School setBanned(Actor actor, UUID id, boolean banned) {
+        SchoolAccess.requirePlatformAdmin(actor);
+        School school = access.lockSchool(id);
+        SchoolStatus status = banned ? SchoolStatus.BANNED :
+            (school.status() == SchoolStatus.BANNED ? SchoolStatus.INACTIVE : school.status());
+        School updated = school.withStatus(status);
+        if (status != school.status()) schools.update(updated);
+        return updated;
     }
 
     public record Input(String name, String slug, String timezone, String locale, Optional<String> email,
-                        Optional<String> phone, Optional<String> cnpj, boolean active) {
-        private School toSchool(UUID id) {
+                        Optional<String> phone, Optional<String> cnpj, Optional<Boolean> active) {
+        private School toSchool(UUID id, SchoolStatus status) {
             try {
                 ZoneId.of(timezone);
             } catch (DateTimeException exception) {
                 throw CoreFailure.invalid("Use a valid time zone such as America/Sao_Paulo");
             }
             return new School(id, name.strip(), slug, timezone, locale.strip(),
-                email.map(ContactDetails::normalizeEmail), ContactDetails.normalizePhone(phone), cnpj, active);
+                email.map(ContactDetails::normalizeEmail), ContactDetails.normalizePhone(phone), cnpj, status);
         }
     }
 }

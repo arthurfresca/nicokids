@@ -8,6 +8,7 @@ import static org.jooq.impl.DSL.selectOne;
 import com.minhaescolinha.core.application.repositories.SchoolRepository;
 import com.minhaescolinha.core.domain.School;
 import com.minhaescolinha.core.domain.SchoolRole;
+import com.minhaescolinha.core.domain.SchoolStatus;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -50,9 +51,9 @@ class JooqSchools implements SchoolRepository {
     @Override
     public void insert(School school) {
         db.insertInto(SCHOOLS, SCHOOLS.ID, SCHOOLS.NAME, SCHOOLS.SLUG, SCHOOLS.TIMEZONE,
-                SCHOOLS.LOCALE, SCHOOLS.EMAIL, SCHOOLS.PHONE, SCHOOLS.CNPJ, SCHOOLS.ACTIVE)
+                SCHOOLS.LOCALE, SCHOOLS.EMAIL, SCHOOLS.PHONE, SCHOOLS.CNPJ, SCHOOLS.STATUS, SCHOOLS.ACTIVE)
             .values(school.id(), school.name(), school.slug(), school.timezone(), school.locale(),
-                school.email().orElse(null), school.phone().orElse(null), school.cnpj().orElse(null), school.active()).execute();
+                school.email().orElse(null), school.phone().orElse(null), school.cnpj().orElse(null), school.status().name(), school.active()).execute();
     }
 
     @Override
@@ -60,7 +61,7 @@ class JooqSchools implements SchoolRepository {
         db.update(SCHOOLS)
             .set(SCHOOLS.NAME, school.name()).set(SCHOOLS.SLUG, school.slug()).set(SCHOOLS.TIMEZONE, school.timezone())
             .set(SCHOOLS.LOCALE, school.locale()).set(SCHOOLS.EMAIL, school.email().orElse(null)).set(SCHOOLS.PHONE, school.phone().orElse(null))
-            .set(SCHOOLS.CNPJ, school.cnpj().orElse(null)).set(SCHOOLS.ACTIVE, school.active())
+            .set(SCHOOLS.CNPJ, school.cnpj().orElse(null)).set(SCHOOLS.STATUS, school.status().name()).set(SCHOOLS.ACTIVE, school.active())
             .where(SCHOOLS.ID.eq(school.id())).execute();
     }
 
@@ -71,13 +72,13 @@ class JooqSchools implements SchoolRepository {
     }
 
     private static Condition administeredBy(UUID userId) {
-        return SCHOOLS.ACTIVE.isTrue().and(exists(selectOne().from(MEMBERSHIPS)
+        return SCHOOLS.STATUS.ne(SchoolStatus.BANNED.name()).and(exists(selectOne().from(MEMBERSHIPS)
             .where(MEMBERSHIPS.SCHOOL_ID.eq(SCHOOLS.ID), MEMBERSHIPS.USER_ID.eq(userId),
                 MEMBERSHIPS.ROLE.eq(SchoolRole.SCHOOL_ADMIN.name()), MEMBERSHIPS.REVOKED_AT.isNull())));
     }
 
     private static School toDomain(Record row) {
         return new School(row.get(SCHOOLS.ID), row.get(SCHOOLS.NAME), row.get(SCHOOLS.SLUG), row.get(SCHOOLS.TIMEZONE),
-            row.get(SCHOOLS.LOCALE), Optional.ofNullable(row.get(SCHOOLS.EMAIL)), Optional.ofNullable(row.get(SCHOOLS.PHONE)), Optional.ofNullable(row.get(SCHOOLS.CNPJ)), row.get(SCHOOLS.ACTIVE));
+            row.get(SCHOOLS.LOCALE), Optional.ofNullable(row.get(SCHOOLS.EMAIL)), Optional.ofNullable(row.get(SCHOOLS.PHONE)), Optional.ofNullable(row.get(SCHOOLS.CNPJ)), SchoolStatus.valueOf(row.get(SCHOOLS.STATUS)));
     }
 }

@@ -8,10 +8,13 @@ import com.minhaescolinha.core.web.dto.response.CreateInvitationResponse;
 import com.minhaescolinha.core.web.dto.response.InvitationResponse;
 import com.minhaescolinha.core.web.dto.response.MembershipResponse;
 import jakarta.validation.Valid;
+import java.net.URI;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.util.UriComponentsBuilder;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,8 +28,12 @@ import org.springframework.web.bind.annotation.RestController;
 class InvitationController {
     private final InvitationService invitations;
 
-    InvitationController(InvitationService invitations) {
+    private final URI invitationPage;
+
+    InvitationController(InvitationService invitations,
+                         @Value("${core.invitation-page:http://localhost:3000/invite}") URI invitationPage) {
         this.invitations = invitations;
+        this.invitationPage = invitationPage;
     }
 
     @GetMapping("/v1/schools/{schoolId}/invitations")
@@ -38,7 +45,9 @@ class InvitationController {
     @ResponseStatus(HttpStatus.CREATED)
     CreateInvitationResponse issue(@AuthenticationPrincipal Actor actor, @PathVariable UUID schoolId,
                                    @Valid @RequestBody CreateInvitationRequest request) {
-        return CreateInvitationResponse.from(invitations.issue(actor, schoolId, request.email(), request.role()));
+        var issued = invitations.issue(actor, schoolId, request.email(), request.role());
+        URI link = UriComponentsBuilder.fromUri(invitationPage).fragment("token=" + issued.token()).build().toUri();
+        return CreateInvitationResponse.from(issued, link);
     }
 
     @DeleteMapping("/v1/schools/{schoolId}/invitations/{id}")
