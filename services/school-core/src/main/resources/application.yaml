@@ -5,6 +5,8 @@ spring:
     exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
   jooq:
     sql-dialect: POSTGRES
+  messages:
+    fallback-to-system-locale: false
   mvc:
     problemdetails:
       enabled: true

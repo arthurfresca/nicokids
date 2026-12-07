@@ -54,7 +54,7 @@ public class StudentService {
     }
 
     private Student find(UUID schoolId, UUID id) {
-        return students.find(schoolId, id).orElseThrow(() -> CoreFailure.missing("Student"));
+        return students.find(schoolId, id).orElseThrow(() -> CoreFailure.missing("missing.student"));
     }
 
     public record Input(String name, Optional<LocalDate> birthDate, boolean active) {

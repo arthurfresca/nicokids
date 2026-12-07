@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Size;
 
 public record InvitedAccountRequest(
     @JsonProperty(required = true) @NotBlank @Size(max = 120) String displayName,
-    @JsonProperty(required = true) @NotBlank @Size(min = 12, max = 72) String password
+    @JsonProperty(required = true) @NotBlank @Size(min = 12, max = 72, message = "{validation.password.size}") String password
 ) {
     InvitationService.NewAccount toCommand() {
         return new InvitationService.NewAccount(displayName, password);

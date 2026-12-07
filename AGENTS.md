@@ -57,6 +57,8 @@ From the repository root, run `mvn -f services/school-core/pom.xml test` for Sch
 
 ## Keep this guide current
 
+- Localize every new user-facing string in the same change, including interface text, validation messages, business errors, and notifications. Use translation keys and update the component's Portuguese (pt-BR, the default) and English catalogs. Keep user-facing text out of source code.
+
 - Read this file before changing the project. Use the relevant code, migration, or API specification for exact behavior and field definitions.
 - Whenever the technology, architecture, development workflow, or an agreed business rule changes, update this file in the same change. Record what changed, where it lives, and any validation or permission rules future sessions need. Move proposals into the implemented section only when the feature exists.
 - Whenever the database data model changes, update the affected service's `docs/data-model.svg` with the new schema, fields, keys, and relationships.
@@ -109,6 +111,9 @@ These are design decisions for future work. The root data-model PNGs are proposa
 - The proposed invoicing job will request the school's student count for the start of the billing period over REST. Retry a failed lookup and make invoice generation safe to rerun for the same school and period.
 
 ## Local development and verification
+
+- School Core logs one INFO access summary per request, with a generated request ID, HTTP method, matched route, status, and duration. Failures log the same ID, with WARN for client errors and ERROR for server errors. Log exception class names and stack frames when available. Keep request bodies, credentials, query strings, and exception messages out of these logs.
+- Give Core exception handlers precedence over default MVC details when returning field validation and malformed input errors. Keep API error copy in messages.properties (Brazilian Portuguese and the fallback) and messages_en.properties. Use message keys in business failures and validation annotations. The MVC locale resolver uses Accept-Language. Return user-facing validation details for registration and keep stack traces in server logs.
 
 - Start the stack with `docker compose up --build -d`. The school web app is on port 3000 and the loopback-only platform admin is on port 3001. The admin proxy exposes the Core API at `/api/school-core/v1`. Set the Core bootstrap credentials as documented in the README when starting with a fresh database.
 - Run `npm run typecheck` for frontend changes and run the affected Maven build or tests for backend changes. For changes to persistence, authorization, or proxy routing, exercise the affected paths against the local Docker stack.

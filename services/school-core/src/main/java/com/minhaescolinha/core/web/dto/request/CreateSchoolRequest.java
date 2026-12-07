@@ -13,12 +13,12 @@ import java.util.Optional;
 
 public record CreateSchoolRequest(
     @JsonProperty(required = true) @NotBlank @Size(max = 150) String name,
-    @JsonProperty(required = true) @NotBlank @Size(max = 80) @Pattern(regexp = "[a-z0-9]+(-[a-z0-9]+)*") String slug,
+    @JsonProperty(required = true) @NotBlank @Size(max = 80) @Pattern(regexp = "[a-z0-9]+(-[a-z0-9]+)*", message = "{validation.slug}") String slug,
     @JsonProperty(required = true) @NotBlank @Size(max = 64) String timezone,
     @JsonProperty(required = true) @NotBlank @Size(max = 32) String locale,
     @JsonSetter(nulls = Nulls.AS_EMPTY) Optional<@Email @Size(max = 254) String> email,
     @JsonSetter(nulls = Nulls.AS_EMPTY) Optional<@Size(max = 32) String> phone,
-    @JsonSetter(nulls = Nulls.AS_EMPTY) Optional<@Pattern(regexp = "[A-Z0-9]{12}[0-9]{2}") String> cnpj
+    @JsonSetter(nulls = Nulls.AS_EMPTY) Optional<@Pattern(regexp = "[A-Z0-9]{12}[0-9]{2}", message = "{validation.cnpj}") String> cnpj
 ) {
     @JsonAnySetter
     void rejectUnknownField(String name, Object value) {

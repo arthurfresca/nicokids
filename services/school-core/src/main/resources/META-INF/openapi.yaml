@@ -2,7 +2,7 @@ openapi: "3.0.3"
 info:
   title: Minha Escolinha School Core API
   version: "0.1.0"
-  description: "School Core REST API for registration, sessions, users, schools, memberships, classrooms, students, and invitations."
+  description: "School Core REST API for registration, sessions, users, schools, memberships, classrooms, students, and invitations. Error messages default to Brazilian Portuguese. Send Accept-Language with an English locale for English error messages."
 servers:
   -
     url: .
@@ -770,7 +770,16 @@ paths:
               schema:
                 $ref: "#/components/schemas/UserResponse"
         "400":
-          $ref: "#/components/responses/BadRequest"
+          description: Registration input is invalid. The detail explains what to correct when the field can be identified.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+              example:
+                title: Bad Request
+                status: 400
+                detail: "Senha: use de 12 a 72 caracteres e no máximo 72 bytes em UTF-8."
+                instance: /v1/registration
         "409":
           $ref: "#/components/responses/Conflict"
   /v1/schools/{schoolId}/invitations:

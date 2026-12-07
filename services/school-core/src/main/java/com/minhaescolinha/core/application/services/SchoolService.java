@@ -43,7 +43,7 @@ public class SchoolService {
     public School create(Actor actor, Profile profile) {
         School school = profile.toSchool(UUID.randomUUID(), SchoolStatus.PENDING);
         users.findForUpdate(actor.id()).filter(user -> user.active())
-            .orElseThrow(() -> CoreFailure.unauthenticated("Account unavailable"));
+            .orElseThrow(() -> CoreFailure.unauthenticated("auth.account-unavailable"));
         schools.insert(school);
         if (!actor.platformAdmin()) {
             memberships.insert(new Membership(UUID.randomUUID(), school.id(), actor.id(),
@@ -90,7 +90,7 @@ public class SchoolService {
             try {
                 ZoneId.of(timezone);
             } catch (DateTimeException exception) {
-                throw CoreFailure.invalid("Use a valid time zone such as America/Sao_Paulo");
+                throw CoreFailure.invalid("school.invalid-timezone");
             }
             return new School(id, name.strip(), slug, timezone, locale.strip(),
                 email.map(ContactDetails::normalizeEmail), ContactDetails.normalizePhone(phone), cnpj, status);

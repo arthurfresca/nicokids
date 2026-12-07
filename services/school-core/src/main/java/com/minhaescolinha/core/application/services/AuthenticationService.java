@@ -38,7 +38,7 @@ public class AuthenticationService {
         var credential = auth.findActiveCredentialForLogin(ContactDetails.normalizeEmail(email));
         String storedHash = credential.map(AuthenticationRepository.Credential::passwordHash).orElse(dummyHash);
         if (!Passwords.supportedByBcrypt(password) || !passwords.matches(password, storedHash) || credential.isEmpty()) {
-            throw CoreFailure.unauthenticated("Invalid email or password");
+            throw CoreFailure.unauthenticated("auth.invalid-credentials");
         }
 
         return issueSession(credential.orElseThrow().userId());
@@ -47,23 +47,23 @@ public class AuthenticationService {
     @Transactional
     public Session socialLogin(SocialProvider provider, String subject, Optional<String> email, Optional<String> name) {
         if (subject == null || subject.isBlank() || subject.length() > 255) {
-            throw CoreFailure.unauthenticated("Social identity unavailable");
+            throw CoreFailure.unauthenticated("auth.identity-unavailable");
         }
         Optional<UUID> existing = identities.findUser(provider, subject);
         UUID userId;
         if (existing.isPresent()) {
             userId = existing.get();
             users.findForUpdate(userId).filter(User::active)
-                .orElseThrow(() -> CoreFailure.unauthenticated("Account unavailable"));
+                .orElseThrow(() -> CoreFailure.unauthenticated("auth.account-unavailable"));
         } else {
             String address = email.map(ContactDetails::normalizeEmail)
                 .filter(value -> value.length() <= 254 && value.matches("[^\\s@]+@[^\\s@]+"))
-                .orElseThrow(() -> CoreFailure.invalid("The provider must share your email address"));
+                .orElseThrow(() -> CoreFailure.invalid("auth.provider-email-required"));
             if (users.findActiveByEmailForUpdate(address).isPresent()) {
-                throw CoreFailure.conflict("An account already uses this email. Sign in using its existing method.");
+                throw CoreFailure.conflict("auth.email-in-use");
             }
             String displayName = name.map(String::strip).filter(value -> !value.isBlank() && value.length() <= 120)
-                .orElseThrow(() -> CoreFailure.invalid("The provider must share your display name"));
+                .orElseThrow(() -> CoreFailure.invalid("auth.provider-name-required"));
             userId = UUID.randomUUID();
             users.insert(new User(userId, address, displayName, Optional.empty(), Optional.empty(), true));
             identities.insert(provider, subject, userId);
@@ -78,7 +78,7 @@ public class AuthenticationService {
         String tokenHash = OpaqueTokens.fingerprint(token);
         auth.createSession(tokenHash, userId, now.plusHours(8));
         Actor actor = auth.findSessionActor(tokenHash, now)
-            .orElseThrow(() -> CoreFailure.unauthenticated("Account unavailable"));
+            .orElseThrow(() -> CoreFailure.unauthenticated("auth.account-unavailable"));
         return new Session(token, actor);
     }
 
@@ -96,7 +96,7 @@ public class AuthenticationService {
     public void bootstrap(String email, String password) {
         if (email.isBlank() && password.isBlank()) return;
         if (!email.contains("@") || email.length() > 254 || password.isBlank()) {
-            throw CoreFailure.invalid("Set a valid bootstrap email and password together");
+            throw CoreFailure.invalid("auth.bootstrap-invalid");
         }
         auth.lockBootstrap();
         if (auth.hasPlatformAdmin()) return;

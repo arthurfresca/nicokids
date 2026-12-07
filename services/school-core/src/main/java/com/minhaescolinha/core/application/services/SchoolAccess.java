@@ -30,7 +30,7 @@ public final class SchoolAccess {
 
     public School readProfile(Actor actor, UUID schoolId) {
         var school = actor.platformAdmin() ? schools.find(schoolId) : schools.findAdministeredBy(schoolId, actor.id());
-        return school.orElseThrow(() -> CoreFailure.missing("School"));
+        return school.orElseThrow(() -> CoreFailure.missing("missing.school"));
     }
 
     // School writes and membership changes take the same lock before checking access.
@@ -41,11 +41,11 @@ public final class SchoolAccess {
     }
 
     School lockSchool(UUID schoolId) {
-        return schools.findForUpdate(schoolId).orElseThrow(() -> CoreFailure.missing("School"));
+        return schools.findForUpdate(schoolId).orElseThrow(() -> CoreFailure.missing("missing.school"));
     }
 
     static void requireOperational(School school) {
-        if (school.status() == SchoolStatus.BANNED) throw CoreFailure.forbidden("School is banned");
+        if (school.status() == SchoolStatus.BANNED) throw CoreFailure.forbidden("school.banned");
     }
 
     boolean canDelegateAdministration(UUID schoolId, UUID userId) {
@@ -53,13 +53,13 @@ public final class SchoolAccess {
     }
 
     public static void requirePlatformAdmin(Actor actor) {
-        if (!actor.platformAdmin()) throw CoreFailure.forbidden("Platform administrator required");
+        if (!actor.platformAdmin()) throw CoreFailure.forbidden("auth.platform-admin-required");
     }
 
     private School authorize(Actor actor, School school) {
         if (actor.platformAdmin() || (school.status() != SchoolStatus.BANNED && memberships.isSchoolAdmin(school.id(), actor.id()))) {
             return school;
         }
-        throw CoreFailure.missing("School");
+        throw CoreFailure.missing("missing.school");
     }
 }

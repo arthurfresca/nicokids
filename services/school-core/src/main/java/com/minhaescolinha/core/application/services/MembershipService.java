@@ -49,7 +49,7 @@ public class MembershipService {
         access.lockForWrite(actor, school);
         SchoolAccess.requirePlatformAdmin(actor);
         User user = users.findActiveByEmailForUpdate(ContactDetails.normalizeEmail(email))
-            .orElseThrow(() -> CoreFailure.missing("Eligible user"));
+            .orElseThrow(() -> CoreFailure.missing("missing.eligible-user"));
         return grant(school, user, role);
     }
 
@@ -62,7 +62,7 @@ public class MembershipService {
         }
 
         Membership membership = existing.get();
-        if (membership.active()) throw CoreFailure.conflict("Membership already exists");
+        if (membership.active()) throw CoreFailure.conflict("membership.duplicate");
         Membership active = membership.change(role, true, OffsetDateTime.now(clock));
         memberships.update(active);
         return new MembershipView(active, user.email(), user.displayName());
@@ -75,12 +75,12 @@ public class MembershipService {
         Membership existing = view.membership();
         if (!actor.platformAdmin() && role == SchoolRole.SCHOOL_ADMIN && active
                 && (existing.role() != role || !existing.active())) {
-            throw CoreFailure.forbidden("Use an invitation to appoint a school administrator");
+            throw CoreFailure.forbidden("membership.admin-invitation");
         }
         if (!active || role != existing.role()) protectLastAdmin(existing);
         if (active) {
-            User user = users.findForUpdate(existing.userId()).orElseThrow(() -> CoreFailure.missing("User"));
-            if (!user.active()) throw CoreFailure.conflict("User is inactive");
+            User user = users.findForUpdate(existing.userId()).orElseThrow(() -> CoreFailure.missing("missing.user"));
+            if (!user.active()) throw CoreFailure.conflict("membership.inactive-user");
         }
 
         Membership updated = existing.change(role, active, OffsetDateTime.now(clock));
@@ -97,14 +97,14 @@ public class MembershipService {
     }
 
     private MembershipView find(UUID school, UUID id) {
-        return memberships.findView(school, id).orElseThrow(() -> CoreFailure.missing("Membership"));
+        return memberships.findView(school, id).orElseThrow(() -> CoreFailure.missing("missing.membership"));
     }
 
 
     private void protectLastAdmin(Membership existing) {
         if (existing.role() == SchoolRole.SCHOOL_ADMIN && existing.active()
                 && !memberships.hasOtherActiveAdmin(existing.schoolId(), existing.id())) {
-            throw CoreFailure.conflict("Assign another school administrator first");
+            throw CoreFailure.conflict("membership.last-admin");
         }
     }
 }

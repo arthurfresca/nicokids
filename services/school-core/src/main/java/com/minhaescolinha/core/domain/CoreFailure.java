@@ -5,32 +5,36 @@ public final class CoreFailure extends RuntimeException {
 
     private final Kind kind;
 
-    private CoreFailure(Kind kind, String message) {
-        super(message);
+    private CoreFailure(Kind kind, String messageKey) {
+        super(messageKey);
         this.kind = kind;
+    }
+
+    public String messageKey() {
+        return getMessage();
     }
 
     public Kind kind() {
         return kind;
     }
 
-    public static CoreFailure invalid(String message) {
-        return new CoreFailure(Kind.INVALID, message);
+    public static CoreFailure invalid(String messageKey) {
+        return new CoreFailure(Kind.INVALID, messageKey);
     }
 
-    public static CoreFailure unauthenticated(String message) {
-        return new CoreFailure(Kind.UNAUTHENTICATED, message);
+    public static CoreFailure unauthenticated(String messageKey) {
+        return new CoreFailure(Kind.UNAUTHENTICATED, messageKey);
     }
 
-    public static CoreFailure forbidden(String message) {
-        return new CoreFailure(Kind.FORBIDDEN, message);
+    public static CoreFailure forbidden(String messageKey) {
+        return new CoreFailure(Kind.FORBIDDEN, messageKey);
     }
 
-    public static CoreFailure missing(String resource) {
-        return new CoreFailure(Kind.NOT_FOUND, resource + " not found");
+    public static CoreFailure missing(String messageKey) {
+        return new CoreFailure(Kind.NOT_FOUND, messageKey);
     }
 
-    public static CoreFailure conflict(String message) {
-        return new CoreFailure(Kind.CONFLICT, message);
+    public static CoreFailure conflict(String messageKey) {
+        return new CoreFailure(Kind.CONFLICT, messageKey);
     }
 }

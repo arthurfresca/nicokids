@@ -60,14 +60,14 @@ public class InvitationService {
     public void revoke(Actor actor, UUID schoolId, UUID id) {
         access.lockForWrite(actor, schoolId);
         SchoolInvitation invitation = invitations.find(schoolId, id)
-            .orElseThrow(() -> CoreFailure.missing("Invitation"));
-        if (invitation.acceptedAt().isPresent()) throw CoreFailure.conflict("Invitation already accepted");
+            .orElseThrow(() -> CoreFailure.missing("missing.invitation"));
+        if (invitation.acceptedAt().isPresent()) throw CoreFailure.conflict("invitation.accepted");
         if (invitation.revokedAt().isEmpty()) invitations.revoke(id, OffsetDateTime.now(clock));
     }
 
     @Transactional
     public MembershipView accept(String token, Optional<Actor> actor, Optional<NewAccount> newAccount) {
-        if (!OpaqueTokens.valid(token)) throw CoreFailure.missing("Invitation");
+        if (!OpaqueTokens.valid(token)) throw CoreFailure.missing("missing.invitation");
         String hash = OpaqueTokens.fingerprint(token);
         SchoolInvitation initial = findByHash(hash);
         // Every operation on a school's invitations and memberships acquires this lock first.
@@ -76,10 +76,10 @@ public class InvitationService {
         OffsetDateTime now = OffsetDateTime.now(clock);
         if (!invitation.availableAt(now) || (invitation.role() == SchoolRole.SCHOOL_ADMIN
                 && !access.canDelegateAdministration(invitation.schoolId(), invitation.createdBy()))) {
-            throw CoreFailure.conflict("Invitation is no longer available");
+            throw CoreFailure.conflict("invitation.unavailable");
         }
         if (actor.isPresent() && newAccount.isPresent()) {
-            throw CoreFailure.invalid("Provide either an authenticated account or registration details");
+            throw CoreFailure.invalid("invitation.identity-choice");
         }
         User user = actor.isPresent() ? existingAccount(actor.get(), invitation) : register(newAccount, invitation);
         MembershipView membership = memberships.grant(invitation.schoolId(), user, invitation.role());
@@ -90,20 +90,20 @@ public class InvitationService {
     private User existingAccount(Actor actor, SchoolInvitation invitation) {
         return users.findForUpdate(actor.id())
             .filter(user -> user.active() && user.email().equals(invitation.email()))
-            .orElseThrow(() -> CoreFailure.forbidden("Sign in with the invited email"));
+            .orElseThrow(() -> CoreFailure.forbidden("invitation.email-mismatch"));
     }
 
     private User register(Optional<NewAccount> registration, SchoolInvitation invitation) {
-        NewAccount details = registration.orElseThrow(() -> CoreFailure.unauthenticated("Sign in or create an account"));
+        NewAccount details = registration.orElseThrow(() -> CoreFailure.unauthenticated("invitation.sign-in-required"));
         if (users.findActiveByEmailForUpdate(invitation.email()).isPresent()) {
-            throw CoreFailure.conflict("Sign in with the existing account");
+            throw CoreFailure.conflict("invitation.existing-account");
         }
         return accounts.register(new User.Profile(invitation.email(), details.displayName(), Optional.empty(),
             Optional.empty(), true), details.password());
     }
 
     private SchoolInvitation findByHash(String hash) {
-        return invitations.findByTokenHash(hash).orElseThrow(() -> CoreFailure.missing("Invitation"));
+        return invitations.findByTokenHash(hash).orElseThrow(() -> CoreFailure.missing("missing.invitation"));
     }
 
 

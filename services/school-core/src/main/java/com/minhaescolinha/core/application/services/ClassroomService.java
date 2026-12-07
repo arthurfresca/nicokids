@@ -53,7 +53,7 @@ public class ClassroomService {
     }
 
     private Classroom find(UUID school, UUID id) {
-        return classrooms.find(school, id).orElseThrow(() -> CoreFailure.missing("Classroom"));
+        return classrooms.find(school, id).orElseThrow(() -> CoreFailure.missing("missing.classroom"));
     }
 
     public record Input(String name, int schoolYear, Optional<Integer> capacity, boolean active) {

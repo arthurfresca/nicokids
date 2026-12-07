@@ -98,7 +98,10 @@ class SocialLoginConfiguration {
                         clock.instant().plus(TICKET_LIFETIME), new AtomicBoolean()));
                     redirectToApp(response, "/?social=complete");
                 })
-                .failureHandler((request, response, failure) -> redirectToApp(response, "/?social=failed")))
+                .failureHandler((request, response, failure) -> {
+                    RequestLogging.recordFailure(request, failure);
+                    redirectToApp(response, "/?social=failed");
+                }))
             .build();
     }
 

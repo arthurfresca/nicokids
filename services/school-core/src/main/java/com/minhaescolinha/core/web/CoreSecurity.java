@@ -16,6 +16,7 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.AccessDeniedHandlerImpl;
 import org.springframework.security.web.authentication.AnonymousAuthenticationFilter;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -23,12 +24,18 @@ import org.springframework.web.filter.OncePerRequestFilter;
 class CoreSecurity {
     @Bean
     SecurityFilterChain security(HttpSecurity http, AuthenticationService auth) throws Exception {
+        var accessDenied = new AccessDeniedHandlerImpl();
         return http
             // Only an explicit bearer token authenticates a request.
             .csrf(csrf -> csrf.disable())
             .sessionManagement(sessions -> sessions.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .exceptionHandling(errors -> errors.authenticationEntryPoint(
-                (request, response, exception) -> response.setStatus(HttpServletResponse.SC_UNAUTHORIZED)))
+            .exceptionHandling(errors -> errors.authenticationEntryPoint((request, response, exception) -> {
+                RequestLogging.recordFailure(request, exception);
+                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            }).accessDeniedHandler((request, response, exception) -> {
+                RequestLogging.recordFailure(request, exception);
+                accessDenied.handle(request, response, exception);
+            }))
             .authorizeHttpRequests(routes -> routes
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 .requestMatchers(HttpMethod.GET, "/v1/social/providers", "/actuator/health", "/openapi.yaml", "/swagger-ui.html",

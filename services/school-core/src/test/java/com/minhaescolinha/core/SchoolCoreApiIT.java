@@ -20,6 +20,7 @@ import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.springframework.mock.web.MockHttpSession;
 import java.util.List;
+import java.util.Locale;
 import java.util.UUID;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CyclicBarrier;
@@ -28,6 +29,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -35,6 +37,8 @@ import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -983,6 +987,56 @@ class SchoolCoreApiIT {
         session.setAttribute(SocialLoginTicket.SESSION_ATTRIBUTE, new SocialLoginTicket(provider, subject, email,
             Optional.of("Social User"), expiry, new AtomicBoolean()));
         return session;
+    }
+
+    @Test
+    @ExtendWith(OutputCaptureExtension.class)
+    void registrationExplainsValidationAndLogsTheFailureWithoutCredentials(CapturedOutput output) throws Exception {
+        request(post("/v1/registration"), null, """
+            {"email":"validation-private@example.test","displayName":"Sample User","password":"privatepw"}
+            """).andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.detail").value("Senha: use de 12 a 72 caracteres e no máximo 72 bytes em UTF-8."));
+
+        String logs = output.getAll();
+        assertThat(logs).contains("method=POST route=/v1/registration status=400", "HTTP failure requestId=",
+            "org.springframework.web.bind.MethodArgumentNotValidException", "at org.springframework.")
+            .doesNotContain("validation-private@example.test", "privatepw");
+
+        request(post("/v1/registration"), null, """
+            {"displayName":"Sample User","password":"example-password"}
+            """).andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.detail").value("Preencha corretamente o campo E-mail."));
+    }
+
+    @Test
+    void localizesValidationAndBusinessErrorsAndDefaultsToPortuguese() throws Exception {
+        String registration = """
+            {"email":"example@example.test","displayName":"Sample User","cpf":"123","password":"example-password"}
+            """;
+        request(post("/v1/registration").header("Accept-Language", "en-US").locale(Locale.US), null, registration)
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.title").value("Bad Request"))
+            .andExpect(jsonPath("$.detail").value("CPF: enter 11 digits without punctuation."));
+        request(post("/v1/registration").header("Accept-Language", "fr-FR").locale(Locale.FRANCE), null, registration)
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.title").value("Requisição inválida"))
+            .andExpect(jsonPath("$.detail").value("CPF: informe 11 dígitos, sem pontos ou traço."));
+
+        String login = """
+            {"email":"unknown-login@example.test","password":"example-password"}
+            """;
+        request(post(SESSION).header("Accept-Language", "en").locale(Locale.ENGLISH), null, login)
+            .andExpect(status().isUnauthorized())
+            .andExpect(jsonPath("$.detail").value("Invalid email or password"));
+        request(post(SESSION), null, login)
+            .andExpect(status().isUnauthorized())
+            .andExpect(jsonPath("$.detail").value("E-mail ou senha inválidos."));
+        request(post("/v1/registration").header("Accept-Language", "en").locale(Locale.ENGLISH), null, """
+            {"displayName":"Sample User","password":"example-password"}
+            """).andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.detail").value("Enter a valid value for Email."));
+        request(post("/v1/session/memberships"), admin, null).andExpect(status().isMethodNotAllowed())
+            .andExpect(jsonPath("$.detail").value("Método HTTP não permitido para esta rota."));
     }
 
     private String login(String email) throws Exception {

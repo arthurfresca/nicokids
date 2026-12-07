@@ -12,7 +12,7 @@ final class Passwords {
 
     static void requireValid(String password) {
         if (password == null || password.isBlank() || password.length() < 12 || !supportedByBcrypt(password)) {
-            throw CoreFailure.invalid("Password must be at least 12 characters and at most 72 UTF-8 bytes");
+            throw CoreFailure.invalid("password.policy");
         }
     }
 }

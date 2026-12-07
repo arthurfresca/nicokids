@@ -32,7 +32,7 @@ public class AccountService {
 
     public User get(Actor actor, UUID id) {
         if (!actor.id().equals(id)) SchoolAccess.requirePlatformAdmin(actor);
-        return users.find(id).orElseThrow(() -> CoreFailure.missing("User"));
+        return users.find(id).orElseThrow(() -> CoreFailure.missing("missing.user"));
     }
 
     @Transactional
@@ -84,12 +84,12 @@ public class AccountService {
     }
 
     private User requireLockedUser(UUID id) {
-        return users.findForUpdate(id).orElseThrow(() -> CoreFailure.missing("User"));
+        return users.findForUpdate(id).orElseThrow(() -> CoreFailure.missing("missing.user"));
     }
 
     private void ensureCanDeactivate(UUID id) {
         if (auth.isPlatformAdmin(id) || memberships.hasActiveMembership(id)) {
-            throw CoreFailure.conflict("Revoke active school memberships before deactivation. Platform administrators are protected.");
+            throw CoreFailure.conflict("account.protected");
         }
     }
 }

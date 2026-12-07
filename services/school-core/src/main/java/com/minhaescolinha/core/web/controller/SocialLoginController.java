@@ -39,10 +39,10 @@ class SocialLoginController {
     @PostMapping("/v1/social/exchange")
     ResponseEntity<LoginResponse> exchange(HttpServletRequest request,
                                          @RequestHeader("X-Core-Social-Exchange") String exchange) {
-        if (!"true".equals(exchange)) throw CoreFailure.invalid("Invalid session exchange");
+        if (!"true".equals(exchange)) throw CoreFailure.invalid("auth.invalid-exchange");
         var session = request.getSession(false);
         var ticket = SocialLoginTicket.from(session).filter(value -> value.consume(clock.instant()))
-            .orElseThrow(() -> CoreFailure.unauthenticated("Social sign-in expired or already used"));
+            .orElseThrow(() -> CoreFailure.unauthenticated("auth.exchange-expired"));
         session.invalidate();
         var result = authentication.socialLogin(ticket.provider(), ticket.subject(), ticket.email(), ticket.name());
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(LoginResponse.from(result));
