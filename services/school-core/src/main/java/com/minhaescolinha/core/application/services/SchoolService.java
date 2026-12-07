@@ -40,8 +40,8 @@ public class SchoolService {
     }
 
     @Transactional
-    public School create(Actor actor, Input input) {
-        School school = input.toSchool(UUID.randomUUID(), SchoolStatus.PENDING);
+    public School create(Actor actor, Profile profile) {
+        School school = profile.toSchool(UUID.randomUUID(), SchoolStatus.PENDING);
         users.findForUpdate(actor.id()).filter(user -> user.active())
             .orElseThrow(() -> CoreFailure.unauthenticated("Account unavailable"));
         schools.insert(school);
@@ -53,14 +53,15 @@ public class SchoolService {
     }
 
     @Transactional
-    public School update(Actor actor, UUID id, Input input) {
+    public School update(Actor actor, UUID id, Profile profile, Optional<Boolean> requestedActive) {
         School existing = access.lockForWrite(actor, id);
         SchoolStatus status = existing.status();
-        if (input.active().isPresent() && input.active().get() != existing.active()) {
+        boolean active = requestedActive.orElse(existing.active());
+        if (active != existing.active()) {
             SchoolAccess.requirePlatformAdmin(actor);
-            status = input.active().get() ? SchoolStatus.ACTIVE : SchoolStatus.INACTIVE;
+            status = active ? SchoolStatus.ACTIVE : SchoolStatus.INACTIVE;
         }
-        School updated = input.toSchool(id, status);
+        School updated = profile.toSchool(id, status);
         schools.update(updated);
         return updated;
     }
@@ -83,8 +84,8 @@ public class SchoolService {
         return updated;
     }
 
-    public record Input(String name, String slug, String timezone, String locale, Optional<String> email,
-                        Optional<String> phone, Optional<String> cnpj, Optional<Boolean> active) {
+    public record Profile(String name, String slug, String timezone, String locale, Optional<String> email,
+                          Optional<String> phone, Optional<String> cnpj) {
         private School toSchool(UUID id, SchoolStatus status) {
             try {
                 ZoneId.of(timezone);

@@ -233,7 +233,7 @@ class SchoolCoreApiIT {
             .andExpect(jsonPath("$.name").value("Updated School"))
             .andExpect(jsonPath("$.phone").value("1234"))
             .andExpect(jsonPath("$.cnpj").value("12345678000199"));
-        request(post(SCHOOLS), admin, schoolBody("profile-own", true)).andExpect(status().isConflict());
+        request(post(SCHOOLS), admin, schoolCreateBody("profile-own")).andExpect(status().isConflict());
         request(delete(ownSchool), manager, null).andExpect(status().isForbidden());
     }
 
@@ -354,7 +354,7 @@ class SchoolCoreApiIT {
 
         String schoolProfile = """
             {"name":"School","slug":"identity-fields","timezone":"UTC","locale":"pt-BR",
-             "active":true,"cnpj":"ABCDEF12345699"}
+             "cnpj":"ABCDEF12345699"}
             """;
         request(post(SCHOOLS), admin, schoolProfile.replace("ABCDEF12345699", "bad"))
             .andExpect(status().isBadRequest());
@@ -372,7 +372,7 @@ class SchoolCoreApiIT {
             {"email":"admin@example.test"}
             """).andExpect(status().isBadRequest());
         request(post(SCHOOLS), admin, """
-            {"name":"School","timezone":"UTC","locale":"pt-BR","active":true}
+            {"name":"School","timezone":"UTC","locale":"pt-BR"}
             """).andExpect(status().isBadRequest());
         request(post(USERS), admin, """
             {"email":"incomplete@example.test","displayName":"Incomplete","active":true}
@@ -527,7 +527,7 @@ class SchoolCoreApiIT {
         user(ownerEmail);
         user(guestEmail);
         String owner = login(ownerEmail);
-        String school = SCHOOLS + "/" + createdId(request(post(SCHOOLS), owner, schoolBody(slug, false)));
+        String school = SCHOOLS + "/" + createdId(request(post(SCHOOLS), owner, schoolCreateBody(slug)));
         if (deactivate) request(delete(school), admin, null).andExpect(status().isNoContent());
         String students = school + "/students";
         String invitations = school + "/invitations";
@@ -645,7 +645,7 @@ class SchoolCoreApiIT {
             """;
         return Stream.of(
             List.of("name", "slug", "timezone", "locale").stream()
-                .map(field -> Arguments.of(SCHOOLS, field, schoolBody("required-field", true))),
+                .map(field -> Arguments.of(SCHOOLS, field, schoolCreateBody("required-field"))),
             List.of("email", "displayName", "password", "active").stream()
                 .map(field -> Arguments.of(USERS, field, validUser)),
             List.of("email", "password").stream()
@@ -714,7 +714,7 @@ class SchoolCoreApiIT {
             .andExpect(jsonPath("$[0].role").value("SCHOOL_ADMIN"));
         request(get(other), owner, null).andExpect(status().isNotFound());
         request(get(USERS), owner, null).andExpect(status().isForbidden());
-        request(post(SCHOOLS), owner, schoolBody("self-created", true)).andExpect(status().isConflict());
+        request(post(SCHOOLS), owner, schoolCreateBody("self-created")).andExpect(status().isConflict());
         request(get(SCHOOLS), owner, null).andExpect(jsonPath("$.length()").value(1));
     }
 
@@ -885,14 +885,20 @@ class SchoolCoreApiIT {
     }
 
     @Test
-    void creationIgnoresActivationRequestedByAnyCallerAndDeactivationClearsPendingStatus() throws Exception {
+    void creationRejectsLifecycleFieldsForAnyCallerAndValidRegistrationRemainsPending() throws Exception {
         String email = "forced-pending@example.test";
         user(email);
         String account = login(email);
-        String own = SCHOOLS + "/" + createdId(request(post(SCHOOLS), account, schoolBody("forced-pending", true))
+        for (String token : List.of(account, admin)) {
+            request(post(SCHOOLS), token, schoolBody("forced-pending", true)).andExpect(status().isBadRequest());
+            var manipulated = (ObjectNode) json.readTree(schoolCreateBody("forced-pending"));
+            manipulated.put("status", "ACTIVE");
+            request(post(SCHOOLS), token, json.writeValueAsString(manipulated)).andExpect(status().isBadRequest());
+        }
+        String own = SCHOOLS + "/" + createdId(request(post(SCHOOLS), account, schoolCreateBody("forced-pending"))
             .andExpect(jsonPath("$.status").value("PENDING"))
             .andExpect(jsonPath("$.active").value(false)));
-        String managed = SCHOOLS + "/" + createdId(request(post(SCHOOLS), admin, schoolBody("platform-pending", true))
+        String managed = SCHOOLS + "/" + createdId(request(post(SCHOOLS), admin, schoolCreateBody("platform-pending"))
             .andExpect(jsonPath("$.status").value("PENDING"))
             .andExpect(jsonPath("$.active").value(false)));
 
@@ -913,12 +919,18 @@ class SchoolCoreApiIT {
     }
 
     private String school(String slug) throws Exception {
-        String school = SCHOOLS + "/" + createdId(request(post(SCHOOLS), admin, schoolBody(slug, false))
+        String school = SCHOOLS + "/" + createdId(request(post(SCHOOLS), admin, schoolCreateBody(slug))
             .andExpect(jsonPath("$.status").value("PENDING"))
             .andExpect(jsonPath("$.active").value(false)));
         request(put(school), admin, schoolBody(slug, true)).andExpect(status().isOk())
             .andExpect(jsonPath("$.status").value("ACTIVE"));
         return school;
+    }
+
+    private static String schoolCreateBody(String slug) {
+        return """
+            {"name":"Test School","slug":"%s","timezone":"America/Sao_Paulo","locale":"pt-BR"}
+            """.formatted(slug);
     }
 
     private static String schoolBody(String slug, boolean active) {

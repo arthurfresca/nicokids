@@ -18,7 +18,7 @@ public record SchoolRequest(@JsonProperty(required = true) @NotBlank @Size(max =
                             @JsonSetter(nulls = Nulls.AS_EMPTY) Optional<@Size(max = 32) String> phone,
                             @JsonSetter(nulls = Nulls.AS_EMPTY) Optional<@Pattern(regexp = "[A-Z0-9]{12}[0-9]{2}") String> cnpj,
                             @JsonSetter(nulls = Nulls.AS_EMPTY) Optional<Boolean> active) {
-    public SchoolService.Input toCommand() {
-        return new SchoolService.Input(name, slug, timezone, locale, email, phone, cnpj, active);
+    public SchoolService.Profile toCommand() {
+        return new SchoolService.Profile(name, slug, timezone, locale, email, phone, cnpj);
     }
 }

@@ -255,14 +255,14 @@ paths:
     post:
       tags: [Schools]
       summary: Create a school
-      description: Any authenticated account can register a school. The server creates it with PENDING status and active false regardless of the request. A self-service creator receives its initial SCHOOL_ADMIN membership atomically. A platform administrator creating a school on behalf of someone is not automatically assigned a membership.
+      description: Any authenticated account can register a school. The server creates it with PENDING status and active false. The creation request accepts profile fields only. A self-service creator receives its initial SCHOOL_ADMIN membership atomically. A platform administrator creating a school on behalf of someone is not automatically assigned a membership.
       operationId: createSchool
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SchoolRequest"
+              $ref: "#/components/schemas/CreateSchoolRequest"
       responses:
         "201":
           description: Record created.
@@ -1151,6 +1151,47 @@ components:
           writeOnly: true
           description: Omit or send null to preserve the existing password. A replacement must have at least 12 characters and at most 72 UTF-8 bytes.
           nullable: true
+    CreateSchoolRequest:
+      type: object
+      additionalProperties: false
+      required: [name, slug, timezone, locale]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+          pattern: "\\S"
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+        timezone:
+          type: string
+          minLength: 1
+          maxLength: 64
+          pattern: "\\S"
+          description: Java ZoneId such as America/Sao_Paulo.
+        locale:
+          type: string
+          minLength: 1
+          maxLength: 32
+          pattern: "\\S"
+          example: pt-BR
+        email:
+          type: string
+          format: email
+          maxLength: 254
+          nullable: true
+        phone:
+          type: string
+          maxLength: 32
+          nullable: true
+        cnpj:
+          type: string
+          pattern: "^[A-Z0-9]{12}[0-9]{2}$"
+          nullable: true
+          description: Fourteen characters without punctuation. The last two characters are digits.
     SchoolRequest:
       type: object
       required: [name, slug, timezone, locale]
@@ -1194,7 +1235,7 @@ components:
         active:
           type: boolean
           nullable: true
-          description: Ignored on creation. On update, omit or send null to preserve the state. Only a platform administrator can change it.
+          description: Omit or send null to preserve the state. Only a platform administrator can change it.
     SchoolResponse:
       type: object
       required: [id, name, slug, timezone, locale, email, phone, cnpj, status, active]

@@ -128,7 +128,7 @@
   <text class="mono" x="754" y="1049">GET    /v1/schools/{schoolId}/students/{id}             200</text>
   <text class="mono" x="754" y="1078">PUT    /v1/schools/{schoolId}/students/{id}             200</text>
   <text class="mono" x="754" y="1107">DELETE /v1/schools/{schoolId}/students/{id}             204</text>
-  <text class="body" x="38" y="1172">New schools start PENDING and inactive. Only a platform administrator activates a school after payment confirmation.</text>
+  <text class="body" x="38" y="1172">School creation accepts profile fields only and starts PENDING and inactive. Only a platform administrator activates a school after payment confirmation.</text>
   <text class="body" x="38" y="1200">School administrators invite any school role and manage administrators in their own school.</text>
   <text class="body" x="38" y="1228">The invitation response contains a shareable link. Accepting adds a role and preserves other memberships.</text>
   <text class="mono" x="38" y="1256">GET /v1/session/memberships · 200 · Active memberships and school activation flags</text>

@@ -27,8 +27,11 @@ CREATE TABLE schools (
     email varchar(254),
     phone varchar(32),
     cnpj varchar(14) CHECK (cnpj ~ '^[A-Z0-9]{12}[0-9]{2}$'),
-    active boolean NOT NULL DEFAULT true,
-    created_at timestamptz NOT NULL DEFAULT now()
+    active boolean NOT NULL DEFAULT false,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    status text NOT NULL DEFAULT 'PENDING',
+    CONSTRAINT schools_status_check CHECK (status IN ('PENDING', 'ACTIVE', 'INACTIVE', 'BANNED')),
+    CONSTRAINT schools_status_active_check CHECK (active = (status = 'ACTIVE'))
 );
 
 CREATE TABLE memberships (
@@ -63,3 +66,30 @@ CREATE TABLE login_sessions (
 );
 CREATE INDEX login_sessions_user_idx ON login_sessions (user_id);
 CREATE INDEX login_sessions_expiry_idx ON login_sessions (expires_at);
+
+CREATE TABLE students (
+    id uuid PRIMARY KEY,
+    school_id uuid NOT NULL REFERENCES schools(id),
+    name varchar(150) NOT NULL,
+    birth_date date,
+    active boolean NOT NULL DEFAULT true,
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX students_school_idx ON students (school_id);
+
+CREATE TABLE school_invitations (
+    id uuid PRIMARY KEY,
+    school_id uuid NOT NULL REFERENCES schools(id),
+    email varchar(254) NOT NULL CHECK (email = lower(email)),
+    role text NOT NULL CHECK (role IN ('SCHOOL_ADMIN', 'TEACHER', 'GUARDIAN')),
+    created_by uuid NOT NULL REFERENCES users(id),
+    token_hash char(64) NOT NULL UNIQUE,
+    expires_at timestamptz NOT NULL,
+    accepted_at timestamptz,
+    revoked_at timestamptz,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    CHECK (accepted_at IS NULL OR revoked_at IS NULL)
+);
+
+CREATE INDEX school_invitations_school_idx ON school_invitations (school_id);
