@@ -11,6 +11,7 @@ import com.minhaescolinha.core.domain.SchoolRole;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import org.jooq.Condition;
 import org.jooq.DSLContext;
 import org.jooq.Record;
 import org.springframework.stereotype.Repository;
@@ -31,9 +32,7 @@ class JooqSchools implements SchoolRepository {
     @Override
     public List<School> listAdministeredBy(UUID userId) {
         return db.selectFrom(SCHOOLS)
-            .where(SCHOOLS.ACTIVE.isTrue(), exists(selectOne().from(MEMBERSHIPS)
-                .where(MEMBERSHIPS.SCHOOL_ID.eq(SCHOOLS.ID), MEMBERSHIPS.USER_ID.eq(userId),
-                    MEMBERSHIPS.ROLE.eq(SchoolRole.SCHOOL_ADMIN.name()), MEMBERSHIPS.REVOKED_AT.isNull())))
+            .where(administeredBy(userId))
             .orderBy(SCHOOLS.NAME, SCHOOLS.ID)
             .fetch(JooqSchools::toDomain);
     }
@@ -63,6 +62,18 @@ class JooqSchools implements SchoolRepository {
             .set(SCHOOLS.LOCALE, school.locale()).set(SCHOOLS.EMAIL, school.email().orElse(null)).set(SCHOOLS.PHONE, school.phone().orElse(null))
             .set(SCHOOLS.CNPJ, school.cnpj().orElse(null)).set(SCHOOLS.ACTIVE, school.active())
             .where(SCHOOLS.ID.eq(school.id())).execute();
+    }
+
+    @Override
+    public Optional<School> findAdministeredBy(UUID schoolId, UUID userId) {
+        return db.selectFrom(SCHOOLS).where(SCHOOLS.ID.eq(schoolId), administeredBy(userId))
+            .fetchOptional(JooqSchools::toDomain);
+    }
+
+    private static Condition administeredBy(UUID userId) {
+        return SCHOOLS.ACTIVE.isTrue().and(exists(selectOne().from(MEMBERSHIPS)
+            .where(MEMBERSHIPS.SCHOOL_ID.eq(SCHOOLS.ID), MEMBERSHIPS.USER_ID.eq(userId),
+                MEMBERSHIPS.ROLE.eq(SchoolRole.SCHOOL_ADMIN.name()), MEMBERSHIPS.REVOKED_AT.isNull())));
     }
 
     private static School toDomain(Record row) {

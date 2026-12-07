@@ -38,11 +38,13 @@ The admin proxy exposes the same REST API used by the React app at `http://local
 | Schools | `GET/POST /schools` | `GET/PUT/DELETE /schools/{schoolId}` |
 | Memberships | `GET/POST /schools/{schoolId}/memberships` | `GET/PUT/DELETE /schools/{schoolId}/memberships/{id}` |
 | Classrooms | `GET/POST /schools/{schoolId}/classrooms` | `GET/PUT/DELETE /schools/{schoolId}/classrooms/{id}` |
+| Students | `GET/POST /schools/{schoolId}/students` | `GET/PUT/DELETE /schools/{schoolId}/students/{id}` |
+| Invitations | `GET/POST /schools/{schoolId}/invitations` | `DELETE /schools/{schoolId}/invitations/{id}` |
 
-- Platform admins manage users and schools and can assign the `SCHOOL_ADMIN` role.
-- School admins manage their own active school's profile, classrooms, and teacher or guardian memberships. Only platform admins can change a school's active state. Only platform admins can grant, change, or revoke school-admin memberships. Teacher and guardian accounts do not have management access.
-- Create a user before assigning a membership using their email and one of `SCHOOL_ADMIN`, `TEACHER`, or `GUARDIAN`. Membership updates accept `role` and `active`. Deletions deactivate or revoke records. An active membership prevents user deactivation, and a school's last administrator cannot be removed until a replacement is assigned.
-- Local sign-in is intended for the development stack. Public signup, Google/Facebook login, and invitation delivery are not part of this CRUD implementation.
+- Register a local account with `POST /registration`, then sign in and call `POST /schools` with `active: true`. The creator receives the initial `SCHOOL_ADMIN` membership. Platform administrators keep global management and can assign the `SCHOOL_ADMIN` role.
+- School admins manage their own active school's profile, students, classrooms, and teacher or guardian memberships. Only platform admins can change a school's active state. Only platform admins can grant, change, or revoke school-admin memberships. Teacher and guardian accounts do not have management access.
+- Platform administrators may grant a membership directly to an existing active account. School administrators issue invitations for teachers or guardians. Share the returned token privately and submit it once to `POST /invitations/accept` with the invited account signed in or with an `account` object containing a new display name and password. Membership updates accept `role` and `active`. Deletions deactivate or revoke records. An active membership prevents user deactivation, and a school's last administrator cannot be removed until a replacement is assigned.
+- Invitations support manual sharing and local accounts. Automated delivery and Google/Facebook sign-in are planned.
 
 ### School Core architecture
 

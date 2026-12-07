@@ -42,9 +42,13 @@ public class MembershipService {
     @Transactional
     public MembershipView create(Actor actor, UUID school, String email, SchoolRole role) {
         access.lockActiveForWrite(actor, school);
-        authorizeRole(actor, role);
+        SchoolAccess.requirePlatformAdmin(actor);
         User user = users.findActiveByEmailForUpdate(ContactDetails.normalizeEmail(email))
             .orElseThrow(() -> CoreFailure.missing("Eligible user"));
+        return grant(school, user, role);
+    }
+
+    MembershipView grant(UUID school, User user, SchoolRole role) {
         var existing = memberships.find(school, user.id(), role);
         if (existing.isEmpty()) {
             Membership membership = new Membership(UUID.randomUUID(), school, user.id(), role, Optional.empty());

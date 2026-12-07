@@ -38,6 +38,16 @@ public class AccountService {
     @Transactional
     public User create(Actor actor, User.Profile profile, String password) {
         SchoolAccess.requirePlatformAdmin(actor);
+        return saveNewAccount(profile, password);
+    }
+
+    @Transactional
+    public User register(User.Profile profile, String password) {
+        return saveNewAccount(new User.Profile(profile.email(), profile.displayName(), profile.phone(),
+            profile.cpf(), true), password);
+    }
+
+    private User saveNewAccount(User.Profile profile, String password) {
         Passwords.requireValid(password);
         User user = User.fromProfile(UUID.randomUUID(), profile);
         String passwordHash = passwords.hash(password);

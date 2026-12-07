@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description" viewBox="0 0 1440 1010" width="1440" height="1010">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description" viewBox="0 0 1440 1405" width="1440" height="1405">
   <title id="title">School Core data model</title>
   <desc id="description">PostgreSQL · core.public · V1__core_management.sql</desc>
   <style>
@@ -87,4 +87,27 @@
   <text class="mono" x="520" y="876">users   1 ── 0..* login_sessions</text>
   <text class="body" x="38" y="937">PK primary key · FK foreign key · UQ unique · IDX index · ? nullable. Unmarked fields are required.</text>
   <text class="body" x="38" y="969">Membership roles · SCHOOL_ADMIN, TEACHER, GUARDIAN</text>
+  <rect x="36" y="1010" width="550" height="272" rx="10" fill="#fff" stroke="#cbd6df" />
+  <rect x="37" y="1011" width="548" height="43" rx="9" fill="#e8f0f8" />
+  <text class="heading" x="52" y="1038">students</text>
+  <text class="mono" x="52" y="1077">PK id · uuid</text>
+  <text class="mono" x="52" y="1102">FK school_id · uuid → schools.id · IDX</text>
+  <text class="mono" x="52" y="1127">name · varchar(150)</text>
+  <text class="mono" x="52" y="1152">birth_date · date · ?</text>
+  <text class="mono" x="52" y="1177">active · boolean · default true</text>
+  <text class="mono" x="52" y="1202">created_at · timestamptz · default now()</text>
+  <text class="body" x="52" y="1246">One school can have many students.</text>
+  <rect x="610" y="1010" width="794" height="360" rx="10" fill="#fff" stroke="#cbd6df" />
+  <rect x="611" y="1011" width="792" height="43" rx="9" fill="#e8f0f8" />
+  <text class="heading" x="626" y="1038">school_invitations</text>
+  <text class="mono" x="626" y="1077">PK id · uuid</text>
+  <text class="mono" x="626" y="1102">FK school_id · uuid → schools.id · IDX</text>
+  <text class="mono" x="626" y="1127">email · varchar(254) · lowercase</text>
+  <text class="mono" x="626" y="1152">role · text · SCHOOL_ADMIN, TEACHER, GUARDIAN</text>
+  <text class="mono" x="626" y="1177">FK created_by · uuid → users.id</text>
+  <text class="mono" x="626" y="1202">UQ token_hash · char(64)</text>
+  <text class="mono" x="626" y="1227">expires_at · timestamptz</text>
+  <text class="mono" x="626" y="1252">accepted_at / revoked_at · timestamptz · ? · mutually exclusive</text>
+  <text class="mono" x="626" y="1277">created_at · timestamptz · default now()</text>
+  <text class="body" x="626" y="1320">Each school and inviting user can have many invitations.</text>
 </svg>

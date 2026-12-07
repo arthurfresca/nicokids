@@ -33,7 +33,7 @@ class CoreSecurity {
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 .requestMatchers(HttpMethod.GET, "/actuator/health", "/openapi.yaml", "/swagger-ui.html",
                     "/swagger-ui/**", "/v3/api-docs/swagger-config").permitAll()
-                .requestMatchers(HttpMethod.POST, "/v1/session").permitAll()
+                .requestMatchers(HttpMethod.POST, "/v1/session", "/v1/registration", "/v1/invitations/accept").permitAll()
                 .requestMatchers("/v1/**").authenticated()
                 .anyRequest().denyAll())
             .addFilterBefore(new BearerFilter(auth), AnonymousAuthenticationFilter.class)

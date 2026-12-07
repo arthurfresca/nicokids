@@ -233,7 +233,7 @@ class SchoolCoreApiIT {
             .andExpect(jsonPath("$.phone").value("1234"))
             .andExpect(jsonPath("$.cnpj").value("12345678000199"));
         request(post(SCHOOLS), admin, schoolBody("profile-own", true)).andExpect(status().isConflict());
-        request(post(SCHOOLS), manager, schoolBody("not-allowed", true)).andExpect(status().isForbidden());
+        request(post(SCHOOLS), manager, schoolBody("not-allowed", false)).andExpect(status().isForbidden());
         request(delete(ownSchool), manager, null).andExpect(status().isForbidden());
     }
 
@@ -280,7 +280,7 @@ class SchoolCoreApiIT {
             .andExpect(jsonPath("$.revokedAt").isNotEmpty());
         request(delete(user), admin, null).andExpect(status().isNoContent());
         request(put(membership), manager, guardian).andExpect(status().isConflict());
-        request(post(school + "/memberships"), manager, membershipBody(memberEmail, "TEACHER"))
+        request(post(school + "/memberships"), admin, membershipBody(memberEmail, "TEACHER"))
             .andExpect(status().isNotFound());
     }
 
@@ -629,6 +629,142 @@ class SchoolCoreApiIT {
             });
             return new int[] {firstResult.get(15, TimeUnit.SECONDS), secondResult.get(15, TimeUnit.SECONDS)};
         }
+    }
+
+    @Test
+    void selfRegistrationAndSchoolCreationGrantOnlyTheNewSchool() throws Exception {
+        String email = "self-registration@example.test";
+        String registration = """
+            {"email":"self-registration@example.test","displayName":"School Owner","password":"example-password"}
+            """;
+        request(post("/v1/registration"), null, registration).andExpect(status().isCreated())
+            .andExpect(jsonPath("$.active").value(true));
+        request(post("/v1/registration"), null, registration).andExpect(status().isConflict());
+        String owner = login(email);
+        String school = SCHOOLS + "/" + createdId(request(post(SCHOOLS), owner, schoolBody("self-created", true)));
+        String other = school("unrelated-self-registration");
+        request(get(school + "/memberships"), owner, null).andExpect(status().isOk())
+            .andExpect(jsonPath("$.length()").value(1))
+            .andExpect(jsonPath("$[0].role").value("SCHOOL_ADMIN"));
+        request(get(other), owner, null).andExpect(status().isNotFound());
+        request(get(USERS), owner, null).andExpect(status().isForbidden());
+        request(post(SCHOOLS), owner, schoolBody("self-created", true)).andExpect(status().isConflict());
+        request(get(SCHOOLS), owner, null).andExpect(jsonPath("$.length()").value(1));
+    }
+
+    @Test
+    void schoolAdminManagesStudentsWithSchoolIsolationAndPlatformOverride() throws Exception {
+        String own = school("student-owner");
+        String other = school("student-other");
+        String email = "student-manager@example.test";
+        user(email);
+        member(own, email, "SCHOOL_ADMIN");
+        String manager = login(email);
+        String data = """
+            {"name":"Student Example","birthDate":"2020-01-01","active":true}
+            """;
+        String students = own + "/students";
+
+        request(post(students), manager, data.replace("2020", "2200")).andExpect(status().isBadRequest());
+        String id = createdId(request(post(students), manager, data));
+        request(get(students), manager, null).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(1));
+        request(get(students + "/" + id), admin, null).andExpect(status().isOk())
+            .andExpect(jsonPath("$.birthDate").value("2020-01-01"));
+        request(put(other + "/students/" + id), admin, data).andExpect(status().isNotFound());
+        request(post(other + "/students"), manager, data).andExpect(status().isNotFound());
+        request(put(students + "/" + id), manager, data.replace("2020-01-01", "2021-02-03")).andExpect(status().isOk())
+            .andExpect(jsonPath("$.birthDate").value("2021-02-03"));
+        request(delete(students + "/" + id), manager, null).andExpect(status().isNoContent());
+        request(get(students + "/" + id), admin, null).andExpect(status().isOk())
+            .andExpect(jsonPath("$.active").value(false));
+    }
+
+    @Test
+    void schoolAdminInvitesTeacherToRegisterAndTokenCanOnlyBeUsedOnce() throws Exception {
+        String school = school("teacher-invite");
+        String owner = "teacher-invite-owner@example.test";
+        user(owner);
+        member(school, owner, "SCHOOL_ADMIN");
+        String manager = login(owner);
+        String email = "invited-new-teacher@example.test";
+        String invitations = school + "/invitations";
+
+        request(post(school + "/memberships"), manager, membershipBody(email, "TEACHER"))
+            .andExpect(status().isForbidden());
+        request(post(invitations), manager, membershipBody(email, "SCHOOL_ADMIN"))
+            .andExpect(status().isForbidden());
+        JsonNode issued = body(request(post(invitations), manager, membershipBody(email, "TEACHER"))
+            .andExpect(status().isCreated()));
+        String token = issued.required("token").asText();
+        String acceptance = """
+            {"token":"%s","account":{"displayName":"Invited Teacher","password":"example-password"}}
+            """.formatted(token);
+        int[] results = runTogether(
+            () -> request(post("/v1/invitations/accept"), null, acceptance).andReturn().getResponse().getStatus(),
+            () -> request(post("/v1/invitations/accept"), null, acceptance).andReturn().getResponse().getStatus());
+        assertThat(results).containsExactlyInAnyOrder(200, 409);
+        assertThat(login(email)).isNotBlank();
+        request(get(school + "/memberships"), manager, null).andExpect(status().isOk())
+            .andExpect(jsonPath("$[?(@.email == 'invited-new-teacher@example.test')].role").value(org.hamcrest.Matchers.contains("TEACHER")));
+        request(get(invitations), manager, null).andExpect(status().isOk())
+            .andExpect(jsonPath("$[0].acceptedAt").isNotEmpty()).andExpect(jsonPath("$[0].token").doesNotExist());
+    }
+
+    @Test
+    void existingAccountInvitationsRequireMatchingSignInAndSchoolScopedRevocation() throws Exception {
+        String school = school("existing-account-invite");
+        String other = school("existing-account-invite-other");
+        String email = "invited-existing@example.test";
+        user(email);
+        String invited = login(email);
+        JsonNode issued = body(request(post(school + "/invitations"), admin, membershipBody(email, "GUARDIAN"))
+            .andExpect(status().isCreated()));
+        String acceptance = """
+            {"token":"%s"}
+            """.formatted(issued.required("token").asText());
+        String id = issued.required("invitation").required("id").asText();
+
+        request(post("/v1/invitations/accept"), null, acceptance).andExpect(status().isUnauthorized());
+        request(post("/v1/invitations/accept"), admin, acceptance).andExpect(status().isForbidden());
+        request(delete(other + "/invitations/" + id), admin, null).andExpect(status().isNotFound());
+        request(post("/v1/invitations/accept"), invited, acceptance).andExpect(status().isOk())
+            .andExpect(jsonPath("$.role").value("GUARDIAN"));
+        request(delete(school + "/invitations/" + id), admin, null).andExpect(status().isConflict());
+
+        JsonNode another = body(request(post(school + "/invitations"), admin, membershipBody(email, "TEACHER"))
+            .andExpect(status().isCreated()));
+        request(delete(school + "/invitations/" + another.required("invitation").required("id").asText()), admin, null)
+            .andExpect(status().isNoContent());
+        request(post("/v1/invitations/accept"), invited,
+            acceptance.replace(issued.required("token").asText(), another.required("token").asText()))
+            .andExpect(status().isConflict());
+    }
+
+    @Test
+    void platformCanInviteNewSchoolAdminAndExpiredInvitesCannotCreateAccounts() throws Exception {
+        String school = school("platform-admin-invite");
+        String expiredEmail = "expired-invited-account@example.test";
+        JsonNode expired = body(request(post(school + "/invitations"), admin, membershipBody(expiredEmail, "GUARDIAN"))
+            .andExpect(status().isCreated()));
+        jdbc.update("update school_invitations set expires_at = now() - interval '1 minute' where id = ?",
+            UUID.fromString(expired.required("invitation").required("id").asText()));
+        String registration = """
+            {"token":"%s","account":{"displayName":"Invited Admin","password":"example-password"}}
+            """;
+        request(post("/v1/invitations/accept"), null, registration.formatted(expired.required("token").asText()))
+            .andExpect(status().isConflict());
+        request(post(SESSION), null, """
+            {"email":"expired-invited-account@example.test","password":"example-password"}
+            """).andExpect(status().isUnauthorized());
+
+        String newAdmin = "platform-invited-admin@example.test";
+        JsonNode issued = body(request(post(school + "/invitations"), admin, membershipBody(newAdmin, "SCHOOL_ADMIN"))
+            .andExpect(status().isCreated()));
+        request(post("/v1/invitations/accept"), null, registration.formatted(issued.required("token").asText()))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.role").value("SCHOOL_ADMIN"));
+        String token = login(newAdmin);
+        request(get(school), token, null).andExpect(status().isOk());
+        request(get(USERS), token, null).andExpect(status().isForbidden());
     }
 
     private String login(String email) throws Exception {

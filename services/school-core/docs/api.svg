@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description" viewBox="0 0 1440 925" width="1440" height="925">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description" viewBox="0 0 1440 1230" width="1440" height="1230">
   <title id="title">School Core API</title>
   <desc id="description">REST endpoints · relative to the service or /api/school-core on the admin proxy</desc>
   <style>
@@ -110,6 +110,24 @@
   <text class="tag" x="754" y="766">DELETE</text>
   <text class="mono" x="826" y="766">/v1/schools/{schoolId}/classrooms/{id}</text>
   <text class="tag" x="1356" y="766">204</text>
-  <text class="body" x="38" y="843">Public routes · GET /actuator/health and POST /v1/session. Other routes require a bearer token.</text>
+  <text class="body" x="38" y="843">Public routes · GET /actuator/health and POST /v1/session, /v1/registration, and /v1/invitations/accept.</text>
   <text class="body" x="38" y="875">School routes enforce administrator scope. DELETE deactivates or revokes records and returns HTTP 204.</text>
+  <rect x="36" y="925" width="666" height="212" rx="10" fill="#fff" stroke="#cbd6df" />
+  <rect x="37" y="926" width="664" height="43" rx="9" fill="#e8f0f8" />
+  <text class="heading" x="52" y="953">Registration and invitations</text>
+  <text class="mono" x="52" y="991">POST   /v1/registration                                 201</text>
+  <text class="mono" x="52" y="1020">GET    /v1/schools/{schoolId}/invitations               200</text>
+  <text class="mono" x="52" y="1049">POST   /v1/schools/{schoolId}/invitations               201</text>
+  <text class="mono" x="52" y="1078">DELETE /v1/schools/{schoolId}/invitations/{id}          204</text>
+  <text class="mono" x="52" y="1107">POST   /v1/invitations/accept                           200</text>
+  <rect x="738" y="925" width="666" height="212" rx="10" fill="#fff" stroke="#cbd6df" />
+  <rect x="739" y="926" width="664" height="43" rx="9" fill="#e8f0f8" />
+  <text class="heading" x="754" y="953">Students</text>
+  <text class="mono" x="754" y="991">GET    /v1/schools/{schoolId}/students                  200</text>
+  <text class="mono" x="754" y="1020">POST   /v1/schools/{schoolId}/students                  201</text>
+  <text class="mono" x="754" y="1049">GET    /v1/schools/{schoolId}/students/{id}             200</text>
+  <text class="mono" x="754" y="1078">PUT    /v1/schools/{schoolId}/students/{id}             200</text>
+  <text class="mono" x="754" y="1107">DELETE /v1/schools/{schoolId}/students/{id}             204</text>
+  <text class="body" x="38" y="1172">Authenticated users can create an active school and receive its initial school administrator membership.</text>
+  <text class="body" x="38" y="1200">School administrators issue invitations. Platform administrators can also grant memberships directly.</text>
 </svg>

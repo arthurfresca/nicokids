@@ -9,6 +9,7 @@ public interface SchoolRepository {
     List<School> list();
     List<School> listAdministeredBy(UUID userId);
     Optional<School> find(UUID schoolId);
+    Optional<School> findAdministeredBy(UUID schoolId, UUID userId);
     Optional<School> findForUpdate(UUID schoolId);
     void insert(School school);
     void update(School school);

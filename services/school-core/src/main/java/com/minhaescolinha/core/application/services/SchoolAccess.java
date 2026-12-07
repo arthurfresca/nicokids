@@ -17,7 +17,8 @@ public final class SchoolAccess {
     }
 
     public School read(Actor actor, UUID schoolId) {
-        return authorize(actor, schools.find(schoolId).orElseThrow(() -> CoreFailure.missing("School")));
+        var school = actor.platformAdmin() ? schools.find(schoolId) : schools.findAdministeredBy(schoolId, actor.id());
+        return school.orElseThrow(() -> CoreFailure.missing("School"));
     }
 
     // School writes and membership changes take the same lock before checking access.

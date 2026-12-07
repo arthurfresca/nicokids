@@ -2,7 +2,7 @@ openapi: "3.0.3"
 info:
   title: Minha Escolinha School Core API
   version: "0.1.0"
-  description: "School Core REST API for sessions, users, schools, memberships, and classrooms."
+  description: "School Core REST API for registration, sessions, users, schools, memberships, classrooms, students, and invitations."
 servers:
   -
     url: .
@@ -23,6 +23,8 @@ tags:
     name: Memberships
   -
     name: Classrooms
+  - name: Students
+  - name: Invitations
 paths:
   /actuator/health:
     get:
@@ -236,7 +238,7 @@ paths:
     post:
       tags: [Schools]
       summary: Create a school
-      description: Requires a platform administrator.
+      description: An authenticated account can create an active school and receives its initial SCHOOL_ADMIN membership atomically. A platform administrator can also create inactive schools and is not automatically assigned a membership.
       operationId: createSchool
       requestBody:
         required: true
@@ -352,7 +354,7 @@ paths:
     post:
       tags: [Memberships]
       summary: Create or reactivate a membership
-      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. The school and target user must be active. Only a platform administrator can assign SCHOOL_ADMIN. An existing revoked membership for the same user and role is reactivated.
+      description: Direct grants require a platform administrator and an active school and account. School administrators grant new memberships through invitations. An existing revoked membership for the same user and role is reactivated.
       operationId: createMembership
       requestBody:
         required: true
@@ -561,6 +563,243 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "404":
           $ref: "#/components/responses/NotFound"
+  /v1/schools/{schoolId}/students:
+    parameters:
+      -
+        $ref: "#/components/parameters/SchoolId"
+    get:
+      tags: [Students]
+      summary: List students
+      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. Includes inactive students.
+      operationId: listStudents
+      responses:
+        "200":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StudentResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    post:
+      tags: [Students]
+      summary: Create a student
+      description: "Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. The school must be active."
+      operationId: createStudent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StudentRequest"
+      responses:
+        "201":
+          description: Record created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /v1/schools/{schoolId}/students/{id}:
+    parameters:
+      -
+        $ref: "#/components/parameters/SchoolId"
+      -
+        $ref: "#/components/parameters/Id"
+    get:
+      tags: [Students]
+      summary: Get a student
+      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school.
+      operationId: getStudent
+      responses:
+        "200":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      tags: [Students]
+      summary: Update a student
+      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. The school must be active. Omitted birth date is cleared.
+      operationId: updateStudent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StudentRequest"
+      responses:
+        "200":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+    delete:
+      tags: [Students]
+      summary: Deactivate a student
+      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. The student record is preserved.
+      operationId: deactivateStudent
+      responses:
+        "204":
+          description: Operation completed. No response body.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /v1/registration:
+    post:
+      tags: [Users]
+      summary: Register an active local account
+      operationId: registerAccount
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegistrationRequest"
+      responses:
+        "201":
+          description: Account created. Sign in through the session endpoint.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /v1/schools/{schoolId}/invitations:
+    parameters:
+      - $ref: "#/components/parameters/SchoolId"
+    get:
+      tags: [Invitations]
+      summary: List invitations for a school
+      description: Requires a platform administrator or active school administrator for this school. Tokens are omitted.
+      operationId: listSchoolInvitations
+      responses:
+        "200":
+          description: Invitations for this school.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/InvitationResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    post:
+      tags: [Invitations]
+      summary: Issue an invitation
+      description: The school must be active. School administrators can invite teachers and guardians. Platform administrators can invite any school role. The response contains the token once for manual sharing.
+      operationId: createSchoolInvitation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateInvitationRequest"
+      responses:
+        "201":
+          description: Invitation issued.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateInvitationResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /v1/schools/{schoolId}/invitations/{id}:
+    parameters:
+      - $ref: "#/components/parameters/SchoolId"
+      - $ref: "#/components/parameters/Id"
+    delete:
+      tags: [Invitations]
+      summary: Revoke an unaccepted invitation
+      operationId: revokeSchoolInvitation
+      responses:
+        "204":
+          description: Invitation revoked or already revoked.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /v1/invitations/accept:
+    post:
+      tags: [Invitations]
+      summary: Accept an invitation once
+      description: Sign in with the invited email or provide details to create a new local account for that email. Accepting the invitation grants its school membership.
+      operationId: acceptSchoolInvitation
+      security:
+        - bearerAuth: []
+        - {}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AcceptInvitationRequest"
+      responses:
+        "200":
+          description: Membership granted.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MembershipResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
 components:
   securitySchemes:
     bearerAuth:
@@ -612,6 +851,69 @@ components:
           schema:
             $ref: "#/components/schemas/Problem"
   schemas:
+    RegistrationRequest:
+      type: object
+      required: [email, displayName, password]
+      properties:
+        email: {type: string, format: email, maxLength: 254}
+        displayName: {type: string, minLength: 1, maxLength: 120}
+        phone: {type: string, maxLength: 32, nullable: true}
+        cpf: {type: string, pattern: '^[0-9]{11}$', nullable: true}
+        password: {type: string, format: password, minLength: 12, maxLength: 72, writeOnly: true, description: Maximum 72 UTF-8 bytes.}
+    StudentRequest:
+      type: object
+      required: [name, active]
+      properties:
+        name: {type: string, minLength: 1, maxLength: 150}
+        birthDate: {type: string, format: date, nullable: true, description: Today or an earlier date.}
+        active: {type: boolean}
+    StudentResponse:
+      allOf:
+        - $ref: "#/components/schemas/StudentRequest"
+        - type: object
+          required: [id, schoolId]
+          properties:
+            id: {type: string, format: uuid}
+            schoolId: {type: string, format: uuid}
+    CreateInvitationRequest:
+      type: object
+      required: [email, role]
+      properties:
+        email: {type: string, format: email, maxLength: 254}
+        role:
+          $ref: "#/components/schemas/SchoolRole"
+    InvitationResponse:
+      type: object
+      required: [id, schoolId, email, role, createdBy, expiresAt]
+      properties:
+        id: {type: string, format: uuid}
+        schoolId: {type: string, format: uuid}
+        email: {type: string, format: email}
+        role:
+          $ref: "#/components/schemas/SchoolRole"
+        createdBy: {type: string, format: uuid}
+        expiresAt: {type: string, format: date-time}
+        acceptedAt: {type: string, format: date-time, nullable: true}
+        revokedAt: {type: string, format: date-time, nullable: true}
+    CreateInvitationResponse:
+      type: object
+      required: [invitation, token]
+      properties:
+        invitation:
+          $ref: "#/components/schemas/InvitationResponse"
+        token: {type: string, minLength: 43, maxLength: 43, description: Single-use invitation secret shown only when issued.}
+    AcceptInvitationRequest:
+      type: object
+      required: [token]
+      properties:
+        token: {type: string, minLength: 1, maxLength: 100}
+        account:
+          type: object
+          nullable: true
+          required: [displayName, password]
+          properties:
+            displayName: {type: string, minLength: 1, maxLength: 120}
+            password: {type: string, format: password, minLength: 12, maxLength: 72, writeOnly: true, description: Maximum 72 UTF-8 bytes.}
     Health:
       type: object
       required: [status]
