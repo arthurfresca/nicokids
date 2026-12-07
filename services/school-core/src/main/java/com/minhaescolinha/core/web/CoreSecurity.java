@@ -31,7 +31,8 @@ class CoreSecurity {
                 (request, response, exception) -> response.setStatus(HttpServletResponse.SC_UNAUTHORIZED)))
             .authorizeHttpRequests(routes -> routes
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-                .requestMatchers(HttpMethod.GET, "/actuator/health").permitAll()
+                .requestMatchers(HttpMethod.GET, "/actuator/health", "/openapi.yaml", "/swagger-ui.html",
+                    "/swagger-ui/**", "/v3/api-docs/swagger-config").permitAll()
                 .requestMatchers(HttpMethod.POST, "/v1/session").permitAll()
                 .requestMatchers("/v1/**").authenticated()
                 .anyRequest().denyAll())

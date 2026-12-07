@@ -86,7 +86,23 @@ Communication and School Core should still return `UP`. The Digital Agenda healt
 Each service owns its database and migrations. Add Flyway migrations to that service's `src/main/resources/db/migration` directory as domain tables are introduced. Communication and Digital Agenda can use School Core's REST API for permission checks as those operations are implemented. Keep request timeouts bounded and treat unavailable authorization checks as temporary failures.
 
 
-## Data models
+
+## Service documentation
+
+With the relevant Compose services and `platform-admin` running, open Swagger UI on the local admin proxy. From a service directly, the UI is available at `/swagger-ui.html` and its YAML at `/openapi.yaml`. Springdoc supplies the Swagger UI and reads the canonical YAML. During `process-resources`, Maven copies that YAML into the static resources served by Spring Boot. Edit the spec under `src/main/resources/META-INF/`.
+
+| Service | Swagger UI | OpenAPI source | API diagram | Current PostgreSQL model |
+| --- | --- | --- | --- | --- |
+| School Core | [Swagger UI](http://localhost:3001/api/school-core/swagger-ui.html) | [YAML](services/school-core/src/main/resources/META-INF/openapi.yaml) | [API](services/school-core/docs/api.svg) | [Schema](services/school-core/docs/data-model.svg) |
+| Communication | [Swagger UI](http://localhost:3001/api/communication/swagger-ui.html) | [YAML](services/communication/src/main/resources/META-INF/openapi.yaml) | [API](services/communication/docs/api.svg) | [Schema](services/communication/docs/data-model.svg) |
+| Digital Agenda | [Swagger UI](http://localhost:3001/api/digital-agenda/swagger-ui.html) | [YAML](services/digital-agenda/src/main/resources/META-INF/openapi.yaml) | [API](services/digital-agenda/docs/api.svg) | [Schema](services/digital-agenda/docs/data-model.svg) |
+| Billing | [Swagger UI](http://localhost:3001/api/billing/swagger-ui.html) | [YAML](services/billing/src/main/resources/META-INF/openapi.yaml) | [API](services/billing/docs/api.svg) | [Schema](services/billing/docs/data-model.svg) |
+
+To try a protected School Core route, execute `POST /v1/session` in Swagger UI and paste its returned token into **Authorize**. Use local credentials and sample data when testing operations that modify records.
+
+The SVGs describe the implemented API and database schema. Billing, Communication, and Digital Agenda currently expose health checks and have no application tables. The PNGs below are design proposals.
+
+## Data model proposals
 
 - [School Core](data-model-school-core.png) owns schools, manual activation, identities, invitations, and school relationships.
 - [Billing](data-model-billing.png) owns module access plans, pricing rules, invoices, payments, and overdue history.

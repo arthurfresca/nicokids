@@ -1,0 +1,946 @@
+openapi: "3.0.3"
+info:
+  title: Minha Escolinha School Core API
+  version: "0.1.0"
+  description: "School Core REST API for sessions, users, schools, memberships, and classrooms."
+servers:
+  -
+    url: .
+    description: Same service or admin proxy that serves this specification.
+security:
+  -
+    bearerAuth: []
+tags:
+  -
+    name: Health
+  -
+    name: Session
+  -
+    name: Users
+  -
+    name: Schools
+  -
+    name: Memberships
+  -
+    name: Classrooms
+paths:
+  /actuator/health:
+    get:
+      tags: [Health]
+      summary: Check service health
+      operationId: getSchoolCoreHealth
+      security: []
+      responses:
+        "200":
+          description: Health status when the service is available.
+          content:
+            "application/vnd.spring-boot.actuator.v3+json":
+              schema:
+                $ref: "#/components/schemas/Health"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+        "503":
+          description: "The service or a health contributor, such as PostgreSQL, is unavailable."
+          content:
+            "application/vnd.spring-boot.actuator.v3+json":
+              schema:
+                $ref: "#/components/schemas/Health"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+  /v1/session:
+    post:
+      tags: [Session]
+      summary: Sign in
+      description: Verify local email and password and issue an access token.
+      operationId: createSession
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          description: "The email or password is invalid, or the account is unavailable."
+          content:
+            "application/problem+json":
+              schema:
+                $ref: "#/components/schemas/Problem"
+    get:
+      tags: [Session]
+      summary: Get the signed-in account
+      description: Return the account associated with the current bearer token.
+      operationId: getSession
+      responses:
+        "200":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionUserResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    delete:
+      tags: [Session]
+      summary: Sign out
+      description: Revoke the current bearer token.
+      operationId: deleteSession
+      responses:
+        "204":
+          description: Operation completed. No response body.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /v1/users:
+    get:
+      tags: [Users]
+      summary: List users
+      description: Requires a platform administrator.
+      operationId: listUsers
+      responses:
+        "200":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    post:
+      tags: [Users]
+      summary: Create a user
+      description: Requires a platform administrator. A local password is required.
+      operationId: createUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateUserRequest"
+      responses:
+        "201":
+          description: Record created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /v1/users/{id}:
+    parameters:
+      -
+        $ref: "#/components/parameters/Id"
+    get:
+      tags: [Users]
+      summary: Get a user
+      description: Platform administrators can read any user. Other authenticated users can read their own record.
+      operationId: getUser
+      responses:
+        "200":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      tags: [Users]
+      summary: Update a user
+      description: Requires a platform administrator. Omit the password or send null to retain it. Omitted optional profile fields are cleared.
+      operationId: updateUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateUserRequest"
+      responses:
+        "200":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+    delete:
+      tags: [Users]
+      summary: Deactivate a user
+      description: Requires a platform administrator. Platform administrators and users with active school memberships are protected from deactivation.
+      operationId: deactivateUser
+      responses:
+        "204":
+          description: Operation completed. No response body.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /v1/schools:
+    get:
+      tags: [Schools]
+      summary: List schools
+      description: Platform admins see all schools. Other users see active schools where they have a SCHOOL_ADMIN membership.
+      operationId: listSchools
+      responses:
+        "200":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SchoolResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    post:
+      tags: [Schools]
+      summary: Create a school
+      description: Requires a platform administrator.
+      operationId: createSchool
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SchoolRequest"
+      responses:
+        "201":
+          description: Record created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SchoolResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /v1/schools/{schoolId}:
+    parameters:
+      -
+        $ref: "#/components/parameters/SchoolId"
+    get:
+      tags: [Schools]
+      summary: Get a school
+      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school.
+      operationId: getSchool
+      responses:
+        "200":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SchoolResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      tags: [Schools]
+      summary: Update a school
+      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. Only a platform administrator can change the active flag. Omitted optional contact fields are cleared.
+      operationId: updateSchool
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SchoolRequest"
+      responses:
+        "200":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SchoolResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+    delete:
+      tags: [Schools]
+      summary: Deactivate a school
+      description: Requires a platform administrator. Records and memberships are preserved.
+      operationId: deactivateSchool
+      responses:
+        "204":
+          description: Operation completed. No response body.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /v1/schools/{schoolId}/memberships:
+    parameters:
+      -
+        $ref: "#/components/parameters/SchoolId"
+    get:
+      tags: [Memberships]
+      summary: List memberships
+      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. Includes revoked memberships.
+      operationId: listMemberships
+      responses:
+        "200":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MembershipResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    post:
+      tags: [Memberships]
+      summary: Create or reactivate a membership
+      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. The school and target user must be active. Only a platform administrator can assign SCHOOL_ADMIN. An existing revoked membership for the same user and role is reactivated.
+      operationId: createMembership
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMembershipRequest"
+      responses:
+        "201":
+          description: Record created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MembershipResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /v1/schools/{schoolId}/memberships/{id}:
+    parameters:
+      -
+        $ref: "#/components/parameters/SchoolId"
+      -
+        $ref: "#/components/parameters/Id"
+    get:
+      tags: [Memberships]
+      summary: Get a membership
+      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school.
+      operationId: getMembership
+      responses:
+        "200":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MembershipResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      tags: [Memberships]
+      summary: Update a membership
+      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. Only a platform administrator can assign or change SCHOOL_ADMIN memberships. The last active school administrator is protected.
+      operationId: updateMembership
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateMembershipRequest"
+      responses:
+        "200":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MembershipResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+    delete:
+      tags: [Memberships]
+      summary: Revoke a membership
+      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. Only a platform administrator can revoke a SCHOOL_ADMIN membership. The last active administrator is protected.
+      operationId: revokeMembership
+      responses:
+        "204":
+          description: Operation completed. No response body.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /v1/schools/{schoolId}/classrooms:
+    parameters:
+      -
+        $ref: "#/components/parameters/SchoolId"
+    get:
+      tags: [Classrooms]
+      summary: List classrooms
+      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. Includes inactive classrooms.
+      operationId: listClassrooms
+      responses:
+        "200":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ClassroomResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    post:
+      tags: [Classrooms]
+      summary: Create a classroom
+      description: "Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. The school must be active. Classroom names are unique per school and year, case-insensitively."
+      operationId: createClassroom
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClassroomRequest"
+      responses:
+        "201":
+          description: Record created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClassroomResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /v1/schools/{schoolId}/classrooms/{id}:
+    parameters:
+      -
+        $ref: "#/components/parameters/SchoolId"
+      -
+        $ref: "#/components/parameters/Id"
+    get:
+      tags: [Classrooms]
+      summary: Get a classroom
+      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school.
+      operationId: getClassroom
+      responses:
+        "200":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClassroomResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      tags: [Classrooms]
+      summary: Update a classroom
+      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. The school must be active. Omitted capacity is cleared.
+      operationId: updateClassroom
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClassroomRequest"
+      responses:
+        "200":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClassroomResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+    delete:
+      tags: [Classrooms]
+      summary: Deactivate a classroom
+      description: Requires a platform administrator or an active SCHOOL_ADMIN membership for this school. The classroom record is preserved.
+      operationId: deactivateClassroom
+      responses:
+        "204":
+          description: Operation completed. No response body.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Opaque session token
+  parameters:
+    SchoolId:
+      name: schoolId
+      in: path
+      required: true
+      description: School UUID.
+      schema:
+        type: string
+        format: uuid
+    Id:
+      name: id
+      in: path
+      required: true
+      description: Resource UUID.
+      schema:
+        type: string
+        format: uuid
+  responses:
+    BadRequest:
+      description: "Missing, malformed, or invalid request fields."
+      content:
+        "application/problem+json":
+          schema:
+            $ref: "#/components/schemas/Problem"
+    Unauthorized:
+      description: "Missing, expired, revoked, or invalid bearer token."
+    Forbidden:
+      description: The authenticated account lacks permission for the operation.
+      content:
+        "application/problem+json":
+          schema:
+            $ref: "#/components/schemas/Problem"
+    NotFound:
+      description: "The resource does not exist or its school is outside the caller’s management scope."
+      content:
+        "application/problem+json":
+          schema:
+            $ref: "#/components/schemas/Problem"
+    Conflict:
+      description: The operation conflicts with existing data or a business rule.
+      content:
+        "application/problem+json":
+          schema:
+            $ref: "#/components/schemas/Problem"
+  schemas:
+    Health:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          description: Overall Spring Boot Actuator status.
+          enum: [UP, DOWN, OUT_OF_SERVICE, UNKNOWN]
+    Problem:
+      type: object
+      required: [title, status]
+      properties:
+        type:
+          type: string
+          format: uri-reference
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+          format: uri-reference
+    SchoolRole:
+      type: string
+      enum: [SCHOOL_ADMIN, TEACHER, GUARDIAN]
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          format: password
+          minLength: 1
+          maxLength: 72
+          writeOnly: true
+    LoginResponse:
+      type: object
+      required: [token, user]
+      properties:
+        token:
+          type: string
+          pattern: "^[A-Za-z0-9_-]{43}$"
+          description: Opaque bearer token. The session expires after eight hours.
+        user:
+          $ref: "#/components/schemas/SessionUserResponse"
+    SessionUserResponse:
+      type: object
+      required: [id, displayName, platformAdmin]
+      properties:
+        id:
+          type: string
+          format: uuid
+        displayName:
+          type: string
+        platformAdmin:
+          type: boolean
+    UserResponse:
+      type: object
+      required: [id, email, displayName, phone, cpf, active]
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        displayName:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: "\\S"
+        phone:
+          type: string
+          maxLength: 32
+          nullable: true
+        cpf:
+          type: string
+          pattern: "^[0-9]{11}$"
+          nullable: true
+          description: Eleven digits without punctuation.
+        active:
+          type: boolean
+    CreateUserRequest:
+      type: object
+      required: [email, displayName, active, password]
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        displayName:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: "\\S"
+        phone:
+          type: string
+          maxLength: 32
+          nullable: true
+        cpf:
+          type: string
+          pattern: "^[0-9]{11}$"
+          nullable: true
+          description: Eleven digits without punctuation.
+        active:
+          type: boolean
+        password:
+          type: string
+          format: password
+          minLength: 12
+          maxLength: 72
+          writeOnly: true
+          description: Password of at least 12 characters and at most 72 UTF-8 bytes.
+    UpdateUserRequest:
+      type: object
+      required: [email, displayName, active]
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        displayName:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: "\\S"
+        phone:
+          type: string
+          maxLength: 32
+          nullable: true
+        cpf:
+          type: string
+          pattern: "^[0-9]{11}$"
+          nullable: true
+          description: Eleven digits without punctuation.
+        active:
+          type: boolean
+        password:
+          type: string
+          format: password
+          minLength: 12
+          maxLength: 72
+          writeOnly: true
+          description: Omit or send null to preserve the existing password. A replacement must have at least 12 characters and at most 72 UTF-8 bytes.
+          nullable: true
+    SchoolRequest:
+      type: object
+      required: [name, slug, timezone, locale, active]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+          pattern: "\\S"
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+        timezone:
+          type: string
+          minLength: 1
+          maxLength: 64
+          pattern: "\\S"
+          description: Java ZoneId such as America/Sao_Paulo.
+        locale:
+          type: string
+          minLength: 1
+          maxLength: 32
+          pattern: "\\S"
+          example: pt-BR
+        email:
+          type: string
+          format: email
+          maxLength: 254
+          nullable: true
+        phone:
+          type: string
+          maxLength: 32
+          nullable: true
+        cnpj:
+          type: string
+          pattern: "^[A-Z0-9]{12}[0-9]{2}$"
+          nullable: true
+          description: Fourteen characters without punctuation. The last two characters are digits.
+        active:
+          type: boolean
+    SchoolResponse:
+      type: object
+      required: [id, name, slug, timezone, locale, email, phone, cnpj, active]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+          pattern: "\\S"
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+        timezone:
+          type: string
+          minLength: 1
+          maxLength: 64
+          pattern: "\\S"
+          description: Java ZoneId such as America/Sao_Paulo.
+        locale:
+          type: string
+          minLength: 1
+          maxLength: 32
+          pattern: "\\S"
+          example: pt-BR
+        email:
+          type: string
+          format: email
+          maxLength: 254
+          nullable: true
+        phone:
+          type: string
+          maxLength: 32
+          nullable: true
+        cnpj:
+          type: string
+          pattern: "^[A-Z0-9]{12}[0-9]{2}$"
+          nullable: true
+          description: Fourteen characters without punctuation. The last two characters are digits.
+        active:
+          type: boolean
+    ClassroomRequest:
+      type: object
+      required: [name, schoolYear, active]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: "\\S"
+        schoolYear:
+          type: integer
+          format: int32
+          minimum: 1900
+          maximum: 2200
+        capacity:
+          type: integer
+          format: int32
+          minimum: 1
+          nullable: true
+        active:
+          type: boolean
+    ClassroomResponse:
+      type: object
+      required: [id, schoolId, name, schoolYear, capacity, active]
+      properties:
+        id:
+          type: string
+          format: uuid
+        schoolId:
+          type: string
+          format: uuid
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: "\\S"
+        schoolYear:
+          type: integer
+          format: int32
+          minimum: 1900
+          maximum: 2200
+        capacity:
+          type: integer
+          format: int32
+          minimum: 1
+          nullable: true
+        active:
+          type: boolean
+    CreateMembershipRequest:
+      type: object
+      required: [email, role]
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+          description: Email of an existing active account.
+        role:
+          $ref: "#/components/schemas/SchoolRole"
+    UpdateMembershipRequest:
+      type: object
+      required: [role, active]
+      properties:
+        role:
+          $ref: "#/components/schemas/SchoolRole"
+        active:
+          type: boolean
+    MembershipResponse:
+      type: object
+      required: [id, schoolId, userId, email, displayName, role, revokedAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        schoolId:
+          type: string
+          format: uuid
+        userId:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        displayName:
+          type: string
+        role:
+          $ref: "#/components/schemas/SchoolRole"
+        revokedAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: Null while the membership is active.

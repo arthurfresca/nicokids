@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description" viewBox="0 0 1440 925" width="1440" height="925">
+  <title id="title">School Core API</title>
+  <desc id="description">REST endpoints · relative to the service or /api/school-core on the admin proxy</desc>
+  <style>
+    text { fill: #192b39; font-family: system-ui, sans-serif; }
+    .title { font-size: 38px; font-weight: 750; }
+    .subtitle { font-size: 17px; fill: #425665; }
+    .heading { font-size: 20px; font-weight: 700; fill: #17447a; }
+    .body { font-size: 15px; }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-size: 15px; }
+    .small { font-size: 13px; fill: #425665; }
+    .tag { font-family: ui-monospace, Consolas, monospace; font-size: 14px; font-weight: 700; fill: #17447a; }
+  </style>
+  <rect width="100%" height="100%" fill="#f3f6f8" />
+  <text class="title" x="36" y="58">School Core API</text>
+  <text class="subtitle" x="38" y="91">REST endpoints · relative to the service or /api/school-core on the admin proxy</text>
+  <rect x="36" y="125" width="666" height="149" rx="10" fill="#fff" stroke="#cbd6df" />
+  <rect x="37" y="126" width="664" height="43" rx="9" fill="#e8f0f8" stroke="none" />
+  <text class="heading" x="52" y="153">Health</text>
+  <text class="small" x="644" y="152">HTTP</text>
+  <text class="tag" x="52" y="191">GET</text>
+  <text class="mono" x="124" y="191">/actuator/health</text>
+  <text class="tag" x="610" y="191">200 / 503</text>
+  <rect x="738" y="125" width="666" height="149" rx="10" fill="#fff" stroke="#cbd6df" />
+  <rect x="739" y="126" width="664" height="43" rx="9" fill="#e8f0f8" stroke="none" />
+  <text class="heading" x="754" y="153">Session</text>
+  <text class="small" x="1346" y="152">HTTP</text>
+  <text class="tag" x="754" y="191">POST</text>
+  <text class="mono" x="826" y="191">/v1/session</text>
+  <text class="tag" x="1356" y="191">200</text>
+  <text class="tag" x="754" y="226">GET</text>
+  <text class="mono" x="826" y="226">/v1/session</text>
+  <text class="tag" x="1356" y="226">200</text>
+  <text class="tag" x="754" y="261">DELETE</text>
+  <text class="mono" x="826" y="261">/v1/session</text>
+  <text class="tag" x="1356" y="261">204</text>
+  <rect x="36" y="296" width="666" height="241" rx="10" fill="#fff" stroke="#cbd6df" />
+  <rect x="37" y="297" width="664" height="43" rx="9" fill="#e8f0f8" stroke="none" />
+  <text class="heading" x="52" y="324">Users</text>
+  <text class="small" x="644" y="323">HTTP</text>
+  <text class="tag" x="52" y="362">GET</text>
+  <text class="mono" x="124" y="362">/v1/users</text>
+  <text class="tag" x="654" y="362">200</text>
+  <text class="tag" x="52" y="397">POST</text>
+  <text class="mono" x="124" y="397">/v1/users</text>
+  <text class="tag" x="654" y="397">201</text>
+  <text class="tag" x="52" y="432">GET</text>
+  <text class="mono" x="124" y="432">/v1/users/{id}</text>
+  <text class="tag" x="654" y="432">200</text>
+  <text class="tag" x="52" y="467">PUT</text>
+  <text class="mono" x="124" y="467">/v1/users/{id}</text>
+  <text class="tag" x="654" y="467">200</text>
+  <text class="tag" x="52" y="502">DELETE</text>
+  <text class="mono" x="124" y="502">/v1/users/{id}</text>
+  <text class="tag" x="654" y="502">204</text>
+  <rect x="738" y="296" width="666" height="241" rx="10" fill="#fff" stroke="#cbd6df" />
+  <rect x="739" y="297" width="664" height="43" rx="9" fill="#e8f0f8" stroke="none" />
+  <text class="heading" x="754" y="324">Schools</text>
+  <text class="small" x="1346" y="323">HTTP</text>
+  <text class="tag" x="754" y="362">GET</text>
+  <text class="mono" x="826" y="362">/v1/schools</text>
+  <text class="tag" x="1356" y="362">200</text>
+  <text class="tag" x="754" y="397">POST</text>
+  <text class="mono" x="826" y="397">/v1/schools</text>
+  <text class="tag" x="1356" y="397">201</text>
+  <text class="tag" x="754" y="432">GET</text>
+  <text class="mono" x="826" y="432">/v1/schools/{schoolId}</text>
+  <text class="tag" x="1356" y="432">200</text>
+  <text class="tag" x="754" y="467">PUT</text>
+  <text class="mono" x="826" y="467">/v1/schools/{schoolId}</text>
+  <text class="tag" x="1356" y="467">200</text>
+  <text class="tag" x="754" y="502">DELETE</text>
+  <text class="mono" x="826" y="502">/v1/schools/{schoolId}</text>
+  <text class="tag" x="1356" y="502">204</text>
+  <rect x="36" y="560" width="666" height="241" rx="10" fill="#fff" stroke="#cbd6df" />
+  <rect x="37" y="561" width="664" height="43" rx="9" fill="#e8f0f8" stroke="none" />
+  <text class="heading" x="52" y="588">Memberships</text>
+  <text class="small" x="644" y="587">HTTP</text>
+  <text class="tag" x="52" y="626">GET</text>
+  <text class="mono" x="124" y="626">/v1/schools/{schoolId}/memberships</text>
+  <text class="tag" x="654" y="626">200</text>
+  <text class="tag" x="52" y="661">POST</text>
+  <text class="mono" x="124" y="661">/v1/schools/{schoolId}/memberships</text>
+  <text class="tag" x="654" y="661">201</text>
+  <text class="tag" x="52" y="696">GET</text>
+  <text class="mono" x="124" y="696">/v1/schools/{schoolId}/memberships/{id}</text>
+  <text class="tag" x="654" y="696">200</text>
+  <text class="tag" x="52" y="731">PUT</text>
+  <text class="mono" x="124" y="731">/v1/schools/{schoolId}/memberships/{id}</text>
+  <text class="tag" x="654" y="731">200</text>
+  <text class="tag" x="52" y="766">DELETE</text>
+  <text class="mono" x="124" y="766">/v1/schools/{schoolId}/memberships/{id}</text>
+  <text class="tag" x="654" y="766">204</text>
+  <rect x="738" y="560" width="666" height="241" rx="10" fill="#fff" stroke="#cbd6df" />
+  <rect x="739" y="561" width="664" height="43" rx="9" fill="#e8f0f8" stroke="none" />
+  <text class="heading" x="754" y="588">Classrooms</text>
+  <text class="small" x="1346" y="587">HTTP</text>
+  <text class="tag" x="754" y="626">GET</text>
+  <text class="mono" x="826" y="626">/v1/schools/{schoolId}/classrooms</text>
+  <text class="tag" x="1356" y="626">200</text>
+  <text class="tag" x="754" y="661">POST</text>
+  <text class="mono" x="826" y="661">/v1/schools/{schoolId}/classrooms</text>
+  <text class="tag" x="1356" y="661">201</text>
+  <text class="tag" x="754" y="696">GET</text>
+  <text class="mono" x="826" y="696">/v1/schools/{schoolId}/classrooms/{id}</text>
+  <text class="tag" x="1356" y="696">200</text>
+  <text class="tag" x="754" y="731">PUT</text>
+  <text class="mono" x="826" y="731">/v1/schools/{schoolId}/classrooms/{id}</text>
+  <text class="tag" x="1356" y="731">200</text>
+  <text class="tag" x="754" y="766">DELETE</text>
+  <text class="mono" x="826" y="766">/v1/schools/{schoolId}/classrooms/{id}</text>
+  <text class="tag" x="1356" y="766">204</text>
+  <text class="body" x="38" y="843">Public routes · GET /actuator/health and POST /v1/session. Other routes require a bearer token.</text>
+  <text class="body" x="38" y="875">School routes enforce administrator scope. DELETE deactivates or revokes records and returns HTTP 204.</text>
+</svg>

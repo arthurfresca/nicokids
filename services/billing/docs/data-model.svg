@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description" viewBox="0 0 900 245" width="900" height="245">
+  <title id="title">Billing data model</title>
+  <desc id="description">PostgreSQL · billing.public</desc>
+  <style>
+    text { fill: #192b39; font-family: system-ui, sans-serif; }
+    .title { font-size: 38px; font-weight: 750; }
+    .subtitle { font-size: 17px; fill: #425665; }
+    .heading { font-size: 20px; font-weight: 700; fill: #17447a; }
+    .body { font-size: 15px; }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-size: 15px; }
+    .small { font-size: 13px; fill: #425665; }
+    .tag { font-family: ui-monospace, Consolas, monospace; font-size: 14px; font-weight: 700; fill: #17447a; }
+  </style>
+  <rect width="100%" height="100%" fill="#f3f6f8" />
+  <text class="title" x="36" y="58">Billing data model</text>
+  <text class="subtitle" x="38" y="91">PostgreSQL · billing.public</text>
+  <rect x="36" y="126" width="828" height="85" rx="10" fill="#fff" stroke="#cbd6df" />
+  <rect x="37" y="127" width="826" height="43" rx="9" fill="#e8f0f8" stroke="none" />
+  <text class="heading" x="53" y="154">Application schema</text>
+  <text class="body" x="53" y="192">No domain tables or relationships are defined in this service’s migrations.</text>
+</svg>

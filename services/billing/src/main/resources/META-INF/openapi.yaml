@@ -1,0 +1,48 @@
+openapi: "3.0.3"
+info:
+  title: Minha Escolinha Billing API
+  version: "0.1.0"
+  description: The health endpoint is the only implemented API operation for this service.
+servers:
+  -
+    url: .
+    description: Same service or admin proxy that serves this specification.
+tags:
+  -
+    name: Health
+paths:
+  /actuator/health:
+    get:
+      tags: [Health]
+      summary: Check service health
+      operationId: getBillingHealth
+      security: []
+      responses:
+        "200":
+          description: Health status when the service is available.
+          content:
+            "application/vnd.spring-boot.actuator.v3+json":
+              schema:
+                $ref: "#/components/schemas/Health"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+        "503":
+          description: "The service or a health contributor, such as PostgreSQL, is unavailable."
+          content:
+            "application/vnd.spring-boot.actuator.v3+json":
+              schema:
+                $ref: "#/components/schemas/Health"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+components:
+  schemas:
+    Health:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          description: Overall Spring Boot Actuator status.
+          enum: [UP, DOWN, OUT_OF_SERVICE, UNKNOWN]

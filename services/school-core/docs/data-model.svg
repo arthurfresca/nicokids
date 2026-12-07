@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description" viewBox="0 0 1440 1010" width="1440" height="1010">
+  <title id="title">School Core data model</title>
+  <desc id="description">PostgreSQL · core.public · V1__core_management.sql</desc>
+  <style>
+    text { fill: #192b39; font-family: system-ui, sans-serif; }
+    .title { font-size: 38px; font-weight: 750; }
+    .subtitle { font-size: 17px; fill: #425665; }
+    .heading { font-size: 20px; font-weight: 700; fill: #17447a; }
+    .body { font-size: 15px; }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-size: 15px; }
+    .small { font-size: 13px; fill: #425665; }
+    .tag { font-family: ui-monospace, Consolas, monospace; font-size: 14px; font-weight: 700; fill: #17447a; }
+  </style>
+  <rect width="100%" height="100%" fill="#f3f6f8" />
+  <text class="title" x="36" y="58">School Core data model</text>
+  <text class="subtitle" x="38" y="91">PostgreSQL · core.public · V1__core_management.sql</text>
+  <rect x="36" y="126" width="440" height="300" rx="10" fill="#fff" stroke="#cbd6df" />
+  <rect x="37" y="127" width="438" height="43" rx="9" fill="#e8f0f8" stroke="none" />
+  <text class="heading" x="53" y="154">users</text>
+  <text class="mono" x="53" y="192">PK id · uuid</text>
+  <text class="mono" x="53" y="217">UQ email · varchar(254)</text>
+  <text class="mono" x="53" y="242">display_name · varchar(120)</text>
+  <text class="mono" x="53" y="267">phone · varchar(32)?</text>
+  <text class="mono" x="53" y="292">cpf · varchar(11)?</text>
+  <text class="mono" x="53" y="317">active · boolean · default true</text>
+  <text class="mono" x="53" y="342">created_at · timestamptz · default now()</text>
+  <text class="mono" x="53" y="367">CHECK normalized email; CPF has 11 digits.</text>
+  <rect x="500" y="126" width="440" height="300" rx="10" fill="#fff" stroke="#cbd6df" />
+  <rect x="501" y="127" width="438" height="43" rx="9" fill="#e8f0f8" stroke="none" />
+  <text class="heading" x="517" y="154">schools</text>
+  <text class="mono" x="517" y="192">PK id · uuid</text>
+  <text class="mono" x="517" y="217">name · varchar(150)</text>
+  <text class="mono" x="517" y="242">UQ slug · varchar(80)</text>
+  <text class="mono" x="517" y="267">timezone · varchar(64) · locale · varchar(32)</text>
+  <text class="mono" x="517" y="292">email · varchar(254)? · phone · varchar(32)?</text>
+  <text class="mono" x="517" y="317">cnpj · varchar(14)?</text>
+  <text class="mono" x="517" y="342">active · boolean · default true</text>
+  <text class="mono" x="517" y="367">created_at · timestamptz · default now()</text>
+  <text class="mono" x="517" y="392">CHECK slug and CNPJ formats.</text>
+  <rect x="964" y="126" width="440" height="300" rx="10" fill="#fff" stroke="#cbd6df" />
+  <rect x="965" y="127" width="438" height="43" rx="9" fill="#e8f0f8" stroke="none" />
+  <text class="heading" x="981" y="154">memberships</text>
+  <text class="mono" x="981" y="192">PK id · uuid</text>
+  <text class="mono" x="981" y="217">FK school_id · uuid → schools.id</text>
+  <text class="mono" x="981" y="242">FK user_id · uuid → users.id</text>
+  <text class="mono" x="981" y="267">role · text · enum check</text>
+  <text class="mono" x="981" y="292">created_at · timestamptz · default now()</text>
+  <text class="mono" x="981" y="317">revoked_at · timestamptz?</text>
+  <text class="mono" x="981" y="342">UQ (school_id, user_id, role)</text>
+  <text class="mono" x="981" y="367">IDX (user_id) where revoked_at is null</text>
+  <rect x="36" y="448" width="440" height="290" rx="10" fill="#fff" stroke="#cbd6df" />
+  <rect x="37" y="449" width="438" height="43" rx="9" fill="#e8f0f8" stroke="none" />
+  <text class="heading" x="53" y="476">classrooms</text>
+  <text class="mono" x="53" y="514">PK id · uuid</text>
+  <text class="mono" x="53" y="539">FK school_id · uuid → schools.id</text>
+  <text class="mono" x="53" y="564">name · varchar(120)</text>
+  <text class="mono" x="53" y="589">school_year · smallint · 1900–2200</text>
+  <text class="mono" x="53" y="614">capacity · integer? · greater than zero</text>
+  <text class="mono" x="53" y="639">active · boolean · default true</text>
+  <text class="mono" x="53" y="664">created_at · timestamptz · default now()</text>
+  <text class="mono" x="53" y="689">UQ index (school_id, school_year, lower(name))</text>
+  <rect x="500" y="448" width="440" height="126" rx="10" fill="#fff" stroke="#cbd6df" />
+  <rect x="501" y="449" width="438" height="43" rx="9" fill="#e8f0f8" stroke="none" />
+  <text class="heading" x="517" y="476">local_credentials</text>
+  <text class="mono" x="517" y="514">PK/FK user_id · uuid → users.id</text>
+  <text class="mono" x="517" y="539">password_hash · text</text>
+  <rect x="500" y="598" width="440" height="140" rx="10" fill="#fff" stroke="#cbd6df" />
+  <rect x="501" y="599" width="438" height="43" rx="9" fill="#e8f0f8" stroke="none" />
+  <text class="heading" x="517" y="626">platform_role_assignments</text>
+  <text class="mono" x="517" y="664">PK/FK user_id · uuid → users.id</text>
+  <text class="mono" x="517" y="689">role · text · PLATFORM_ADMIN only</text>
+  <rect x="964" y="448" width="440" height="195" rx="10" fill="#fff" stroke="#cbd6df" />
+  <rect x="965" y="449" width="438" height="43" rx="9" fill="#e8f0f8" stroke="none" />
+  <text class="heading" x="981" y="476">login_sessions</text>
+  <text class="mono" x="981" y="514">PK token_hash · char(64)</text>
+  <text class="mono" x="981" y="539">FK user_id · uuid → users.id</text>
+  <text class="mono" x="981" y="564">expires_at · timestamptz</text>
+  <text class="mono" x="981" y="589">IDX (user_id) · IDX (expires_at)</text>
+  <rect x="36" y="760" width="1368" height="141" rx="10" fill="#fff" stroke="#cbd6df" />
+  <rect x="37" y="761" width="1366" height="43" rx="9" fill="#e8f0f8" stroke="none" />
+  <text class="heading" x="53" y="788">Foreign-key cardinality</text>
+  <text class="mono" x="53" y="826">schools 1 ── 0..* memberships</text>
+  <text class="mono" x="53" y="851">schools 1 ── 0..* classrooms</text>
+  <text class="mono" x="53" y="876">users   1 ── 0..* memberships</text>
+  <text class="mono" x="520" y="826">users   1 ── 0..1 local_credentials</text>
+  <text class="mono" x="520" y="851">users   1 ── 0..1 platform_role_assignments</text>
+  <text class="mono" x="520" y="876">users   1 ── 0..* login_sessions</text>
+  <text class="body" x="38" y="937">PK primary key · FK foreign key · UQ unique · IDX index · ? nullable. Unmarked fields are required.</text>
+  <text class="body" x="38" y="969">Membership roles · SCHOOL_ADMIN, TEACHER, GUARDIAN</text>
+</svg>
