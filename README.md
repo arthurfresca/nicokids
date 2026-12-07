@@ -44,7 +44,7 @@ The admin proxy exposes the same REST API used by the React app at `http://local
 - Register a local account with `POST /registration`, then sign in and call `POST /schools` or use **Cadastrar nova escola** in the school app. New schools start `PENDING` with `active: false`. The self-service creator receives the initial `SCHOOL_ADMIN` membership and can see the pending school. After confirming payment, a platform admin can activate it from the school editor or via `PUT /schools/{schoolId}` with `active: true`. Platform administrators keep global management and can assign the `SCHOOL_ADMIN` role.
 - School admins manage profiles, students, classrooms, invitations, and memberships in their own schools, including pending and inactive schools. A ban blocks school operations. Platform admins can ban or lift a ban with `PUT /schools/{schoolId}/ban`. Lifting a ban leaves the school inactive. Only platform admins can change a school's active state. School admins can invite and manage other school admins within their school. Teacher and guardian accounts do not have management access.
 - Platform administrators may grant a membership directly to an existing active account. School administrators issue invitations for teachers, guardians, and other school administrators. Share the returned `link` privately. The school web app lets the recipient sign in or create a local account, then accept the invitation and choose one of their existing school roles. For another device, set `CORE_INVITATION_PAGE` to the school web app URL ending in `/invite` that the recipient can reach. The local default uses `http://localhost:3000/invite`. Membership updates accept `role` and `active`. Deletions deactivate or revoke records. An active membership prevents user deactivation, and a school's last administrator cannot be removed until a replacement is assigned.
-- Invitations support manual sharing and local accounts. Automated delivery and Google/Facebook sign-in are planned.
+- Invitations support manual sharing. The school web app can also accept an invitation after Google or Facebook sign-in.
 
 ### School Core architecture
 
@@ -88,6 +88,22 @@ Communication and School Core should still return `UP`. The Digital Agenda healt
 Each service owns its database and migrations. Add Flyway migrations to that service's `src/main/resources/db/migration` directory as domain tables are introduced. Communication and Digital Agenda can use School Core's REST API for permission checks as those operations are implemented. Keep request timeouts bounded and treat unavailable authorization checks as temporary failures.
 
 
+
+## Google and Facebook sign-in
+
+Local email/password registration and sign-in remain available. When social sign-in is enabled, the school web app shows the configured providers. The first successful sign-in creates an account. An email matching an existing account requires the original sign-in method.
+
+Set the following values in the environment used by Compose. Keep client secrets outside Git.
+
+- `CORE_SOCIAL_ENABLED=true`
+- `CORE_SOCIAL_PUBLIC_ORIGIN` set to the school web app origin, without an application path. The local default is `http://localhost:3000`.
+- `CORE_SOCIAL_GOOGLE_CLIENT_ID` and `CORE_SOCIAL_GOOGLE_CLIENT_SECRET` for Google.
+- `CORE_SOCIAL_FACEBOOK_CLIENT_ID` and `CORE_SOCIAL_FACEBOOK_CLIENT_SECRET` for Facebook.
+- `CORE_SOCIAL_SECURE_COOKIE=true` when the public origin uses HTTPS.
+
+Enable either or both providers. Register the exact callback in each provider console. Append `/api/school-core/login/oauth2/code/google` or `/api/school-core/login/oauth2/code/facebook` to the public origin. Use an HTTPS origin accepted by Meta for Facebook. Google is configured for OpenID Connect and must supply a verified email on initial registration. Facebook must share the account email. The browser uses a short-lived session during the OAuth exchange, so deployments with several Core replicas need session affinity or shared servlet sessions for those routes.
+
+The Expo app on Android and iOS currently supports the local email/password flow. The social buttons run in the school web app.
 
 ## Service documentation
 

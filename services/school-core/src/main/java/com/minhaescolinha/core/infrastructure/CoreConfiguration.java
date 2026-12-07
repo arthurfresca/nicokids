@@ -5,6 +5,7 @@ import com.minhaescolinha.core.application.repositories.ClassroomRepository;
 import com.minhaescolinha.core.application.repositories.InvitationRepository;
 import com.minhaescolinha.core.application.repositories.MembershipRepository;
 import com.minhaescolinha.core.application.repositories.SchoolRepository;
+import com.minhaescolinha.core.application.repositories.SocialIdentityRepository;
 import com.minhaescolinha.core.application.repositories.StudentRepository;
 import com.minhaescolinha.core.application.repositories.UserRepository;
 import com.minhaescolinha.core.application.services.AccountService;
@@ -50,8 +51,8 @@ class CoreConfiguration {
 
     @Bean
     AuthenticationService authenticationService(AuthenticationRepository auth, UserRepository users,
-            PasswordHasher passwords, Clock clock) {
-        return new AuthenticationService(auth, users, passwords, clock);
+            SocialIdentityRepository identities, PasswordHasher passwords, Clock clock) {
+        return new AuthenticationService(auth, users, identities, passwords, clock);
     }
 
     @Bean

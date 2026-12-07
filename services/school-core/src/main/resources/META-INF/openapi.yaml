@@ -875,8 +875,107 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+  /v1/social/providers:
+    get:
+      tags: [Session]
+      operationId: listSocialProviders
+      summary: List configured social sign-in options
+      security: []
+      responses:
+        "200":
+          description: Enabled providers. An empty array means social sign-in is disabled.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                  enum: [google, facebook]
+  /v1/social/exchange:
+    post:
+      tags: [Session]
+      operationId: exchangeSocialSignIn
+      summary: Exchange a completed social sign-in for a bearer session
+      description: Requires the same browser session used for the provider callback. The exchange is single use and expires after two minutes. First use creates an account if the provider email is available. Existing accounts are accessed through their already-linked provider identity.
+      security:
+        - socialBrowserSession: []
+      parameters:
+        - in: header
+          name: X-Core-Social-Exchange
+          required: true
+          schema:
+            type: string
+            enum: ["true"]
+      responses:
+        "200":
+          description: School Core bearer session.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /oauth2/authorization/{provider}:
+    get:
+      tags: [Session]
+      operationId: beginSocialSignIn
+      summary: Start social sign-in in a browser
+      description: Navigate here through the school web proxy. The redirect starts OAuth 2.0 for Facebook or OpenID Connect for Google.
+      security: []
+      parameters:
+        - name: provider
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [google, facebook]
+      responses:
+        "302":
+          description: Redirect to the configured identity provider.
+          headers:
+            Location:
+              schema:
+                type: string
+                format: uri
+  /login/oauth2/code/{provider}:
+    get:
+      tags: [Session]
+      operationId: completeSocialProviderCallback
+      summary: Receive the browser redirect from the identity provider
+      security: []
+      parameters:
+        - name: provider
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [google, facebook]
+        - name: state
+          in: query
+          schema:
+            type: string
+        - name: code
+          in: query
+          schema:
+            type: string
+        - name: error
+          in: query
+          schema:
+            type: string
+      responses:
+        "302":
+          description: Redirect back to the school web app after the callback.
 components:
   securitySchemes:
+    socialBrowserSession:
+      type: apiKey
+      in: cookie
+      name: JSESSIONID
+      description: Temporary HttpOnly browser session for the OAuth flow.
     bearerAuth:
       type: http
       scheme: bearer

@@ -11,6 +11,14 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.minhaescolinha.core.domain.SocialProvider;
+import com.minhaescolinha.core.web.SocialLoginTicket;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.util.Optional;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.springframework.mock.web.MockHttpSession;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.Callable;
@@ -41,7 +49,12 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 
 @SpringBootTest(properties = {
     "CORE_BOOTSTRAP_EMAIL=admin@example.test",
-    "CORE_BOOTSTRAP_PASSWORD=example-password"
+    "CORE_BOOTSTRAP_PASSWORD=example-password",
+    "core.social.enabled=true",
+    "core.social.google.client-id=test-google",
+    "core.social.google.client-secret=test-google-secret",
+    "core.social.facebook.client-id=test-facebook",
+    "core.social.facebook.client-secret=test-facebook-secret"
 })
 @AutoConfigureMockMvc
 @Testcontainers
@@ -910,6 +923,66 @@ class SchoolCoreApiIT {
         request(get(own), account, null).andExpect(status().isOk()).andExpect(jsonPath("$.status").value("INACTIVE"));
         request(put(managed), admin, schoolBody("platform-pending", true)).andExpect(status().isOk())
             .andExpect(jsonPath("$.status").value("ACTIVE")).andExpect(jsonPath("$.active").value(true));
+    }
+
+    @Test
+    void socialProvidersInitiateStatefulAuthorizationWithThePublicCallback() throws Exception {
+        mvc.perform(get("/v1/social/providers")).andExpect(status().isOk())
+            .andExpect(jsonPath("$[0]").value("google")).andExpect(jsonPath("$[1]").value("facebook"));
+        mvc.perform(get("/login/oauth2/code/google").param("code", "invalid").param("state", "invalid"))
+            .andExpect(status().isFound())
+            .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl("/?social=failed"));
+        for (String provider : List.of("google", "facebook")) {
+            String redirect = mvc.perform(get("/oauth2/authorization/" + provider))
+                .andExpect(status().is3xxRedirection()).andReturn().getResponse().getRedirectedUrl();
+            assertThat(URLDecoder.decode(redirect, StandardCharsets.UTF_8)).contains("state=", "client_id=test-" + provider,
+                "redirect_uri=http://localhost:3000/api/school-core/login/oauth2/code/" + provider);
+        }
+    }
+
+    @ParameterizedTest
+    @org.junit.jupiter.params.provider.EnumSource(SocialProvider.class)
+    void socialExchangeCreatesAccountAndUsesProviderSubjectOnLaterLogins(SocialProvider provider) throws Exception {
+        String email = provider.name().toLowerCase(java.util.Locale.ROOT) + "-signup@example.test";
+        MockHttpSession handoff = socialHandoff(provider, "provider-account-123", Optional.of(email), Instant.now().plusSeconds(60));
+        mvc.perform(get(USERS).session(handoff)).andExpect(status().isUnauthorized());
+        mvc.perform(post("/v1/social/exchange").session(handoff)).andExpect(status().isBadRequest());
+        JsonNode first = body(mvc.perform(post("/v1/social/exchange").session(handoff)
+            .header("X-Core-Social-Exchange", "true")).andExpect(status().isOk()));
+        assertThat(handoff.isInvalid()).isTrue();
+        request(get(SESSION), first.required("token").asText(), null).andExpect(status().isOk())
+            .andExpect(jsonPath("$.platformAdmin").value(false));
+
+        JsonNode returned = body(mvc.perform(post("/v1/social/exchange")
+            .session(socialHandoff(provider, "provider-account-123", Optional.empty(), Instant.now().plusSeconds(60)))
+            .header("X-Core-Social-Exchange", "true")).andExpect(status().isOk()));
+        assertThat(returned.required("user").required("id")).isEqualTo(first.required("user").required("id"));
+        mvc.perform(post("/v1/social/exchange").header("X-Core-Social-Exchange", "true"))
+            .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void socialExchangeRejectsEmailCollisionsAndMissingEmailWithoutLinkingAccounts() throws Exception {
+        String email = "existing-local-for-social@example.test";
+        user(email);
+        mvc.perform(post("/v1/social/exchange")
+            .session(socialHandoff(SocialProvider.GOOGLE, "collision", Optional.of(email), Instant.now().plusSeconds(60)))
+            .header("X-Core-Social-Exchange", "true")).andExpect(status().isConflict());
+        mvc.perform(post("/v1/social/exchange")
+            .session(socialHandoff(SocialProvider.GOOGLE, "collision", Optional.empty(), Instant.now().plusSeconds(60)))
+            .header("X-Core-Social-Exchange", "true")).andExpect(status().isBadRequest());
+        mvc.perform(post("/v1/social/exchange")
+            .session(socialHandoff(SocialProvider.FACEBOOK, "expired", Optional.of(email), Instant.now().minusSeconds(60)))
+            .header("X-Core-Social-Exchange", "true")).andExpect(status().isUnauthorized());
+        assertThat(login(email)).isNotBlank();
+    }
+
+    private static MockHttpSession socialHandoff(SocialProvider provider, String subject, Optional<String> email,
+                                                 Instant expiry) {
+        var session = new MockHttpSession();
+        session.setAttribute(SocialLoginTicket.SESSION_ATTRIBUTE, new SocialLoginTicket(provider, subject, email,
+            Optional.of("Social User"), expiry, new AtomicBoolean()));
+        return session;
     }
 
     private String login(String email) throws Exception {

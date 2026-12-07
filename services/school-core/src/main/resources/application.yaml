@@ -19,6 +19,13 @@ management:
 
 server:
   forward-headers-strategy: framework
+  servlet:
+    session:
+      tracking-modes: cookie
+      cookie:
+        http-only: true
+        same-site: lax
+        path: /api/school-core
 
 springdoc:
   enable-default-api-docs: false

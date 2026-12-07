@@ -1,8 +1,9 @@
 import { Link, Stack } from 'expo-router';
-import { useState } from 'react';
-import { Button, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Button, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { theme } from '@minha-escolinha/ui';
 
+type SocialProvider = 'google' | 'facebook';
 type Role = 'SCHOOL_ADMIN' | 'TEACHER' | 'GUARDIAN';
 type SchoolRole = { schoolId: string; schoolName: string; role: Role; schoolActive: boolean };
 type School = { id: string; name: string; status: 'PENDING' | 'ACTIVE' | 'INACTIVE' | 'BANNED' };
@@ -32,6 +33,14 @@ async function coreRequest<T>(path: string, options: { token?: string; body?: ob
   return response.json() as Promise<T>;
 }
 
+async function loadSession(token: string): Promise<Session> {
+  const [roles, schools] = await Promise.all([
+    coreRequest<SchoolRole[]>('/session/memberships', { token }),
+    coreRequest<School[]>('/schools', { token }),
+  ]);
+  return { token, roles, schools };
+}
+
 export function SchoolAccessScreen({ invitationToken }: { invitationToken?: string }) {
   const [pendingInvitation, setPendingInvitation] = useState(invitationToken);
   const [mode, setMode] = useState<'signin' | 'register'>('signin');
@@ -47,6 +56,55 @@ export function SchoolAccessScreen({ invitationToken }: { invitationToken?: stri
   const [shareLink, setShareLink] = useState('');
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
+  const [providers, setProviders] = useState<SocialProvider[]>([]);
+  const socialHandled = useRef(false);
+
+  useEffect(() => {
+    if (Platform.OS !== 'web' || socialHandled.current) return;
+    socialHandled.current = true;
+    void coreRequest<SocialProvider[]>('/social/providers').then(setProviders).catch(() => setProviders([]));
+    const url = new URL(window.location.href);
+    const outcome = url.searchParams.get('social');
+    if (!outcome) return;
+    url.searchParams.delete('social');
+    window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+    const savedInvitation = window.sessionStorage.getItem('school-social-invitation');
+    window.sessionStorage.removeItem('school-social-invitation');
+    if (savedInvitation) setPendingInvitation(savedInvitation);
+    if (outcome !== 'complete') {
+      setError('Não foi possível entrar com a conta social.');
+      return;
+    }
+    setPending(true);
+    void (async () => {
+      try {
+        const response = await fetch(apiBase + '/api/school-core/v1/social/exchange', {
+          method: 'POST',
+          headers: { 'X-Core-Social-Exchange': 'true' },
+        });
+        const result = await response.json().catch(() => null) as { token?: string; detail?: string } | null;
+        if (!response.ok || !result?.token) throw new Error(result?.detail ?? 'Não foi possível concluir a entrada.');
+        if (savedInvitation) {
+          await coreRequest('/invitations/accept', { token: result.token, body: { token: savedInvitation } });
+          setPendingInvitation(undefined);
+        }
+        setSession(await loadSession(result.token));
+      } catch (failure) {
+        setError(failure instanceof Error ? failure.message : 'Falha ao acessar a conta.');
+      } finally {
+        setPending(false);
+      }
+    })();
+  }, []);
+
+  function startSocial(provider: SocialProvider) {
+    if (pendingInvitation) {
+      window.sessionStorage.setItem('school-social-invitation', pendingInvitation);
+    } else {
+      window.sessionStorage.removeItem('school-social-invitation');
+    }
+    window.location.assign(apiBase + '/api/school-core/oauth2/authorization/' + provider);
+  }
 
   function finishInvitation() {
     setPendingInvitation(undefined);
@@ -78,11 +136,7 @@ export function SchoolAccessScreen({ invitationToken }: { invitationToken?: stri
         await coreRequest('/invitations/accept', { token: login.token, body: { token: pendingInvitation } });
         finishInvitation();
       }
-      const [roles, schools] = await Promise.all([
-        coreRequest<SchoolRole[]>('/session/memberships', { token: login.token }),
-        coreRequest<School[]>('/schools', { token: login.token }),
-      ]);
-      setSession({ token: login.token, roles, schools });
+      setSession(await loadSession(login.token));
       setPassword('');
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : 'Falha ao acessar a conta.');
@@ -153,6 +207,10 @@ export function SchoolAccessScreen({ invitationToken }: { invitationToken?: stri
               || ((mode === 'signin' || !pendingInvitation) && !email.trim())} onPress={submit} />
           <Button title={mode === 'signin' ? 'Criar conta local' : 'Já tenho uma conta'} disabled={pending}
             onPress={() => { setError(''); setMode(mode === 'signin' ? 'register' : 'signin'); }} />
+          {providers.map(provider => (
+            <Button key={provider} title={provider === 'google' ? 'Continuar com Google' : 'Continuar com Facebook'}
+              disabled={pending} onPress={() => startSocial(provider)} />
+          ))}
         </>
       ) : (
         <>
