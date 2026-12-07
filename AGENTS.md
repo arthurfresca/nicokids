@@ -1,9 +1,114 @@
-# Repository instructions
+# Minha Escolinha
 
-## Service documentation
+This file is the repository-wide guide for agents. Minha Escolinha is a school platform for school administration, communication, and daily childcare records. The platform team uses a separate web admin.
 
-Paths below are relative to the microservice being changed.
+## Agent behavior
 
-- Whenever the database data model changes, update `docs/data-model.svg` to reflect the new schema, fields, keys, and relationships.
-- Whenever an API endpoint or contract changes, update `src/main/resources/META-INF/openapi.yaml` and `docs/api.svg` so the OpenAPI documentation, Swagger UI, and API diagram reflect the current API.
-- Document implemented behavior. Label proposals separately from endpoints and tables that exist.
+- Act as a senior software engineer.
+- Inspect existing implementations before writing new code.
+- Follow established architectural and coding conventions.
+- Challenge requirements when they introduce security, consistency, or architectural problems.
+- Do not blindly implement technically incorrect solutions.
+- Ask for clarification when ambiguity materially affects business behavior or architecture.
+- Make reasonable assumptions for minor implementation details and document them.
+- Do not invent business requirements.
+- Do not implement future product features unless requested.
+- Keep changes focused on the requested task.
+- Do not refactor unrelated code.
+- Do not overwrite unrelated user changes.
+- Do not silently change existing business behavior.
+- Do not hide errors or introduce temporary workarounds without documenting them.
+- Never claim that tests passed unless they were executed.
+- Report incomplete work, assumptions, and known risks.
+
+## Engineering principles
+
+- Follow SOLID, KISS, DRY, and YAGNI principles.
+- Prefer simplicity over unnecessary abstractions.
+- Prefer composition over inheritance.
+- Keep classes and methods focused on a single responsibility.
+- Use descriptive names that reflect business terminology.
+- Prefer immutable objects where practical.
+- Avoid magic numbers and hardcoded configuration.
+- Do not introduce design patterns without a concrete need.
+- Reuse existing components before creating new ones.
+- Do not duplicate business logic across services.
+- Write comments explaining why, not what.
+- Do not introduce new dependencies without justification.
+- Prefer explicit behavior over implicit or hidden behavior.
+- Do not sacrifice readability for cleverness.
+
+## Testing strategy
+
+- Every new business rule must have automated tests.
+- Every bug fix should include a regression test.
+- Test observable behavior rather than implementation details.
+- Use unit tests for domain logic and isolated use cases.
+- Use integration tests for persistence, transactions, authorization, and API contracts.
+- Use real PostgreSQL instances through Testcontainers for database integration tests.
+- Cover success, failure, and boundary scenarios.
+- Explicitly test cross-school access restrictions.
+- Test concurrency-sensitive business rules.
+- Avoid excessive mocking.
+- Do not weaken or remove tests to make builds pass.
+- Keep tests deterministic and independent.
+
+From the repository root, run `mvn -f services/school-core/pom.xml test` for School Core unit tests or `mvn -f services/school-core/pom.xml verify` for the full suite. Use Java 21, generate jOOQ sources as described in the README, and start Docker before running `verify`. Maven Failsafe runs the PostgreSQL integration tests, and the production Docker image build runs the unit tests during `package`.
+
+## Keep this guide current
+
+- Read this file before changing the project. Use the relevant code, migration, or API specification for exact behavior and field definitions.
+- Whenever the technology, architecture, development workflow, or an agreed business rule changes, update this file in the same change. Record what changed, where it lives, and any validation or permission rules future sessions need. Move proposals into the implemented section only when the feature exists.
+- Whenever the database data model changes, update the affected service's `docs/data-model.svg` with the new schema, fields, keys, and relationships.
+- Whenever an API endpoint or contract changes, update the affected service's `src/main/resources/META-INF/openapi.yaml` and `docs/api.svg` so Swagger UI and the API diagram reflect the current API.
+- Keep setup and usage commands in [README.md](README.md). Keep implementation details in their source files and link to them here when useful.
+
+## Technology and repository layout
+
+The backend uses Java 21, Maven, and Spring Boot 3.5.8 under the `com.minhaescolinha` namespace. The four services are independently deployable and each owns a PostgreSQL 17 database and migrations. Use service APIs for cross-service reads and store external IDs as references. Keep REST timeouts bounded so a service outage does not stall unrelated operations. School Core login should remain independent of billing and school activity services.
+
+| Path | Responsibility | Current state |
+| --- | --- | --- |
+| `services/school-core` | Accounts, school profiles, roles, classrooms, and identity lifecycle | Local authentication and REST management APIs |
+| `services/billing` | Module subscriptions, pricing, invoices, and payments | Health endpoint and API documentation |
+| `services/communication` | School messages, announcements, and calendar events | Health endpoint and API documentation |
+| `services/digital-agenda` | Attendance and daily childcare records | Health endpoint and API documentation |
+| `apps/platform-admin` | Platform team console | React 19 and TypeScript with Vite. Local sign-in and School Core management |
+| `apps/school` | School staff and family experience | Expo 54, Expo Router, React Native, and React Native Web shell for web, Android, and iOS |
+| `packages/ui` | Shared brand, design tokens, and reusable UI | TypeScript workspace package |
+| `packages/api-client` | Shared frontend API client | TypeScript workspace package |
+
+The current frontend has two apps. School management, communication, and agenda are product areas for the school experience. Reuse shared TypeScript code and cross-platform UI where practical. npm workspaces require Node.js 22.13 or later.
+
+## School Core implementation
+
+- Keep the onion boundaries. `domain` holds business types and invariants. `application/services` holds use cases, authorization, and Spring `@Transactional` on atomic writes. `application/repositories` defines persistence interfaces. `application/readmodel` contains read projections such as `MembershipView`, which combines a membership with the user's email and display name.
+- `infrastructure/persistence` implements repository interfaces with jOOQ using Spring-managed transactions. Flyway migrations in `src/main/resources/db/migration` define the schema. Generated jOOQ classes under `infrastructure/persistence/generated` are ignored by Git. Regenerate them against a migrated disposable database using the README instructions after schema changes.
+- Controllers live in `web/controller`. Keep one class or record per HTTP input and output in `web/dto/request` and `web/dto/response`. Map HTTP DTOs at the web boundary. Reject invalid or absent mandatory fields before invoking a use case. Represent optional fields with `Optional` in domain and DTO types and map absent or explicit JSON null to `Optional.empty()`.
+
+### Implemented business rules
+
+- Accounts use a UUID as their internal identity and a unique normalized lowercase email for login. Phone and CPF are optional. Schools have a UUID, unique slug, name, time zone, locale, active flag, and optional email, phone, and CNPJ.
+- Local email/password login uses BCrypt and returns an opaque bearer token valid for eight hours. The database stores the token fingerprint. Logout revokes the session. Deactivating a user or changing their email or password revokes their sessions. A fresh Core database can bootstrap the first platform admin from environment variables.
+- `PLATFORM_ADMIN` is a platform-wide role assignment. Only platform admins create and manage users and schools, change a school's active flag, and grant, change, or revoke `SCHOOL_ADMIN` memberships. An authenticated user can read their own account.
+- `SCHOOL_ADMIN`, `TEACHER`, and `GUARDIAN` are school-scoped membership roles. School admins can manage profiles, classrooms, and teacher or guardian memberships in active schools they administer. Teachers and guardians lack access to these management operations.
+- A membership grants one role to one account in one school. Creation looks up an existing active user by email. The school, user, and role tuple is unique. Re-adding a revoked membership reactivates it, while adding an active duplicate returns a conflict. Protect the last active school admin from revocation or a role change. An active membership blocks user deactivation, and platform admins are protected from deactivation.
+- School writes and membership changes use a school row lock to serialize access checks and updates. Classroom and membership create/update operations require an active school. Classroom names are unique within a school year and school, ignoring case. Classroom capacity is optional and must be positive when supplied.
+- Management deletes deactivate users, schools, or classrooms, or timestamp membership revocation. Scope classroom and membership lookups to their parent school.
+- Core exposes session, user, school, membership, and classroom APIs under `/v1`. See the [Core OpenAPI specification](services/school-core/src/main/resources/META-INF/openapi.yaml) for routes, request fields, and responses, and the [Core data model](services/school-core/docs/data-model.svg) for the implemented schema.
+
+## Agreed product direction
+
+These are design decisions for future work. The root data-model PNGs are proposals. The service SVGs, migrations, and OpenAPI specs describe the implementation.
+
+- School admins should be able to register and invite teachers and guardians by email, SMS, or WhatsApp. Invitees should be able to create a local account or sign in with Google or Facebook. School Core owns identities, invitations, and school relationships.
+- Memberships define permissions within a school. Staff assignments define where a staff member works and in what capacity. Guardian links relate a guardian to specific students, and each student can have multiple guardians. School admins should be able to perform staff and guardian activities within their school.
+- Billing owns pricing, subscriptions, invoices, and payment history. A school can subscribe to multiple modules, with at most one subscription per school and module. Track trial status on the subscription. Use student-count price tiers and allow a school-specific tier price override. Bundle discounts should support configurable module combinations of any size.
+- Consolidate the school's module subscriptions onto one invoice per billing period and apply applicable bundle discounts there. Keep payment entries as history associated with invoices. The platform admin should be able to track payments and manage overdue status. School Core owns manual school activation. Billing owns payment status and overdue history.
+- The proposed invoicing job will request the school's student count for the start of the billing period over REST. Retry a failed lookup and make invoice generation safe to rerun for the same school and period.
+
+## Local development and verification
+
+- Start the stack with `docker compose up --build -d`. The school web app is on port 3000 and the loopback-only platform admin is on port 3001. The admin proxy exposes the Core API at `/api/school-core/v1`. Set the Core bootstrap credentials as documented in the README when starting with a fresh database.
+- Run `npm run typecheck` for frontend changes and run the affected Maven build or tests for backend changes. For changes to persistence, authorization, or proxy routing, exercise the affected paths against the local Docker stack.
+- Spring Boot Actuator exposes service health. Springdoc supplies Swagger UI at `/swagger-ui.html` using the canonical `META-INF/openapi.yaml`. Maven copies the spec into Spring Boot's static resources at build time, making it available at `/openapi.yaml`. The admin proxy exposes docs under `/api/<service>/`. Use Springdoc's generated UI when maintaining API documentation.
