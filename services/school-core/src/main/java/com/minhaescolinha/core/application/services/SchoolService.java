@@ -10,7 +10,9 @@ import com.minhaescolinha.core.domain.Membership;
 import com.minhaescolinha.core.domain.School;
 import com.minhaescolinha.core.domain.SchoolRole;
 import com.minhaescolinha.core.domain.SchoolStatus;
+import java.time.Clock;
 import java.time.DateTimeException;
+import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.util.List;
 import java.util.Optional;
@@ -22,13 +24,17 @@ public class SchoolService {
     private final SchoolAccess access;
     private final MembershipRepository memberships;
     private final UserRepository users;
+    private final AccountService accounts;
+    private final Clock clock;
 
     public SchoolService(SchoolRepository schools, SchoolAccess access, MembershipRepository memberships,
-                         UserRepository users) {
+                         UserRepository users, AccountService accounts, Clock clock) {
         this.schools = schools;
         this.access = access;
         this.memberships = memberships;
         this.users = users;
+        this.accounts = accounts;
+        this.clock = clock;
     }
 
     public List<School> list(Actor actor) {
@@ -40,16 +46,37 @@ public class SchoolService {
     }
 
     @Transactional
-    public School create(Actor actor, Profile profile) {
+    public Created create(Actor actor, Profile profile, Optional<Owner> requestedOwner) {
         School school = profile.toSchool(UUID.randomUUID(), SchoolStatus.PENDING);
-        users.findForUpdate(actor.id()).filter(user -> user.active())
-            .orElseThrow(() -> CoreFailure.unauthenticated("auth.account-unavailable"));
-        schools.insert(school);
-        if (!actor.platformAdmin()) {
-            memberships.insert(new Membership(UUID.randomUUID(), school.id(), actor.id(),
-                SchoolRole.SCHOOL_ADMIN, Optional.empty()));
+        if (actor.platformAdmin() && requestedOwner.isEmpty()) {
+            throw CoreFailure.invalid("school.owner-required");
         }
-        return school;
+        if (!actor.platformAdmin() && requestedOwner.isPresent()) {
+            throw CoreFailure.forbidden("auth.platform-admin-required");
+        }
+
+        UUID ownerId;
+        Optional<TemporaryAccess> temporaryAccess = Optional.empty();
+        if (requestedOwner.isPresent()) {
+            Owner owner = requestedOwner.orElseThrow();
+            String email = ContactDetails.normalizeEmail(owner.email());
+            var existing = users.findActiveByEmailForUpdate(email);
+            if (existing.isPresent()) {
+                ownerId = existing.orElseThrow().id();
+            } else {
+                String password = OpaqueTokens.generate();
+                OffsetDateTime expiresAt = OffsetDateTime.now(clock).plusHours(24);
+                ownerId = accounts.provisionSchoolOwner(email, owner.displayName(), password, expiresAt).id();
+                temporaryAccess = Optional.of(new TemporaryAccess(email, password, expiresAt));
+            }
+        } else {
+            ownerId = users.findForUpdate(actor.id()).filter(user -> user.active())
+                .orElseThrow(() -> CoreFailure.unauthenticated("auth.account-unavailable")).id();
+        }
+        schools.insert(school);
+        memberships.insert(new Membership(UUID.randomUUID(), school.id(), ownerId,
+            SchoolRole.SCHOOL_ADMIN, Optional.empty()));
+        return new Created(school, temporaryAccess);
     }
 
     @Transactional
@@ -59,7 +86,7 @@ public class SchoolService {
         boolean active = requestedActive.orElse(existing.active());
         if (active != existing.active()) {
             SchoolAccess.requirePlatformAdmin(actor);
-            status = active ? SchoolStatus.ACTIVE : SchoolStatus.INACTIVE;
+            throw CoreFailure.invalid("school.use-activation");
         }
         School updated = profile.toSchool(id, status);
         schools.update(updated);
@@ -83,6 +110,22 @@ public class SchoolService {
         if (status != school.status()) schools.update(updated);
         return updated;
     }
+
+    @Transactional
+    public School activate(Actor actor, UUID id) {
+        SchoolAccess.requirePlatformAdmin(actor);
+        School school = access.lockForWrite(actor, id);
+        if (school.active()) return school;
+        if (!memberships.hasActiveAdmin(id)) throw CoreFailure.conflict("school.active-admin-required");
+        School activated = school.withStatus(SchoolStatus.ACTIVE);
+        schools.update(activated);
+        schools.recordActivation(id, actor.id(), OffsetDateTime.now(clock));
+        return activated;
+    }
+
+    public record Owner(String email, String displayName) {}
+    public record TemporaryAccess(String email, String password, OffsetDateTime expiresAt) {}
+    public record Created(School school, Optional<TemporaryAccess> temporaryAccess) {}
 
     public record Profile(String name, String slug, String timezone, String locale, Optional<String> email,
                           Optional<String> phone, Optional<String> cnpj) {

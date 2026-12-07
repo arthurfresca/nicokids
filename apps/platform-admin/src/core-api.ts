@@ -4,9 +4,10 @@ export type Session = { token: string; user: Actor };
 export type User = {
   id: string; email: string; displayName: string; phone: string | null; cpf: string | null; active: boolean;
 };
+export type TemporaryAccess = { email: string; password: string; expiresAt: string };
 export type School = {
   id: string; name: string; slug: string; timezone: string; locale: string;
-  email: string | null; phone: string | null; cnpj: string | null; status: "PENDING" | "ACTIVE" | "INACTIVE" | "BANNED"; active: boolean;
+  temporaryAccess?: TemporaryAccess; email: string | null; phone: string | null; cnpj: string | null; status: "PENDING" | "ACTIVE" | "INACTIVE" | "BANNED"; active: boolean;
 };
 export type Classroom = { id: string; name: string; schoolYear: number; capacity: number | null; active: boolean };
 export type Membership = {

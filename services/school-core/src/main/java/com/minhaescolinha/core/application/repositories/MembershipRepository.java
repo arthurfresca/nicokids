@@ -14,6 +14,7 @@ public interface MembershipRepository {
     Optional<MembershipView> findView(UUID schoolId, UUID id);
     Optional<Membership> find(UUID schoolId, UUID userId, SchoolRole role);
     boolean isSchoolAdmin(UUID schoolId, UUID userId);
+    boolean hasActiveAdmin(UUID schoolId);
     boolean hasOtherActiveAdmin(UUID schoolId, UUID id);
     boolean hasActiveMembership(UUID userId);
     void insert(Membership membership);

@@ -2,6 +2,7 @@ import { Link, Stack } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Button, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { theme } from '@minha-escolinha/ui';
+import { temporaryPasswordMessages } from './temporary-password-messages';
 
 type SocialProvider = 'google' | 'facebook';
 type Role = 'SCHOOL_ADMIN' | 'TEACHER' | 'GUARDIAN';
@@ -17,6 +18,12 @@ const roleLabels: Record<Role, string> = {
 
 const apiBase = (process.env.EXPO_PUBLIC_API_URL ?? '').replace(/\/$/, '');
 
+class CoreProblem extends Error {
+  constructor(message: string, readonly type?: string) {
+    super(message);
+  }
+}
+
 async function coreRequest<T>(path: string, options: { token?: string; body?: object } = {}): Promise<T> {
   const response = await fetch(apiBase + '/api/school-core/v1' + path, {
     method: options.body ? 'POST' : 'GET',
@@ -27,8 +34,8 @@ async function coreRequest<T>(path: string, options: { token?: string; body?: ob
     body: options.body ? JSON.stringify(options.body) : undefined,
   });
   if (!response.ok) {
-    const problem = await response.json().catch(() => null) as { detail?: string } | null;
-    throw new Error(problem?.detail ?? 'Não foi possível concluir a solicitação.');
+    const problem = await response.json().catch(() => null) as { detail?: string; type?: string } | null;
+    throw new CoreProblem(problem?.detail ?? 'Não foi possível concluir a solicitação.', problem?.type);
   }
   return response.json() as Promise<T>;
 }
@@ -47,6 +54,8 @@ export function SchoolAccessScreen({ invitationToken }: { invitationToken?: stri
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [changeRequired, setChangeRequired] = useState(false);
   const [session, setSession] = useState<Session>();
   const [selected, setSelected] = useState<SchoolRole>();
   const [inviteEmail, setInviteEmail] = useState('');
@@ -131,7 +140,14 @@ export function SchoolAccessScreen({ invitationToken }: { invitationToken?: stri
         await coreRequest('/registration', { body: { email: loginEmail, displayName: name.trim(), password } });
         setMode('signin');
       }
-      const login = await coreRequest<{ token: string }>('/session', { body: { email: loginEmail, password } });
+      const login = changeRequired
+        ? await coreRequest<{ token: string }>('/session/temporary-password', {
+            body: { email: loginEmail, temporaryPassword: password, newPassword },
+          })
+        : await coreRequest<{ token: string }>('/session', { body: { email: loginEmail, password } });
+      if (changeRequired) setPassword(newPassword);
+      setNewPassword('');
+      setChangeRequired(false);
       if (pendingInvitation && mode === 'signin') {
         await coreRequest('/invitations/accept', { token: login.token, body: { token: pendingInvitation } });
         finishInvitation();
@@ -139,6 +155,9 @@ export function SchoolAccessScreen({ invitationToken }: { invitationToken?: stri
       setSession(await loadSession(login.token));
       setPassword('');
     } catch (failure) {
+      if (failure instanceof CoreProblem && failure.type === 'urn:minha-escolinha:password-change-required') {
+        setChangeRequired(true);
+      }
       setError(failure instanceof Error ? failure.message : 'Falha ao acessar a conta.');
     } finally {
       setPending(false);
@@ -184,7 +203,8 @@ export function SchoolAccessScreen({ invitationToken }: { invitationToken?: stri
     }
   }
 
-  const title = session ? 'Escolha como acessar' : pendingInvitation ? 'Aceitar convite' : 'Entrar';
+  const title = session ? 'Escolha como acessar' : changeRequired ? temporaryPasswordMessages.title :
+    pendingInvitation ? 'Aceitar convite' : 'Entrar';
   return (
     <ScrollView contentContainerStyle={styles.content}>
       <Stack.Screen options={{ title }} />
@@ -201,12 +221,17 @@ export function SchoolAccessScreen({ invitationToken }: { invitationToken?: stri
           ) : null}
           <TextInput accessibilityLabel="Senha" placeholder="Senha" style={styles.input} secureTextEntry
             value={password} onChangeText={setPassword} />
-          <Button title={mode === 'register' ? (pendingInvitation ? 'Criar conta e aceitar' : 'Cadastrar') :
+          {changeRequired && (
+            <TextInput accessibilityLabel={temporaryPasswordMessages.newPassword}
+              placeholder={temporaryPasswordMessages.newPassword} style={styles.input} secureTextEntry
+              value={newPassword} onChangeText={setNewPassword} />
+          )}
+          <Button title={changeRequired ? temporaryPasswordMessages.submit : mode === 'register' ? (pendingInvitation ? 'Criar conta e aceitar' : 'Cadastrar') :
             pendingInvitation ? 'Entrar e aceitar' : 'Entrar'}
-            disabled={pending || !password || (mode === 'register' && !name.trim())
+            disabled={pending || !password || (changeRequired && !newPassword) || (mode === 'register' && !name.trim())
               || ((mode === 'signin' || !pendingInvitation) && !email.trim())} onPress={submit} />
           <Button title={mode === 'signin' ? 'Criar conta local' : 'Já tenho uma conta'} disabled={pending}
-            onPress={() => { setError(''); setMode(mode === 'signin' ? 'register' : 'signin'); }} />
+            onPress={() => { setError(''); setChangeRequired(false); setMode(mode === 'signin' ? 'register' : 'signin'); }} />
           {providers.map(provider => (
             <Button key={provider} title={provider === 'google' ? 'Continuar com Google' : 'Continuar com Facebook'}
               disabled={pending} onPress={() => startSocial(provider)} />

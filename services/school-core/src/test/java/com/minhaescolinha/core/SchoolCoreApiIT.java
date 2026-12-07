@@ -19,7 +19,9 @@ import java.time.Instant;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.springframework.mock.web.MockHttpSession;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Locale;
 import java.util.UUID;
 import java.util.concurrent.Callable;
@@ -85,6 +87,7 @@ class SchoolCoreApiIT {
     @Autowired ObjectMapper json;
     @Autowired JdbcTemplate jdbc;
     private String admin;
+    private final Map<String, String> fixtureOwners = new HashMap<>();
 
     @BeforeEach
     void signIn() throws Exception {
@@ -250,7 +253,7 @@ class SchoolCoreApiIT {
             .andExpect(jsonPath("$.name").value("Updated School"))
             .andExpect(jsonPath("$.phone").value("1234"))
             .andExpect(jsonPath("$.cnpj").value("12345678000199"));
-        request(post(SCHOOLS), admin, schoolCreateBody("profile-own")).andExpect(status().isConflict());
+        request(post(SCHOOLS), admin, withSchoolOwner(schoolCreateBody("profile-own"), "admin@example.test", "Platform Admin")).andExpect(status().isConflict());
         request(delete(ownSchool), manager, null).andExpect(status().isForbidden());
     }
 
@@ -375,7 +378,7 @@ class SchoolCoreApiIT {
             """;
         request(post(SCHOOLS), admin, schoolProfile.replace("ABCDEF12345699", "bad"))
             .andExpect(status().isBadRequest());
-        request(post(SCHOOLS), admin, schoolProfile).andExpect(status().isCreated())
+        request(post(SCHOOLS), admin, withSchoolOwner(schoolProfile, "admin@example.test", "Platform Admin")).andExpect(status().isCreated())
             .andExpect(jsonPath("$.cnpj").value("ABCDEF12345699"));
     }
 
@@ -398,7 +401,7 @@ class SchoolCoreApiIT {
             {"email":"mandatory-membership@example.test","role":null}
             """).andExpect(status().isBadRequest());
         request(get(school + "/memberships"), admin, null).andExpect(status().isOk())
-            .andExpect(jsonPath("$.length()").value(0));
+            .andExpect(jsonPath("$[?(@.role != 'SCHOOL_ADMIN')]").isEmpty());
     }
 
     @Test
@@ -498,10 +501,8 @@ class SchoolCoreApiIT {
 
         assertThat(runTogether(create, create)).containsExactlyInAnyOrder(201, 409);
         request(get(memberships), admin, null).andExpect(status().isOk())
-            .andExpect(jsonPath("$.length()").value(1))
-            .andExpect(jsonPath("$[0].email").value(email))
-            .andExpect(jsonPath("$[0].role").value("TEACHER"))
-            .andExpect(jsonPath("$[0].revokedAt").doesNotExist());
+            .andExpect(jsonPath("$[?(@.role == 'TEACHER')].email").value(org.hamcrest.Matchers.contains(email)))
+            .andExpect(jsonPath("$[?(@.role == 'TEACHER' && @.revokedAt != null)]").isEmpty());
     }
 
     @Test
@@ -518,8 +519,9 @@ class SchoolCoreApiIT {
         assertThat(results).containsExactly(granted ? 201 : 404, granted ? 409 : 204);
         request(get(account), admin, null).andExpect(status().isOk())
             .andExpect(jsonPath("$.active").value(granted));
-        request(get(memberships), admin, null).andExpect(status().isOk())
-            .andExpect(jsonPath("$.length()").value(granted ? 1 : 0));
+        JsonNode membershipsAfterRace = body(request(get(memberships), admin, null).andExpect(status().isOk()));
+        assertThat(membershipsAfterRace.findValuesAsText("role")).containsExactlyInAnyOrderElementsOf(
+            granted ? List.of("SCHOOL_ADMIN", "GUARDIAN") : List.of("SCHOOL_ADMIN"));
     }
 
     @Test
@@ -709,7 +711,8 @@ class SchoolCoreApiIT {
             """;
         request(post("/v1/registration"), null, registration).andExpect(status().isCreated())
             .andExpect(jsonPath("$.active").value(true));
-        request(post("/v1/registration"), null, registration).andExpect(status().isConflict());
+        request(post("/v1/registration"), null, registration).andExpect(status().isConflict())
+            .andExpect(jsonPath("$.detail").value("Já existe uma conta com este e-mail. Entre pelo método usado no cadastro."));
         String owner = login(email);
         String school = SCHOOLS + "/" + createdId(request(post(SCHOOLS), owner, """
             {"name":"New School","slug":"self-created","timezone":"UTC","locale":"pt-BR"}
@@ -724,7 +727,7 @@ class SchoolCoreApiIT {
         request(put(school), owner, schoolBody("self-created", true)).andExpect(status().isForbidden());
         request(put(school), owner, schoolBody("self-created", false)).andExpect(status().isOk())
             .andExpect(jsonPath("$.status").value("PENDING"));
-        request(put(school), admin, schoolBody("self-created", true)).andExpect(status().isOk())
+        request(put(school + "/activation"), admin, null).andExpect(status().isOk())
             .andExpect(jsonPath("$.status").value("ACTIVE")).andExpect(jsonPath("$.active").value(true));
         request(get(school + "/memberships"), owner, null).andExpect(status().isOk())
             .andExpect(jsonPath("$.length()").value(1))
@@ -915,7 +918,7 @@ class SchoolCoreApiIT {
         String own = SCHOOLS + "/" + createdId(request(post(SCHOOLS), account, schoolCreateBody("forced-pending"))
             .andExpect(jsonPath("$.status").value("PENDING"))
             .andExpect(jsonPath("$.active").value(false)));
-        String managed = SCHOOLS + "/" + createdId(request(post(SCHOOLS), admin, schoolCreateBody("platform-pending"))
+        String managed = SCHOOLS + "/" + createdId(request(post(SCHOOLS), admin, withSchoolOwner(schoolCreateBody("platform-pending"), "admin@example.test", "Platform Admin"))
             .andExpect(jsonPath("$.status").value("PENDING"))
             .andExpect(jsonPath("$.active").value(false)));
 
@@ -925,7 +928,7 @@ class SchoolCoreApiIT {
             .andExpect(jsonPath("$.status").value("INACTIVE"))
             .andExpect(jsonPath("$.active").value(false));
         request(get(own), account, null).andExpect(status().isOk()).andExpect(jsonPath("$.status").value("INACTIVE"));
-        request(put(managed), admin, schoolBody("platform-pending", true)).andExpect(status().isOk())
+        request(put(managed + "/activation"), admin, null).andExpect(status().isOk())
             .andExpect(jsonPath("$.status").value("ACTIVE")).andExpect(jsonPath("$.active").value(true));
     }
 
@@ -954,6 +957,10 @@ class SchoolCoreApiIT {
         JsonNode first = body(mvc.perform(post("/v1/social/exchange").session(handoff)
             .header("X-Core-Social-Exchange", "true")).andExpect(status().isOk()));
         assertThat(handoff.isInvalid()).isTrue();
+        request(post("/v1/registration").header("Accept-Language", "en").locale(java.util.Locale.ENGLISH), null, """
+            {"email":"%s","displayName":"Duplicate User","password":"example-password"}
+            """.formatted(email.toUpperCase(java.util.Locale.ROOT))).andExpect(status().isConflict())
+            .andExpect(jsonPath("$.detail").value("An account already uses this email. Sign in using its existing method."));
         request(get(SESSION), first.required("token").asText(), null).andExpect(status().isOk())
             .andExpect(jsonPath("$.platformAdmin").value(false));
 
@@ -1039,6 +1046,72 @@ class SchoolCoreApiIT {
             .andExpect(jsonPath("$.detail").value("Método HTTP não permitido para esta rota."));
     }
 
+    @Test
+    void platformProvisioningRequiresOwnerAndIssuesOnlyOneTemporaryPassword() throws Exception {
+        String owner = "provisioned-owner@example.test";
+        request(post(SCHOOLS), admin, schoolCreateBody("missing-owner")).andExpect(status().isBadRequest());
+        JsonNode created = body(request(post(SCHOOLS), admin, withSchoolOwner(schoolCreateBody("provision-owner"),
+            owner, "Provisioned Owner")).andExpect(status().isCreated()));
+        String school = SCHOOLS + "/" + created.required("id").asText();
+        String temporary = created.required("temporaryAccess").required("password").asText();
+        assertThat(temporary).hasSize(43);
+        request(post(SESSION), null, """
+            {"email":"%s","password":"%s"}
+            """.formatted(owner, temporary)).andExpect(status().isForbidden())
+            .andExpect(jsonPath("$.type").value("urn:minha-escolinha:password-change-required"))
+            .andExpect(jsonPath("$.token").doesNotExist());
+
+        JsonNode second = body(request(post(SCHOOLS), admin, withSchoolOwner(schoolCreateBody("reuse-provision-owner"),
+            owner, "Name should not change")).andExpect(status().isCreated()));
+        assertThat(second.has("temporaryAccess")).isFalse();
+        String rotation = """
+            {"email":"%s","temporaryPassword":"%s","newPassword":"example-password"}
+            """.formatted(owner, temporary);
+        String token = body(request(post(SESSION + "/temporary-password"), null, rotation).andExpect(status().isOk()))
+            .required("token").asText();
+        request(get(school), token, null).andExpect(status().isOk());
+        request(post(SESSION + "/temporary-password"), null, rotation).andExpect(status().isUnauthorized());
+        request(put(school + "/activation"), token, null).andExpect(status().isForbidden());
+        request(put(school), admin, schoolBody("provision-owner", true)).andExpect(status().isBadRequest());
+        request(put(school + "/activation"), admin, null).andExpect(status().isOk());
+        request(put(school + "/activation"), admin, null).andExpect(status().isOk());
+        assertThat(jdbc.queryForObject("select count(*) from school_activations where school_id = ? and confirmed_by = " +
+            "(select id from users where email = 'admin@example.test')", Long.class,
+            UUID.fromString(created.required("id").asText()))).isEqualTo(1);
+    }
+
+    @Test
+    void activationRequiresAnActiveSchoolAdministrator() throws Exception {
+        UUID id = UUID.randomUUID();
+        jdbc.update("insert into schools (id, name, slug, timezone, locale) values (?, ?, ?, ?, ?)",
+            id, "Legacy School", "legacy-without-owner", "UTC", "pt-BR");
+        request(put(SCHOOLS + "/" + id + "/activation"), admin, null).andExpect(status().isConflict());
+        request(get(SCHOOLS + "/" + id), admin, null).andExpect(status().isOk())
+            .andExpect(jsonPath("$.status").value("PENDING"));
+    }
+
+    @Test
+    void temporaryCredentialsAreUniqueAndExpireWithoutGrantingSessions() throws Exception {
+        String firstEmail = "provision-expired@example.test";
+        String otherEmail = "provision-different@example.test";
+        JsonNode first = body(request(post(SCHOOLS), admin,
+            withSchoolOwner(schoolCreateBody("expire-provision"), firstEmail, "First Owner"))
+            .andExpect(status().isCreated()));
+        JsonNode second = body(request(post(SCHOOLS), admin,
+            withSchoolOwner(schoolCreateBody("another-provision"), otherEmail, "Other Owner"))
+            .andExpect(status().isCreated()));
+        String firstPassword = first.required("temporaryAccess").required("password").asText();
+        assertThat(firstPassword).isNotEqualTo(second.required("temporaryAccess").required("password").asText());
+        jdbc.update("update local_credentials set temporary_expires_at = now() - interval '1 minute' " +
+            "where user_id = (select id from users where email = ?)", firstEmail);
+        request(post(SESSION), null, """
+            {"email":"%s","password":"%s"}
+            """.formatted(firstEmail, firstPassword)).andExpect(status().isUnauthorized());
+        request(post(SESSION + "/temporary-password"), null, """
+            {"email":"%s","temporaryPassword":"%s","newPassword":"example-password"}
+            """.formatted(firstEmail, firstPassword)).andExpect(status().isUnauthorized());
+    }
+
     private String login(String email) throws Exception {
         return body(request(post(SESSION), null, """
             {"email":"%s","password":"%s"}
@@ -1046,12 +1119,20 @@ class SchoolCoreApiIT {
     }
 
     private String school(String slug) throws Exception {
-        String school = SCHOOLS + "/" + createdId(request(post(SCHOOLS), admin, schoolCreateBody(slug))
+        String school = SCHOOLS + "/" + createdId(request(post(SCHOOLS), admin, withSchoolOwner(schoolCreateBody(slug), "admin@example.test", "Platform Admin"))
             .andExpect(jsonPath("$.status").value("PENDING"))
             .andExpect(jsonPath("$.active").value(false)));
-        request(put(school), admin, schoolBody(slug, true)).andExpect(status().isOk())
+        request(put(school + "/activation"), admin, null).andExpect(status().isOk())
             .andExpect(jsonPath("$.status").value("ACTIVE"));
+        JsonNode memberships = body(request(get(school + "/memberships"), admin, null).andExpect(status().isOk()));
+        fixtureOwners.put(school, memberships.get(0).required("id").asText());
         return school;
+    }
+
+    private String withSchoolOwner(String profile, String email, String name) throws Exception {
+        var payload = (ObjectNode) json.readTree(profile);
+        payload.putObject("owner").put("email", email).put("displayName", name);
+        return json.writeValueAsString(payload);
     }
 
     private static String schoolCreateBody(String slug) {
@@ -1073,7 +1154,14 @@ class SchoolCoreApiIT {
     }
 
     private String member(String school, String email, String role) throws Exception {
-        return createdId(request(post(school + "/memberships"), admin, membershipBody(email, role)));
+        String id = createdId(request(post(school + "/memberships"), admin, membershipBody(email, role)));
+        if ("SCHOOL_ADMIN".equals(role)) {
+            String fixtureOwner = fixtureOwners.remove(school);
+            if (fixtureOwner != null) {
+                request(delete(school + "/memberships/" + fixtureOwner), admin, null).andExpect(status().isNoContent());
+            }
+        }
+        return id;
     }
 
     private static String membershipBody(String email, String role) {

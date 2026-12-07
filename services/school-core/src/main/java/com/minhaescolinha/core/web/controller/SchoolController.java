@@ -5,7 +5,11 @@ import com.minhaescolinha.core.domain.Actor;
 import com.minhaescolinha.core.web.dto.request.CreateSchoolRequest;
 import com.minhaescolinha.core.web.dto.request.SchoolBanRequest;
 import com.minhaescolinha.core.web.dto.request.SchoolRequest;
+import com.minhaescolinha.core.web.dto.request.SchoolOwnerRequest;
+import com.minhaescolinha.core.web.dto.response.CreateSchoolResponse;
 import com.minhaescolinha.core.web.dto.response.SchoolResponse;
+import org.springframework.http.CacheControl;
+import org.springframework.http.ResponseEntity;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.UUID;
@@ -28,10 +32,12 @@ class SchoolController {
     }
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    SchoolResponse create(@AuthenticationPrincipal Actor actor,
-                          @Valid @RequestBody CreateSchoolRequest input) {
-        return SchoolResponse.from(schools.create(actor, input.toCommand()));
+    ResponseEntity<CreateSchoolResponse> create(@AuthenticationPrincipal Actor actor,
+                                                @Valid @RequestBody CreateSchoolRequest input) {
+        var created = schools.create(actor, input.toCommand(), input.owner().map(SchoolOwnerRequest::toCommand));
+        // TODO: deliver temporary access through a verified channel here, after the transaction commits.
+        return ResponseEntity.status(HttpStatus.CREATED).cacheControl(CacheControl.noStore())
+            .body(CreateSchoolResponse.from(created));
     }
 
     @GetMapping("/{schoolId}")
@@ -43,6 +49,11 @@ class SchoolController {
     SchoolResponse update(@AuthenticationPrincipal Actor actor, @PathVariable UUID schoolId,
                    @Valid @RequestBody SchoolRequest input) {
         return SchoolResponse.from(schools.update(actor, schoolId, input.toCommand(), input.active()));
+    }
+
+    @PutMapping("/{schoolId}/activation")
+    SchoolResponse activate(@AuthenticationPrincipal Actor actor, @PathVariable UUID schoolId) {
+        return SchoolResponse.from(schools.activate(actor, schoolId));
     }
 
     @PutMapping("/{schoolId}/ban")

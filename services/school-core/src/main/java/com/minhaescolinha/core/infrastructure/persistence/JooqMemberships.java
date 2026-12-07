@@ -67,6 +67,12 @@ class JooqMemberships implements MembershipRepository {
     }
 
     @Override
+    public boolean hasActiveAdmin(UUID schoolId) {
+        return db.fetchExists(db.selectOne().from(MEMBERSHIPS).join(USERS).on(USERS.ID.eq(MEMBERSHIPS.USER_ID))
+            .where(activeSchoolAdmin(schoolId), USERS.ACTIVE.isTrue()));
+    }
+
+    @Override
     public boolean hasOtherActiveAdmin(UUID schoolId, UUID id) {
         return db.fetchExists(db.selectOne().from(MEMBERSHIPS)
             .where(activeSchoolAdmin(schoolId), MEMBERSHIPS.ID.ne(id)));

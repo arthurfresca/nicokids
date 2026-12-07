@@ -28,10 +28,10 @@ class JooqAuthentication implements AuthenticationRepository {
 
     @Override
     public Optional<Credential> findActiveCredentialForLogin(String email) {
-        return db.select(USERS.ID, LOCAL_CREDENTIALS.PASSWORD_HASH)
+        return db.select(USERS.ID, LOCAL_CREDENTIALS.PASSWORD_HASH, LOCAL_CREDENTIALS.TEMPORARY_EXPIRES_AT)
             .from(USERS).join(LOCAL_CREDENTIALS).on(LOCAL_CREDENTIALS.USER_ID.eq(USERS.ID))
             .where(USERS.EMAIL.eq(email), USERS.ACTIVE.isTrue()).forShare().of(USERS)
-            .fetchOptional(row -> new Credential(row.value1(), row.value2()));
+            .fetchOptional(row -> new Credential(row.value1(), row.value2(), Optional.ofNullable(row.value3())));
     }
 
     @Override
@@ -68,10 +68,13 @@ class JooqAuthentication implements AuthenticationRepository {
     }
 
     @Override
-    public void savePasswordHash(UUID userId, String hash) {
-        db.insertInto(LOCAL_CREDENTIALS, LOCAL_CREDENTIALS.USER_ID, LOCAL_CREDENTIALS.PASSWORD_HASH)
-            .values(userId, hash).onConflict(LOCAL_CREDENTIALS.USER_ID).doUpdate()
-            .set(LOCAL_CREDENTIALS.PASSWORD_HASH, hash).execute();
+    public void savePasswordHash(UUID userId, String hash, Optional<OffsetDateTime> temporaryExpiresAt) {
+        var expiry = temporaryExpiresAt.orElse(null);
+        db.insertInto(LOCAL_CREDENTIALS, LOCAL_CREDENTIALS.USER_ID, LOCAL_CREDENTIALS.PASSWORD_HASH,
+                LOCAL_CREDENTIALS.TEMPORARY_EXPIRES_AT)
+            .values(userId, hash, expiry).onConflict(LOCAL_CREDENTIALS.USER_ID).doUpdate()
+            .set(LOCAL_CREDENTIALS.PASSWORD_HASH, hash)
+            .set(LOCAL_CREDENTIALS.TEMPORARY_EXPIRES_AT, expiry).execute();
     }
 
     @Override

@@ -68,8 +68,8 @@ class CoreConfiguration {
 
     @Bean
     SchoolService schoolService(SchoolRepository schools, SchoolAccess access, MembershipRepository memberships,
-                                UserRepository users) {
-        return new SchoolService(schools, access, memberships, users);
+                                UserRepository users, AccountService accounts, Clock clock) {
+        return new SchoolService(schools, access, memberships, users, accounts, clock);
     }
 
     @Bean

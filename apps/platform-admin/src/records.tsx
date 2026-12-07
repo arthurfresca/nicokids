@@ -1,10 +1,11 @@
+import { schoolProvisioning } from './school-provisioning-messages';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { coreRequest, type Classroom, type Membership, type School, type User } from './core-api';
 
 type Field = {
   name: string; label: string; type?: 'email' | 'number' | 'password' | 'checkbox' | 'tel';
   required?: boolean; options?: readonly string[]; initial?: string | number | boolean;
-  maxLength?: number; min?: number; max?: number; pattern?: string; editOnly?: boolean;
+  maxLength?: number; min?: number; max?: number; pattern?: string; createOnly?: boolean;
 };
 type Entity = { id: string };
 type Collection<T extends Entity> = {
@@ -45,7 +46,8 @@ export const schoolCollection: Collection<School> = {
     { name: 'email', label: 'E-mail', type: 'email', maxLength: 254 },
     { name: 'phone', label: 'Telefone', type: 'tel', maxLength: 32 },
     { name: 'cnpj', label: 'CNPJ (14 caracteres)', pattern: '[A-Z0-9]{12}[0-9]{2}', maxLength: 14 },
-    { ...activeField, label: 'Ativa (após confirmar o pagamento)', editOnly: true },
+    { name: 'ownerName', label: schoolProvisioning.ownerName, required: true, maxLength: 120, createOnly: true },
+    { name: 'ownerEmail', label: schoolProvisioning.ownerEmail, type: 'email', required: true, maxLength: 254, createOnly: true },
   ],
 };
 
@@ -80,9 +82,9 @@ function describeError(error: unknown) {
 }
 
 export function Records<T extends Entity>({
-  collection, token, rowAction,
+  collection, token, rowAction, onCreated,
 }: {
-  collection: Collection<T>; token: string; rowAction?: (item: T) => ReactNode;
+  collection: Collection<T>; token: string; rowAction?: (item: T) => ReactNode; onCreated?: (item: T) => void;
 }) {
   const [items, setItems] = useState<T[]>([]);
   const [editor, setEditor] = useState<T | 'create' | null>(null);
@@ -108,7 +110,7 @@ export function Records<T extends Entity>({
     const data: Record<string, unknown> = {};
     const form = new FormData(event.currentTarget);
     for (const field of collection.fields) {
-      if (editing === 'create' && field.editOnly) continue;
+      if (editing !== 'create' && field.createOnly) continue;
       if (!form.has(field.name) && field.type !== 'checkbox') continue;
       const raw = String(form.get(field.name) ?? '');
       const value = field.type === 'password' ? raw : raw.trim();
@@ -120,12 +122,18 @@ export function Records<T extends Entity>({
         data[field.name] = value || null;
       }
     }
+    if (editing === 'create' && path === '/schools') {
+      data.owner = { email: data.ownerEmail, displayName: data.ownerName };
+      delete data.ownerEmail;
+      delete data.ownerName;
+    }
     const url = editing === 'create' ? path : path + '/' + editing.id;
     setBusy(true);
     setError('');
     try {
       const updated = await coreRequest<T>(url, { token, method: editing === 'create' ? 'POST' : 'PUT', data });
       setItems((current) => [...current.filter((item) => item.id !== updated.id), updated]);
+      if (editing === 'create') onCreated?.(updated);
       setEditor(null);
     } catch (failure) {
       setError(describeError(failure));
@@ -161,7 +169,7 @@ export function Records<T extends Entity>({
         <form key={editor === 'create' ? 'create' : editor.id} className="editor" onSubmit={(event) => void save(event, editor)}>
           <h3>{editor === 'create' ? 'Adicionar ' : 'Editar '}{collection.singular}</h3>
           <div className="fields">
-            {collection.fields.filter((field) => editor !== 'create' || !field.editOnly).filter((field) => !isMembership || (editor === 'create' ? field.name !== 'active' : field.name !== 'email')).map((field) => {
+            {collection.fields.filter((field) => editor === 'create' || !field.createOnly).filter((field) => !isMembership || (editor === 'create' ? field.name !== 'active' : field.name !== 'email')).map((field) => {
               const item = editor === 'create' ? null : Object.fromEntries(Object.entries(editor)) as Record<string, unknown>;
               const value = field.name === 'active' && editor !== 'create'
                 ? collection.active(editor)

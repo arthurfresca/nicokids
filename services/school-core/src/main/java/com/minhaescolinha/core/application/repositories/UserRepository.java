@@ -11,5 +11,6 @@ public interface UserRepository {
     Optional<User> findForUpdate(UUID id);
     Optional<User> findActiveByEmailForUpdate(String email);
     void insert(User user);
+    boolean insertIfEmailAvailable(User user);
     void update(User user);
 }

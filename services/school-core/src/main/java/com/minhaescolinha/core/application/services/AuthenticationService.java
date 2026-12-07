@@ -35,13 +35,41 @@ public class AuthenticationService {
 
     @Transactional
     public Session login(String email, String password) {
+        var credential = verifyLocalCredential(email, password);
+        if (credential.temporaryExpiresAt().isPresent()) {
+            if (!credential.temporaryExpiresAt().orElseThrow().isAfter(OffsetDateTime.now(clock))) {
+                throw CoreFailure.unauthenticated("auth.temporary-expired");
+            }
+            throw CoreFailure.forbidden("auth.password-change-required");
+        }
+        return issueSession(credential.userId());
+    }
+
+    @Transactional
+    public Session replaceTemporaryPassword(String email, String temporaryPassword, String newPassword) {
+        users.findActiveByEmailForUpdate(ContactDetails.normalizeEmail(email))
+            .orElseThrow(() -> CoreFailure.unauthenticated("auth.invalid-credentials"));
+        var credential = verifyLocalCredential(email, temporaryPassword);
+        if (credential.temporaryExpiresAt().filter(expiry -> expiry.isAfter(OffsetDateTime.now(clock))).isEmpty()) {
+            throw CoreFailure.unauthenticated("auth.temporary-expired");
+        }
+        Passwords.requireValid(newPassword);
+        if (passwords.matches(newPassword, credential.passwordHash())) {
+            throw CoreFailure.invalid("auth.new-password-required");
+        }
+        auth.savePasswordHash(credential.userId(), passwords.hash(newPassword));
+        auth.deleteUserSessions(credential.userId());
+        return issueSession(credential.userId());
+    }
+
+    private AuthenticationRepository.Credential verifyLocalCredential(String email, String password) {
         var credential = auth.findActiveCredentialForLogin(ContactDetails.normalizeEmail(email));
         String storedHash = credential.map(AuthenticationRepository.Credential::passwordHash).orElse(dummyHash);
         if (!Passwords.supportedByBcrypt(password) || !passwords.matches(password, storedHash) || credential.isEmpty()) {
             throw CoreFailure.unauthenticated("auth.invalid-credentials");
         }
 
-        return issueSession(credential.orElseThrow().userId());
+        return credential.orElseThrow();
     }
 
     @Transactional

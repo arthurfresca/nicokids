@@ -6,6 +6,7 @@ import com.minhaescolinha.core.web.dto.response.SchoolRoleResponse;
 import java.util.List;
 import com.minhaescolinha.core.domain.Actor;
 import com.minhaescolinha.core.web.dto.request.LoginRequest;
+import com.minhaescolinha.core.web.dto.request.ReplaceTemporaryPasswordRequest;
 import com.minhaescolinha.core.web.dto.response.LoginResponse;
 import com.minhaescolinha.core.web.dto.response.SessionUserResponse;
 import jakarta.validation.Valid;
@@ -29,6 +30,11 @@ class SessionController {
     @PostMapping
     LoginResponse login(@Valid @RequestBody LoginRequest input) {
         return LoginResponse.from(auth.login(input.email(), input.password()));
+    }
+
+    @PostMapping("/temporary-password")
+    LoginResponse replaceTemporaryPassword(@Valid @RequestBody ReplaceTemporaryPasswordRequest input) {
+        return LoginResponse.from(auth.replaceTemporaryPassword(input.email(), input.temporaryPassword(), input.newPassword()));
     }
 
     @GetMapping

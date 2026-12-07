@@ -34,7 +34,11 @@ class CoreErrors {
             case NOT_FOUND -> HttpStatus.NOT_FOUND;
             case CONFLICT -> HttpStatus.CONFLICT;
         };
-        return problem(status, message(failure.messageKey()));
+        ProblemDetail response = problem(status, message(failure.messageKey()));
+        if ("auth.password-change-required".equals(failure.messageKey())) {
+            response.setType(java.net.URI.create("urn:minha-escolinha:password-change-required"));
+        }
+        return response;
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)

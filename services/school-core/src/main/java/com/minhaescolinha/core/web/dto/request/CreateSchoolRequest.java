@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.minhaescolinha.core.application.services.SchoolService;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
@@ -18,7 +19,8 @@ public record CreateSchoolRequest(
     @JsonProperty(required = true) @NotBlank @Size(max = 32) String locale,
     @JsonSetter(nulls = Nulls.AS_EMPTY) Optional<@Email @Size(max = 254) String> email,
     @JsonSetter(nulls = Nulls.AS_EMPTY) Optional<@Size(max = 32) String> phone,
-    @JsonSetter(nulls = Nulls.AS_EMPTY) Optional<@Pattern(regexp = "[A-Z0-9]{12}[0-9]{2}", message = "{validation.cnpj}") String> cnpj
+    @JsonSetter(nulls = Nulls.AS_EMPTY) Optional<@Pattern(regexp = "[A-Z0-9]{12}[0-9]{2}", message = "{validation.cnpj}") String> cnpj,
+    @JsonSetter(nulls = Nulls.AS_EMPTY) Optional<@Valid SchoolOwnerRequest> owner
 ) {
     @JsonAnySetter
     void rejectUnknownField(String name, Object value) {

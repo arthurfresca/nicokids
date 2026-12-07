@@ -65,6 +65,7 @@
   <text class="heading" x="517" y="476">local_credentials</text>
   <text class="mono" x="517" y="514">PK/FK user_id · uuid → users.id</text>
   <text class="mono" x="517" y="539">password_hash · text</text>
+  <text class="small" x="517" y="564">temporary_expires_at · timestamptz · ?</text>
   <rect x="500" y="598" width="440" height="140" rx="10" fill="#fff" stroke="#cbd6df" />
   <rect x="501" y="599" width="438" height="43" rx="9" fill="#e8f0f8" stroke="none" />
   <text class="heading" x="517" y="626">platform_role_assignments</text>
@@ -119,4 +120,9 @@
   <text class="mono" x="52" y="1410">FK user_id · uuid → users.id</text>
   <text class="mono" x="52" y="1435">created_at · timestamptz · default now()</text>
   <text class="mono" x="52" y="1460">UQ (user_id, provider)</text>
+  <rect x="610" y="1378" width="794" height="151" rx="10" fill="#fff" stroke="#cbd6df" />
+  <text class="heading" x="626" y="1408">school_activations</text>
+  <text class="mono" x="626" y="1436">PK id · uuid · FK school_id · uuid → schools.id</text>
+  <text class="mono" x="626" y="1461">FK confirmed_by · uuid → users.id · confirmed_at · timestamptz</text>
+  <text class="mono" x="626" y="1486">IDX (school_id, confirmed_at) · each school can have many activations</text>
 </svg>

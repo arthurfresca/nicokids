@@ -1,7 +1,8 @@
 import { createRoot } from 'react-dom/client';
 import { useState, type CSSProperties, type FormEvent } from 'react';
 import { brand, theme } from '@minha-escolinha/ui';
-import { coreRequest, type Session, type School } from './core-api';
+import { coreRequest, type Session, type School, type TemporaryAccess } from './core-api';
+import { schoolProvisioning } from './school-provisioning-messages';
 import { Records, classroomCollection, membershipCollection, schoolCollection, userCollection } from './records';
 import { ServiceStatusPanel } from './ServiceStatus';
 import './styles.css';
@@ -64,6 +65,21 @@ function Workspace({ session, onLogout }: { session: Session; onLogout: () => vo
   const [moderating, setModerating] = useState(false);
   const [moderationError, setModerationError] = useState('');
   const [schoolRevision, setSchoolRevision] = useState(0);
+  const [temporaryAccess, setTemporaryAccess] = useState<TemporaryAccess>();
+
+  async function activate(item: School) {
+    if (!window.confirm(schoolProvisioning.confirmPayment(item.name))) return;
+    setModerating(true);
+    setModerationError('');
+    try {
+      await coreRequest('/schools/' + item.id + '/activation', { token, method: 'PUT' });
+      setSchoolRevision(revision => revision + 1);
+    } catch (error) {
+      setModerationError(error instanceof Error ? error.message : schoolProvisioning.activationError);
+    } finally {
+      setModerating(false);
+    }
+  }
 
   async function setBanned(item: School) {
     const banned = item.status !== 'BANNED';
@@ -115,11 +131,27 @@ function Workspace({ session, onLogout }: { session: Session; onLogout: () => vo
       ) : (
         <>
           {moderationError && <p className="error" role="alert">{moderationError}</p>}
+          {temporaryAccess && (
+            <section className="records">
+              <h2>{schoolProvisioning.temporaryAccess}</h2>
+              <p>{schoolProvisioning.sharePrivately}</p>
+              <p>{temporaryAccess.email}</p>
+              <p><code>{temporaryAccess.password}</code></p>
+              <p>{schoolProvisioning.expires(new Date(temporaryAccess.expiresAt).toLocaleString())}</p>
+              <button type="button" onClick={() => setTemporaryAccess(undefined)}>{schoolProvisioning.dismiss}</button>
+            </section>
+          )}
           <Records key={schoolRevision} collection={schoolCollection} token={token}
+            onCreated={item => setTemporaryAccess(item.temporaryAccess)}
             rowAction={(item) => (
               <>
                 {item.status !== 'BANNED' && (
                   <button type="button" disabled={moderating} onClick={() => setSchool(item)}>Gerenciar</button>
+                )}
+                {!item.active && item.status !== 'BANNED' && (
+                  <button type="button" disabled={moderating} onClick={() => void activate(item)}>
+                    {schoolProvisioning.activate}
+                  </button>
                 )}
                 <button type="button" disabled={moderating} onClick={() => void setBanned(item)}>
                   {item.status === 'BANNED' ? 'Remover banimento' : 'Banir'}

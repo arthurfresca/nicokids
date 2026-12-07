@@ -2,6 +2,7 @@ package com.minhaescolinha.core.infrastructure.persistence;
 
 import static com.minhaescolinha.core.infrastructure.persistence.generated.Tables.MEMBERSHIPS;
 import static com.minhaescolinha.core.infrastructure.persistence.generated.Tables.SCHOOLS;
+import static com.minhaescolinha.core.infrastructure.persistence.generated.Tables.SCHOOL_ACTIVATIONS;
 import static org.jooq.impl.DSL.exists;
 import static org.jooq.impl.DSL.selectOne;
 
@@ -9,6 +10,7 @@ import com.minhaescolinha.core.application.repositories.SchoolRepository;
 import com.minhaescolinha.core.domain.School;
 import com.minhaescolinha.core.domain.SchoolRole;
 import com.minhaescolinha.core.domain.SchoolStatus;
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -69,6 +71,13 @@ class JooqSchools implements SchoolRepository {
     public Optional<School> findAdministeredBy(UUID schoolId, UUID userId) {
         return db.selectFrom(SCHOOLS).where(SCHOOLS.ID.eq(schoolId), administeredBy(userId))
             .fetchOptional(JooqSchools::toDomain);
+    }
+
+    @Override
+    public void recordActivation(UUID schoolId, UUID confirmedBy, OffsetDateTime confirmedAt) {
+        db.insertInto(SCHOOL_ACTIVATIONS, SCHOOL_ACTIVATIONS.ID, SCHOOL_ACTIVATIONS.SCHOOL_ID,
+                SCHOOL_ACTIVATIONS.CONFIRMED_BY, SCHOOL_ACTIVATIONS.CONFIRMED_AT)
+            .values(UUID.randomUUID(), schoolId, confirmedBy, confirmedAt).execute();
     }
 
     private static Condition administeredBy(UUID userId) {

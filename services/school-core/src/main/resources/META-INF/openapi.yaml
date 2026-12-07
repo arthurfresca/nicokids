@@ -79,6 +79,12 @@ paths:
             "application/problem+json":
               schema:
                 $ref: "#/components/schemas/Problem"
+        "403":
+          description: A valid temporary password must be replaced before login. The problem type is urn:minha-escolinha:password-change-required.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
     get:
       tags: [Session]
       summary: Get the signed-in account
@@ -101,6 +107,34 @@ paths:
       responses:
         "204":
           description: Operation completed. No response body.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /v1/session/temporary-password:
+    post:
+      tags: [Session]
+      operationId: replaceTemporaryPassword
+      summary: Replace a temporary password before first sign-in
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, temporaryPassword, newPassword]
+              properties:
+                email: {type: string, format: email, maxLength: 254}
+                temporaryPassword: {type: string, format: password, maxLength: 72, writeOnly: true}
+                newPassword: {type: string, format: password, minLength: 12, maxLength: 72, writeOnly: true}
+      responses:
+        "200":
+          description: New bearer session after replacing the temporary credential.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
   /v1/session/memberships:
@@ -255,7 +289,7 @@ paths:
     post:
       tags: [Schools]
       summary: Create a school
-      description: Any authenticated account can register a school. The server creates it with PENDING status and active false. The creation request accepts profile fields only. A self-service creator receives its initial SCHOOL_ADMIN membership atomically. A platform administrator creating a school on behalf of someone is not automatically assigned a membership.
+      description: Any authenticated account can register a school. The server creates it with PENDING status and active false. The creation request accepts profile fields only. A self-service creator becomes SCHOOL_ADMIN. A platform administrator must provide an owner name and email. An existing active account is linked and a new account receives a temporary password shown once.
       operationId: createSchool
       requestBody:
         required: true
@@ -269,7 +303,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/SchoolResponse"
+                $ref: "#/components/schemas/CreateSchoolResponse"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -303,7 +337,7 @@ paths:
     put:
       tags: [Schools]
       summary: Update a school
-      description: Platform administrators and school administrators can edit profiles of schools that are not banned. Only a platform administrator can activate it after confirming payment, or deactivate it. Omit active to keep the existing state. Omitted optional contact fields are cleared.
+      description: Platform administrators and school administrators can edit profiles of schools that are not banned. Use the activation endpoint to confirm payment and the DELETE route to deactivate the school. The profile update cannot change activation. Omitted optional contact fields are cleared.
       operationId: updateSchool
       requestBody:
         required: true
@@ -344,6 +378,29 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+  /v1/schools/{schoolId}/activation:
+    parameters:
+      - $ref: "#/components/parameters/SchoolId"
+    put:
+      tags: [Schools]
+      operationId: confirmSchoolPaymentAndActivate
+      summary: Confirm payment and activate school
+      description: Platform-only manual confirmation. Requires an active school administrator and records who confirmed and when. Repeating the call on an active school is idempotent.
+      responses:
+        "200":
+          description: Active school.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SchoolResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
   /v1/schools/{schoolId}/ban:
     parameters:
       - $ref: "#/components/parameters/SchoolId"
@@ -781,7 +838,11 @@ paths:
                 detail: "Senha: use de 12 a 72 caracteres e no máximo 72 bytes em UTF-8."
                 instance: /v1/registration
         "409":
-          $ref: "#/components/responses/Conflict"
+          description: The email already belongs to an account. Sign in using the existing method.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
   /v1/schools/{schoolId}/invitations:
     parameters:
       - $ref: "#/components/parameters/SchoolId"
@@ -1300,6 +1361,27 @@ components:
           pattern: "^[A-Z0-9]{12}[0-9]{2}$"
           nullable: true
           description: Fourteen characters without punctuation. The last two characters are digits.
+        owner:
+          type: object
+          nullable: true
+          description: Required for platform administrators and unavailable for self-service registration.
+          required: [email, displayName]
+          properties:
+            email: {type: string, format: email, maxLength: 254}
+            displayName: {type: string, minLength: 1, maxLength: 120}
+    CreateSchoolResponse:
+      allOf:
+        - $ref: "#/components/schemas/SchoolResponse"
+        - type: object
+          properties:
+            temporaryAccess:
+              type: object
+              description: Shown once, only when platform provisioning creates an account.
+              required: [email, password, expiresAt]
+              properties:
+                email: {type: string, format: email}
+                password: {type: string, format: password}
+                expiresAt: {type: string, format: date-time}
     SchoolRequest:
       type: object
       required: [name, slug, timezone, locale]
@@ -1343,7 +1425,7 @@ components:
         active:
           type: boolean
           nullable: true
-          description: Omit or send null to preserve the state. Only a platform administrator can change it.
+          description: Legacy field. Omit it or send the current value. Use the activation endpoint or DELETE for lifecycle changes.
     SchoolResponse:
       type: object
       required: [id, name, slug, timezone, locale, email, phone, cnpj, status, active]

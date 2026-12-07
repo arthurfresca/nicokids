@@ -6,6 +6,7 @@ import com.minhaescolinha.core.application.repositories.UserRepository;
 import com.minhaescolinha.core.domain.Actor;
 import com.minhaescolinha.core.domain.CoreFailure;
 import com.minhaescolinha.core.domain.User;
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -47,11 +48,19 @@ public class AccountService {
             profile.cpf(), true), password);
     }
 
+    User provisionSchoolOwner(String email, String displayName, String temporaryPassword, OffsetDateTime expiresAt) {
+        User user = User.fromProfile(UUID.randomUUID(),
+            new User.Profile(email, displayName, Optional.empty(), Optional.empty(), true));
+        users.insert(user);
+        auth.savePasswordHash(user.id(), passwords.hash(temporaryPassword), Optional.of(expiresAt));
+        return user;
+    }
+
     private User saveNewAccount(User.Profile profile, String password) {
         Passwords.requireValid(password);
         User user = User.fromProfile(UUID.randomUUID(), profile);
         String passwordHash = passwords.hash(password);
-        users.insert(user);
+        if (!users.insertIfEmailAvailable(user)) throw CoreFailure.conflict("auth.email-in-use");
         auth.savePasswordHash(user.id(), passwordHash);
         return user;
     }

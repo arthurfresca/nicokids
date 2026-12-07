@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.jooq.DSLContext;
+import org.jooq.InsertOnDuplicateStep;
 import org.jooq.Record;
 import org.springframework.stereotype.Repository;
 
@@ -42,8 +43,18 @@ class JooqUsers implements UserRepository {
 
     @Override
     public void insert(User user) {
-        db.insertInto(USERS, USERS.ID, USERS.EMAIL, USERS.DISPLAY_NAME, USERS.PHONE, USERS.CPF, USERS.ACTIVE)
-            .values(user.id(), user.email(), user.displayName(), user.phone().orElse(null), user.cpf().orElse(null), user.active()).execute();
+        insertValues(user).execute();
+    }
+
+    @Override
+    public boolean insertIfEmailAvailable(User user) {
+        return insertValues(user).onConflict(USERS.EMAIL).doNothing().execute() == 1;
+    }
+
+    private InsertOnDuplicateStep<Record> insertValues(User user) {
+        return db.insertInto(USERS, USERS.ID, USERS.EMAIL, USERS.DISPLAY_NAME, USERS.PHONE, USERS.CPF, USERS.ACTIVE)
+            .values(user.id(), user.email(), user.displayName(), user.phone().orElse(null), user.cpf().orElse(null),
+                user.active());
     }
 
     @Override
