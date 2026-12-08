@@ -1,4 +1,5 @@
 export const messages = {
+  "schoolGreeting": ["Olá,", "Hello,"],
   "sort": ["Ordenar", "Sort"],
   "filterStatus": ["Filtrar por situação", "Filter by status"],
   "copy": ["Copiar", "Copy"],
@@ -381,8 +382,8 @@ export const messages = {
     "Classrooms"
   ],
   "memberships": [
-    "Vínculos",
-    "Memberships"
+    "Membros",
+    "Members"
   ],
   "invitations": [
     "Convites",
@@ -485,8 +486,8 @@ export const messages = {
     "Manage access"
   ],
   "membershipHint": [
-    "Use convites para conceder novos vínculos.",
-    "Use invitations to grant new memberships."
+    "Use convites para adicionar professores, responsáveis e administradores.",
+    "Use invitations to add teachers, guardians, and administrators."
   ],
   "dateHint": [
     "AAAA-MM-DD",

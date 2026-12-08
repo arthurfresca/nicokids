@@ -1,11 +1,11 @@
 import { createRoot } from 'react-dom/client';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { ChevronLeft, ChevronRight, Gauge, House, Menu, School as SchoolIcon, Users } from 'lucide-react';
+import { BookOpen, ChevronLeft, ChevronRight, CircleCheck, Clock, Gauge, House, Menu, School as SchoolIcon, Users } from 'lucide-react';
 import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, collections, coreClient, fetchServiceStatus, loginFields, ownerFields, passwordChangeType,
   schoolCollection, schoolFields, schoolProfile, schoolValues, userCollection,
   type Collection, type CoreClient, type Locale, type ManagedCollection, type RowStatus, type Session, type Values } from '@minha-escolinha/api-client';
-import { brand, design, translator, type MessageKey, type Translate } from '@minha-escolinha/ui';
+import { brand, design, featureAccents, languageFlags, translator, type MessageKey, type Translate } from '@minha-escolinha/ui';
 import { Avatar, Form, Notice, errorText } from './ui';
 import { Confirm, Records } from './records-view';
 import './styles.css';
@@ -21,6 +21,7 @@ const tokens = {
 const services = [['school-core', 'core'], ['communication', 'communication'], ['digital-agenda', 'agenda'], ['billing', 'billing']] as const;
 const tabs = ['home', 'schools', 'users', 'services'] as const;
 const navIcons = [House, SchoolIcon, Users, Gauge];
+const statIcons = [SchoolIcon, CircleCheck, Clock, Users];
 
 function Health({ t }: { t: Translate }) {
   const health = useQuery({ queryKey: ['services'], queryFn: ({ signal }) =>
@@ -65,9 +66,16 @@ function Dashboard({ api, t, locale }: { api: CoreClient; t: Translate; locale: 
   ] as const;
   const error = schools.error || users.error;
   return <>{error && <Notice error>{errorText(error, t)} <button className="secondary" onClick={() => { void schools.refetch(); void users.refetch(); }}>{t('retry')}</button></Notice>}
-    <div className="stats">{stats.map(stat => <a href={stat.url} key={stat.label} className="surface stat">
-      <span>{t(stat.label)}</span><strong>{stat.count === undefined ? '—' : new Intl.NumberFormat(locale).format(stat.count)}</strong>
-    </a>)}</div><Health t={t} /></>;
+    <div className="stats">{stats.map((stat, index) => {
+      const Icon = statIcons[index];
+      const accent = featureAccents[index];
+      return <a href={stat.url} key={stat.label} className="surface stat">
+        <span className="stat-icon" style={{ backgroundColor: accent.background, color: accent.foreground }}>
+          <Icon size={22} aria-hidden />
+        </span>
+        <span>{t(stat.label)}</span><strong>{stat.count === undefined ? '—' : new Intl.NumberFormat(locale).format(stat.count)}</strong>
+      </a>;
+    })}</div><Health t={t} /></>;
 }
 
 function schoolRecords(api: CoreClient): Collection {
@@ -152,10 +160,14 @@ function App() {
   const tab = tabs.find(key => key === area) ?? 'home';
   const description: Partial<Record<typeof tab, MessageKey>> = { home: 'dashboardDetail', schools: 'schoolListDetail', users: 'userListDetail' };
   const overview = description[tab];
-  const language = <select className="language" aria-label={t('language')} value={locale} onChange={e => setLocale(e.target.value === 'en' ? 'en' : 'pt-BR')}>
-    <option value="pt-BR">Português (BR)</option><option value="en">English</option>
-  </select>;
-  const logotype = <span className="identity"><span className="brand-mark">m</span><span>{brand}<small>{t('platform')}</small></span></span>;
+  const language = <div className="language" role="group" aria-label={t('language')}>
+    {([['pt-BR', 'Português (Brasil)', 'PT'], ['en', 'English', 'EN']] as const).map(([code, name, short]) =>
+      <button key={code} className="secondary" type="button" aria-label={name} aria-pressed={locale === code}
+        onClick={() => setLocale(code)}>
+        <img width="18" height="13" alt="" src={'data:image/svg+xml,' + encodeURIComponent(languageFlags[code])} /> {short}
+      </button>)}
+  </div>;
+  const logotype = <span className="identity"><span className="brand-mark"><BookOpen size={21} aria-hidden /></span><span>{brand}<small>{t('platform')}</small></span></span>;
   if (!session) return <div className="auth-stage" style={tokens}><section className="auth-card surface">
     <div className="bar">{logotype}{language}</div><AdminAuth api={api} t={t} message={expired ? t('expiredSession') : ''}
       login={value => { currentToken.current = value.token; client.clear(); setExpired(false); setSession(value); }} />

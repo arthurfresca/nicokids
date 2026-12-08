@@ -1,5 +1,6 @@
 export const brand = 'Minha Escolinha';
-export { design } from './tokens';
+export { languageFlags } from './flags';
+export { design, featureAccents } from './tokens';
 export { translator, type Language, type MessageKey, type Translate } from './messages';
 export const roleMessage = (role: 'SCHOOL_ADMIN' | 'TEACHER' | 'GUARDIAN') => ({
   SCHOOL_ADMIN: 'schoolAdmin', TEACHER: 'teacher', GUARDIAN: 'guardian',

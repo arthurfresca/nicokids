@@ -1,4 +1,4 @@
-FROM node:22-bookworm-slim AS build
+FROM node:22-bookworm-slim AS workspace
 WORKDIR /workspace
 COPY package*.json ./
 COPY apps/school/package.json apps/school/package.json
@@ -8,6 +8,8 @@ COPY packages/api-client/package.json packages/api-client/package.json
 RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
 COPY apps ./apps
 COPY packages ./packages
+
+FROM workspace AS build
 ARG APP
 ENV CI=1
 RUN npm run build --workspace "@minha-escolinha/${APP}" \

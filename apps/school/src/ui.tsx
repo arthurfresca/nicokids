@@ -1,10 +1,22 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text,
   TextInput, View, type TextInputProps } from 'react-native';
 import { ApiError, initialValues, validate, type Field, type Values } from '@minha-escolinha/api-client';
-import { design, initials, roleMessage, type MessageKey, type Translate } from '@minha-escolinha/ui';
+import { SvgXml } from 'react-native-svg';
+import BookOpen from 'lucide-react-native/icons/book-open';
+import { design, initials, languageFlags, roleMessage, type Language, type MessageKey, type Translate } from '@minha-escolinha/ui';
 
 const c = design.color;
+export function BrandMark() {
+  return <View style={{ width: 36, height: 36, borderRadius: 12, backgroundColor: c.sky, alignItems: 'center', justifyContent: 'center' }}>
+    <BookOpen size={21} color={c.skyInk} />
+  </View>;
+}
+export function LanguageButton({ locale, changeLanguage }: { locale: Language; changeLanguage: () => void }) {
+  const target = locale === 'en' ? 'pt-BR' : 'en';
+  return <Button label={target === 'en' ? 'EN' : 'PT-BR'} variant="line" onPress={changeLanguage}
+    icon={<SvgXml xml={languageFlags[target]} width={18} height={13} accessible={false} />} />;
+}
 export const ui = StyleSheet.create({
   background: { flex: 1, backgroundColor: c.background },
   surface: { backgroundColor: c.surface, borderRadius: design.radius.panel, borderColor: c.line, borderWidth: 1, padding: 16, gap: 12 },
@@ -27,7 +39,7 @@ export function Button({ label, onPress, disabled, variant = 'primary', selected
 }) {
   const fill = variant === 'line' ? c.surface : variant === 'danger' ? c.danger : variant === 'rail'
     ? (selected ? c.railSelected : c.rail) : c.primary;
-  const foreground = variant === 'line' ? c.ink : c.white;
+  const foreground = variant === 'rail' ? c.railText : variant === 'line' ? c.ink : c.white;
   return <Pressable accessibilityRole="button" accessibilityState={{ disabled, selected }} disabled={disabled} onPress={onPress}
     style={({ pressed }) => [ui.button, { backgroundColor: fill, borderColor: variant === 'line' ? c.line : fill, opacity: disabled ? .55 : pressed ? .8 : 1 }]}>
     <View style={[ui.row, variant === 'rail' && { alignSelf: 'stretch' }]}>
@@ -89,7 +101,7 @@ export function Form({ fields, initial, t, submit, label = 'save' }: {
   const [remote, setRemote] = useState('');
   const [pending, setPending] = useState(false);
   const busy = useRef(false);
-  const inputRefs = useRef<Record<string, TextInput | null>>({});
+  const inputRefs = useRef<Record<string, ComponentRef<typeof TextInput> | null>>({});
   const change = (key: string, value: string) => setValues(old => ({ ...old, [key]: value }));
   async function save() {
     if (busy.current) return;

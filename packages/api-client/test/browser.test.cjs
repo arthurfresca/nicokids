@@ -76,11 +76,26 @@ async function browserPage(width, run) {
   const page = await browser.newPage({ viewport: { width, height: 850 } });
   try { await run(page); } finally { await page.close(); }
 }
+test('the school management home renders the reference artwork and working category tiles', async () => {
+  await browserPage(390, async page => {
+    await fixture(page, 'SCHOOL_ADMIN');
+    await page.goto(schoolOrigin + '/schools/' + schoolId + '/home');
+    await page.getByRole('button', { name: 'EN', exact: true }).click();
+    await signIn(page);
+    await page.getByText('Hello, Test Account', { exact: true }).waitFor();
+    const students = page.getByRole('button', { name: 'Students', exact: true }).first();
+    const artwork = students.locator('img[src*="direction-icons/students"]');
+    await artwork.waitFor();
+    await artwork.evaluate(image => image.decode());
+    await students.click();
+    await page.getByRole('heading', { name: 'Students' }).waitFor();
+  });
+});
 test('platform admin sign-in and school list work on desktop and narrow web', async () => {
   for (const width of [1280, 390]) await browserPage(width, async page => {
     const calls = await fixture(page, 'SCHOOL_ADMIN', true);
     await page.goto(adminOrigin + '/#/schools');
-    await page.getByRole('combobox').selectOption('en');
+    await page.getByRole('button', { name: 'English', exact: true }).click();
     await signIn(page);
     await page.getByText(data.name, { exact: true }).waitFor();
     assert.ok(calls.find(call => call.path === '/schools' && call.token === 'Bearer test-bearer'));
@@ -92,7 +107,7 @@ test('platform navigation stays protected when the login account is not platform
   await browserPage(1280, async page => {
     const calls = await fixture(page, 'SCHOOL_ADMIN');
     await page.goto(adminOrigin + '/#/users');
-    await page.getByRole('combobox').selectOption('en');
+    await page.getByRole('button', { name: 'English', exact: true }).click();
     await signIn(page);
     await page.getByRole('alert').waitFor();
     assert.equal(calls.some(call => call.path === '/users'), false);

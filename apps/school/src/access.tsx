@@ -4,9 +4,9 @@ import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useQuery } from '@tanstack/react-query';
 import { ApiError, loginFields, passwordChangeType, registrationFields, type Provider, type Session, type Values } from '@minha-escolinha/api-client';
-import { brand, design } from '@minha-escolinha/ui';
+import { brand } from '@minha-escolinha/ui';
 import { publicClient, useAccount } from './session';
-import { Button, Form, Loading, Notice, errorText, ui } from './ui';
+import { BrandMark, Button, Form, LanguageButton, Loading, Notice, errorText, ui } from './ui';
 
 const invitationKey = 'school-social-invitation';
 export function AccessFrame({ children }: { children: ReactNode }) {
@@ -16,9 +16,8 @@ export function AccessFrame({ children }: { children: ReactNode }) {
       <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center', padding: 16 }} keyboardShouldPersistTaps="handled">
         <View style={[ui.surface, { width: '100%', maxWidth: 490, padding: 24 }]}>
           <View style={[ui.row, { justifyContent: 'space-between' }]}>
-            <View style={ui.row}><Text style={{ padding: 8, borderRadius: 7, fontSize: 20, fontWeight: '800', color: design.color.rail,
-              backgroundColor: design.color.citrus }}>m</Text><Text style={ui.label}>{brand}</Text></View>
-            <Button label={locale === 'en' ? 'PT-BR' : 'EN'} variant="line" onPress={changeLanguage} />
+            <View style={ui.row}><BrandMark /><Text style={ui.label}>{brand}</Text></View>
+            <LanguageButton locale={locale} changeLanguage={changeLanguage} />
           </View>
           {children}
         </View>

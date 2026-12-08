@@ -1,32 +1,43 @@
 import { useState, type ReactNode } from 'react';
-import { ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { Image, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { Redirect, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import BookOpen from 'lucide-react-native/icons/book-open';
-import GraduationCap from 'lucide-react-native/icons/graduation-cap';
-import House from 'lucide-react-native/icons/house';
-import Mail from 'lucide-react-native/icons/mail';
-import Settings2 from 'lucide-react-native/icons/settings-2';
-import Users from 'lucide-react-native/icons/users';
 import { schoolRouteAccess, collections, schoolCollection, schoolFields, schoolProfile, schoolValues, type Role } from '@minha-escolinha/api-client';
-import { brand, design, roleMessage } from '@minha-escolinha/ui';
+import { brand, design, featureAccents, roleMessage } from '@minha-escolinha/ui';
 import { AccessFrame, SignIn } from './access';
 import { Records } from './records';
 import { useAccount } from './session';
-import { Avatar, Button, Dialog, Form, Loading, Notice, errorText, ui } from './ui';
+import { Avatar, BrandMark, Button, Dialog, Form, LanguageButton, Loading, Notice, errorText, ui } from './ui';
 
 const sections = ['home', ...collections, 'settings'] as const;
-const icons = { home: House, students: GraduationCap, classrooms: BookOpen, memberships: Users, invitations: Mail, settings: Settings2 };
+const icons = {
+  home: require('./direction-icons/home.png'),
+  students: require('./direction-icons/students.png'),
+  classrooms: require('./direction-icons/classrooms.png'),
+  memberships: require('./direction-icons/memberships.png'),
+  invitations: require('./direction-icons/invitations.png'),
+  settings: require('./direction-icons/settings.png'),
+};
 type Section = typeof sections[number];
 const c = design.color;
 const schoolRoute = (schoolId: string, section: Section = 'home') =>
   ({ pathname: '/schools/[schoolId]/[section]' as const, params: { schoolId, section } });
 
+function DirectionIcon({ section, size }: { section: Section; size: number }) {
+  return <Image source={icons[section]} accessible={false} resizeMode="contain"
+    style={{ width: size, height: size, borderRadius: size >= 40 ? 10 : 4 }} />;
+}
+
+function SchoolIllustration({ size }: { size: number }) {
+  return <Image source={require('./direction-icons/school.png')} accessible={false} resizeMode="contain"
+    style={{ width: size, height: size, borderRadius: size / 2 }} />;
+}
+
 function AccountActions() {
   const { locale, changeLanguage, logout, t, session } = useAccount();
   return <View style={ui.row}>{session && <Avatar name={session.user.displayName} locale={locale} />}
-    <Button label={locale === 'en' ? 'PT-BR' : 'EN'} variant="line" onPress={changeLanguage} />
+    <LanguageButton locale={locale} changeLanguage={changeLanguage} />
     <Button label={t('signOut')} variant="line" onPress={logout} /></View>;
 }
 
@@ -66,7 +77,7 @@ export function Home() {
     <Text style={ui.title} accessibilityRole="header">{t('chooseSchool')}</Text>
     {roles.length === 0 && <Text style={ui.muted}>{t('noSchool')}</Text>}
     {roles.map(role => <View style={ui.surface} key={role.schoolId + role.role}>
-      <Text style={ui.label}>{role.schoolName}</Text>
+      <View style={ui.row}><SchoolIllustration size={42} /><Text style={[ui.label, { flex: 1 }]}>{role.schoolName}</Text></View>
       <Button variant={role.role === 'SCHOOL_ADMIN' ? 'primary' : 'line'} label={t(roleMessage(role.role))}
         selected={context === role.role} onPress={() => select(role.schoolId, role.role)} />
     </View>)}
@@ -108,15 +119,21 @@ function Workspace({ schoolId, section }: { schoolId: string; section: Section }
   const status = school.data?.status;
   const navigate = (target: Section) => router.replace(schoolRoute(schoolId, target));
   const menu = (variant: 'line' | 'rail') => sections.map(item => {
-    const Icon = icons[item];
-    return <Button key={item} label={t(item)} selected={section === item} variant={variant === 'rail' ? 'rail' : section === item ? 'primary' : 'line'}
-      icon={variant === 'rail' ? <Icon size={17} color={c.railMuted} /> : undefined} onPress={() => navigate(item)} />;
+    if (variant === 'line') return <Pressable key={item} accessibilityRole="button" accessibilityLabel={t(item)}
+      accessibilityState={{ selected: section === item }} onPress={() => navigate(item)}
+      style={{ alignItems: 'center', justifyContent: 'center', gap: 3, minHeight: 48, paddingHorizontal: 10,
+        borderRadius: design.radius.field, backgroundColor: section === item ? c.rose : c.surface }}>
+      <DirectionIcon section={item} size={22} />
+      <Text style={{ color: section === item ? c.roseInk : c.ink, fontSize: 12, fontWeight: '600' }}>{t(item)}</Text>
+    </Pressable>;
+    return <Button key={item} label={t(item)} selected={section === item} variant="rail"
+      icon={<DirectionIcon section={item} size={22} />} onPress={() => navigate(item)} />;
   });
   function changeSchool() { chooseContext(undefined); router.replace('/'); }
   return <SafeAreaView style={[ui.background, { flexDirection: wide ? 'row' : 'column' }]}>
     {wide && <View style={{ width: design.size.rail, gap: 8, padding: 14, backgroundColor: c.rail }}>
       <View style={[ui.row, { padding: 8, marginBottom: 12 }]}>
-        <Text style={{ color: c.rail, backgroundColor: c.citrus, fontSize: 19, fontWeight: '800', borderRadius: 6, padding: 7 }}>m</Text>
+        <BrandMark />
         <Text style={{ color: c.railText, fontWeight: '700' }}>{brand}</Text>
       </View>
       {menu('rail')}
@@ -124,13 +141,10 @@ function Workspace({ schoolId, section }: { schoolId: string; section: Section }
     </View>}
     <View style={{ flex: 1, minWidth: 0 }}>
       <View style={[ui.row, { backgroundColor: c.surface, borderBottomColor: c.line, borderBottomWidth: 1, padding: 10, justifyContent: 'space-between' }]}>
-        <Text style={[ui.label, { flexShrink: 1 }]} numberOfLines={2}>{school.data?.name ?? t('workspace')}</Text>
+        <View style={[ui.row, { flexShrink: 1 }]}><SchoolIllustration size={34} />
+          <Text style={[ui.label, { flexShrink: 1 }]} numberOfLines={2}>{school.data?.name ?? t('workspace')}</Text></View>
         <AccountActions />
       </View>
-      {!wide && <ScrollView horizontal keyboardShouldPersistTaps="handled" style={{ flexGrow: 0 }}
-        contentContainerStyle={{ alignItems: 'center', gap: 8, paddingHorizontal: 10, paddingVertical: 9 }}>
-        <Button label={t('otherContext')} variant="line" onPress={changeSchool} />{menu('line')}
-      </ScrollView>}
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={ui.content}>
         <Text accessibilityRole="header" style={ui.title}>{t(section)}</Text>
         {school.isFetching && <Loading t={t} />}
@@ -138,7 +152,7 @@ function Workspace({ schoolId, section }: { schoolId: string; section: Section }
         {status === 'BANNED' && <Notice text={t('forbidden')} error />}
         {(status === 'PENDING' || status === 'INACTIVE') && <Notice text={t('waiting')} />}
         {school.data && status !== 'BANNED' && <>
-          {section === 'home' && <Overview schoolId={schoolId} navigate={navigate} />}
+          {section === 'home' && <Overview schoolId={schoolId} schoolName={school.data.name} navigate={navigate} />}
           {section === 'settings' && <Settings key={schoolId} school={school.data} />}
           {section !== 'home' && section !== 'settings' && <>
             {section === 'memberships' && <Text style={ui.muted}>{t('membershipHint')}</Text>}
@@ -146,26 +160,60 @@ function Workspace({ schoolId, section }: { schoolId: string; section: Section }
           </>}
         </>}
       </ScrollView>
+      {!wide && <ScrollView horizontal style={{ flexGrow: 0, borderTopWidth: 1, borderTopColor: c.line, backgroundColor: c.surface }}
+        contentContainerStyle={{ alignItems: 'center', gap: 3, paddingHorizontal: 10, paddingVertical: 6 }}>
+        {menu('line')}<Button label={t('otherContext')} variant="line" onPress={changeSchool} />
+      </ScrollView>}
     </View>
   </SafeAreaView>;
 }
 
-function Overview({ schoolId, navigate }: { schoolId: string; navigate: (section: Section) => void }) {
-  const { t } = useAccount();
-  return <><Text style={ui.muted}>{t('schoolDashboardDetail')}</Text>
-    <View style={ui.row}>{collections.map(item => <Metric key={item} schoolId={schoolId} item={item} open={() => navigate(item)} />)}</View>
+function Overview({ schoolId, schoolName, navigate }: { schoolId: string; schoolName: string; navigate: (section: Section) => void }) {
+  const { t, session } = useAccount();
+  const { width } = useWindowDimensions();
+  const columns = width < 360 ? 2 : 3;
+  const shortcuts = [...collections, 'settings'] as const;
+  return <><View style={[ui.surface, ui.row, { backgroundColor: c.lilac, padding: 16, gap: 12 }]}>
+    <SchoolIllustration size={68} />
+    <View style={{ flex: 1, gap: 4 }}>
+      <Text style={ui.section}>{t('schoolGreeting')} {session?.user.displayName}</Text>
+      <Text style={ui.muted}>{schoolName}</Text>
+    </View>
+  </View>
+    {Array.from({ length: Math.ceil(shortcuts.length / columns) }, (_, row) =>
+      <View key={row} style={{ flexDirection: 'row', gap: 8 }}>
+        {Array.from({ length: columns }, (_, col) => {
+          const item = shortcuts[row * columns + col];
+          if (!item) return <View key={col} style={{ flex: 1 }} />;
+          if (item === 'settings') return <Shortcut key={item} section={item} open={() => navigate(item)} />;
+          return <Metric key={item} schoolId={schoolId} item={item} open={() => navigate(item)} />;
+        })}
+      </View>)}
   </>;
+}
+function Shortcut({ section, open, children }: { section: Section; open: () => void; children?: ReactNode }) {
+  const { t } = useAccount();
+  return <Pressable accessibilityRole="button" accessibilityLabel={t(section)} onPress={open}
+    style={({ pressed }) => [ui.surface, { flex: 1, minWidth: 0, minHeight: 118, alignItems: 'center',
+      justifyContent: 'center', padding: 8, gap: 5, opacity: pressed ? .76 : 1,
+      shadowColor: c.ink, shadowOpacity: design.shadow.opacity, shadowRadius: 7, elevation: 2 }]}>
+    <DirectionIcon section={section} size={46} />
+    {children}
+    <Text style={[ui.label, { textAlign: 'center' }]}>{t(section)}</Text>
+  </Pressable>;
 }
 function Metric({ item, schoolId, open }: { item: typeof collections[number]; schoolId: string; open: () => void }) {
   const { api, t, locale, session } = useAccount();
   const records = schoolCollection(api, schoolId, item, false);
   const stat = useQuery({ queryKey: ['records', session?.user.id, schoolId, item, locale], queryFn: ({ signal }) => records.list(signal) });
-  return <View style={[ui.surface, { flexGrow: 1, minWidth: 142 }]}>
-    <Text style={ui.label}>{t(item)}</Text>
-    {stat.error ? <Notice text={errorText(stat.error, t)} error />
-      : stat.isPending ? <Loading t={t} /> : <Text style={ui.title}>{new Intl.NumberFormat(locale).format(stat.data?.length ?? 0)}</Text>}
-    <Button variant="line" label={t(stat.error ? 'retry' : 'view')} onPress={stat.error ? () => void stat.refetch() : open} />
-  </View>;
+  const accent = featureAccents[collections.indexOf(item)];
+  return <Shortcut section={item} open={open}>
+    {stat.error ? <Text style={ui.invalid} accessibilityLabel={errorText(stat.error, t)}>—</Text>
+      : stat.isPending ? <Loading t={t} />
+      : <Text style={{ fontSize: 19, fontWeight: '700', color: accent.foreground }}>
+        {new Intl.NumberFormat(locale).format(stat.data?.length ?? 0)}
+      </Text>}
+  </Shortcut>;
 }
 function Settings({ school }: { school: import('@minha-escolinha/api-client').School }) {
   const { t, api } = useAccount();

@@ -140,7 +140,39 @@ services:
     ports:
       - "127.0.0.1:3001:80"
 
+  school-expo:
+    profiles: [expo]
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      target: workspace
+    working_dir: /workspace/apps/school
+    command: ["/workspace/node_modules/.bin/expo", "start", "--go", "--lan", "--port", "8081"]
+    stdin_open: true
+    tty: true
+    environment:
+      EXPO_HOME: /root/.expo
+      EXPO_PACKAGER_PROXY_URL: http://${EXPO_LAN_HOST:-127.0.0.1}:8081
+      EXPO_PUBLIC_API_URL: http://${EXPO_LAN_HOST:-127.0.0.1}:3000
+    ports:
+      - "${EXPO_LAN_HOST:-127.0.0.1}:8081:8081"
+    volumes:
+      - school-expo-home:/root/.expo
+      - ./apps/school/app:/workspace/apps/school/app:ro
+      - ./apps/school/src:/workspace/apps/school/src:ro
+      - ./packages/ui/src:/workspace/packages/ui/src:ro
+      - ./packages/api-client/src:/workspace/packages/api-client/src:ro
+    depends_on:
+      - school-web
+      - school-core
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8081/status').then(async r => { if (!r.ok || await r.text() !== 'packager-status:running') process.exitCode = 1 }).catch(() => { process.exitCode = 1 })"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
 volumes:
+  school-expo-home:
   school-core-data:
   communication-data:
   digital-agenda-data:
