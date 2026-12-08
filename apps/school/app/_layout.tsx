@@ -1,13 +1,8 @@
 import { Stack } from 'expo-router';
-import { theme } from '@minha-escolinha/ui';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SessionProvider } from '../src/session';
 
 export default function Layout() {
-  return (
-    <Stack
-      screenOptions={{
-        headerTintColor: theme.colors.text,
-        contentStyle: { backgroundColor: theme.colors.background },
-      }}
-    />
-  );
+  return <SafeAreaProvider><SessionProvider><StatusBar style="dark" /><Stack screenOptions={{ headerShown: false }} /></SessionProvider></SafeAreaProvider>;
 }

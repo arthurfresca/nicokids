@@ -1,5 +1,1 @@
-import { SchoolAccessScreen } from '../src/components/SchoolAccessScreen';
-
-export default function Home() {
-  return <SchoolAccessScreen />;
-}
+export { Home as default } from '../src/workspace';

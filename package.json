@@ -11,6 +11,11 @@
   "scripts": {
     "school:start": "npm run start --workspace @minha-escolinha/school",
     "admin:dev": "npm run dev --workspace @minha-escolinha/platform-admin",
+    "test:frontend": "node packages/api-client/test/run.cjs",
+    "test:frontend:web": "node --test packages/api-client/test/browser.test.cjs",
     "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
   }
 }

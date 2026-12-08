@@ -1,177 +1,196 @@
 import { createRoot } from 'react-dom/client';
-import { useState, type CSSProperties, type FormEvent } from 'react';
-import { brand, theme } from '@minha-escolinha/ui';
-import { coreRequest, type Session, type School, type TemporaryAccess } from './core-api';
-import { schoolProvisioning } from './school-provisioning-messages';
-import { Records, classroomCollection, membershipCollection, schoolCollection, userCollection } from './records';
-import { ServiceStatusPanel } from './ServiceStatus';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { ChevronLeft, ChevronRight, Gauge, House, Menu, School as SchoolIcon, Users } from 'lucide-react';
+import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from '@tanstack/react-query';
+import { ApiError, collections, coreClient, fetchServiceStatus, loginFields, ownerFields, passwordChangeType,
+  schoolCollection, schoolFields, schoolProfile, schoolValues, userCollection,
+  type Collection, type CoreClient, type Locale, type ManagedCollection, type RowStatus, type Session, type Values } from '@minha-escolinha/api-client';
+import { brand, design, translator, type MessageKey, type Translate } from '@minha-escolinha/ui';
+import { Avatar, Form, Notice, errorText } from './ui';
+import { Confirm, Records } from './records-view';
 import './styles.css';
-import './management.css';
 
-type Tab = 'schools' | 'users' | 'services';
-const tabs: { id: Tab; label: string }[] = [
-  { id: 'schools', label: 'Escolas' },
-  { id: 'users', label: 'Usuários' },
-  { id: 'services', label: 'Serviços' },
-];
+const client = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: 30000 } } });
+const tokens = {
+  ...Object.fromEntries(Object.entries(design.color).map(([key, value]) => ['--' + key, value])),
+  '--control': design.size.control + 'px', '--rail-full': design.size.rail + 'px', '--rail-compact': design.size.compactRail + 'px',
+  '--content-width': design.size.content + 'px', '--radius-field': design.radius.field + 'px',
+  '--radius-panel': design.radius.panel + 'px', '--space-md': design.space.md + 'px', '--space-xl': design.space.xl + 'px',
+  '--body-size': design.font.body + 'px', '--shadow': design.shadow.browser,
+} as CSSProperties;
+const services = [['school-core', 'core'], ['communication', 'communication'], ['digital-agenda', 'agenda'], ['billing', 'billing']] as const;
+const tabs = ['home', 'schools', 'users', 'services'] as const;
+const navIcons = [House, SchoolIcon, Users, Gauge];
 
-const colors = Object.fromEntries(
-  Object.entries(theme.colors).map(([name, color]) => ['--' + name, color]),
-) as CSSProperties;
-
-function LoginForm({ onLogin }: { onLogin: (session: Session) => void }) {
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
-
-  async function signIn(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const data = Object.fromEntries(new FormData(event.currentTarget));
-    setError('');
-    setBusy(true);
-    try {
-      const session = await coreRequest<Session>('/session', { method: 'POST', data });
-      if (!session.user.platformAdmin) {
-        await coreRequest('/session', { method: 'DELETE', token: session.token });
-        setError('Este painel requer acesso de administrador da plataforma.');
-        return;
-      }
-      onLogin(session);
-    } catch (failure) {
-      setError(failure instanceof Error ? failure.message : 'Não foi possível entrar.');
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  return (
-    <section className="signin">
-      <h2>Entrar</h2>
-      {error && <p className="error" role="alert">{error}</p>}
-      <form onSubmit={(event) => void signIn(event)}>
-        <label>E-mail<input name="email" type="email" autoComplete="username" required maxLength={254} /></label>
-        <label>Senha<input name="password" type="password" autoComplete="current-password" required maxLength={72} /></label>
-        <button type="submit" disabled={busy}>{busy ? 'Entrando…' : 'Entrar'}</button>
-      </form>
-    </section>
-  );
+function Health({ t }: { t: Translate }) {
+  const health = useQuery({ queryKey: ['services'], queryFn: ({ signal }) =>
+    Promise.all(services.map(async ([service, label]) => ({ label, status: await fetchServiceStatus(service, '', signal) }))) });
+  return <section className="surface health"><div className="bar"><h2>{t('services')}</h2>
+    <button className="secondary" disabled={health.isFetching} onClick={() => void health.refetch()}>{t('refresh')}</button></div>
+    {health.isFetching && <div className="progress" role="status" aria-label={t('loading')} />}
+    {health.data?.map(({ label, status }) => <div className="health-row" key={label}><strong>{t(label)}</strong>
+      <span className={'badge ' + (status === 'available' ? 'active' : 'inactive')}>{t(status === 'available' ? 'serviceUp' : 'serviceDown')}</span></div>)}
+  </section>;
 }
 
-function Workspace({ session, onLogout }: { session: Session; onLogout: () => void }) {
-  const [tab, setTab] = useState<Tab>('schools');
-  const [school, setSchool] = useState<School | null>(null);
-  const [signingOut, setSigningOut] = useState(false);
-  const { token, user } = session;
-
-  const [moderating, setModerating] = useState(false);
-  const [moderationError, setModerationError] = useState('');
-  const [schoolRevision, setSchoolRevision] = useState(0);
-  const [temporaryAccess, setTemporaryAccess] = useState<TemporaryAccess>();
-
-  async function activate(item: School) {
-    if (!window.confirm(schoolProvisioning.confirmPayment(item.name))) return;
-    setModerating(true);
-    setModerationError('');
+function AdminAuth({ api, t, login, message }: { api: CoreClient; t: Translate; login: (session: Session) => void; message: string }) {
+  const [temporary, setTemporary] = useState<Values>();
+  async function submit(v: Values) {
     try {
-      await coreRequest('/schools/' + item.id + '/activation', { token, method: 'PUT' });
-      setSchoolRevision(revision => revision + 1);
+      const session = temporary ? await api.replacePassword(v.email.trim(), v.password, v.newPassword) : await api.login(v.email.trim(), v.password);
+      if (!session.user.platformAdmin) {
+        await coreClient({ token: session.token, locale: 'pt-BR' }).logout().catch(() => undefined);
+        throw new ApiError(403, t('forbidden'));
+      }
+      login(session);
     } catch (error) {
-      setModerationError(error instanceof Error ? error.message : schoolProvisioning.activationError);
-    } finally {
-      setModerating(false);
+      if (!temporary && error instanceof ApiError && error.type === passwordChangeType) setTemporary(v);
+      else throw error;
     }
   }
+  return <><h1>{t(temporary ? 'passwordTitle' : 'welcome')}</h1><p>{t('adminIntro')}</p>
+    <Form key={String(!!temporary)} initial={temporary} fields={temporary ? [...loginFields,
+      { name: 'newPassword', kind: 'password', required: true, min: 12, max: 72 }] : loginFields}
+      t={t} submit={submit} label={temporary ? 'changePassword' : 'signIn'} remote={message} /></>;
+}
 
-  async function setBanned(item: School) {
-    const banned = item.status !== 'BANNED';
-    if (!window.confirm((banned ? 'Banir ' : 'Remover o banimento de ') + item.name + '?')) return;
-    setModerating(true);
-    setModerationError('');
-    try {
-      await coreRequest('/schools/' + item.id + '/ban', { token, method: 'PUT', data: { banned } });
-      setSchoolRevision(revision => revision + 1);
-    } catch (error) {
-      setModerationError(error instanceof Error ? error.message : 'Falha ao atualizar o banimento.');
-    } finally {
-      setModerating(false);
-    }
+function Dashboard({ api, t, locale }: { api: CoreClient; t: Translate; locale: Locale }) {
+  const schools = useQuery({ queryKey: ['schools', locale], queryFn: ({ signal }) => api.schools.list(signal) });
+  const users = useQuery({ queryKey: ['users', 'count', locale], queryFn: ({ signal }) => api.users.list(signal) });
+  const stats = [
+    { label: 'schools', count: schools.data?.length, url: '#/schools' },
+    { label: 'active', count: schools.data?.filter(s => s.status === 'ACTIVE').length, url: '#/schools' },
+    { label: 'pending', count: schools.data?.filter(s => s.status === 'PENDING').length, url: '#/schools' },
+    { label: 'users', count: users.data?.length, url: '#/users' },
+  ] as const;
+  const error = schools.error || users.error;
+  return <>{error && <Notice error>{errorText(error, t)} <button className="secondary" onClick={() => { void schools.refetch(); void users.refetch(); }}>{t('retry')}</button></Notice>}
+    <div className="stats">{stats.map(stat => <a href={stat.url} key={stat.label} className="surface stat">
+      <span>{t(stat.label)}</span><strong>{stat.count === undefined ? '—' : new Intl.NumberFormat(locale).format(stat.count)}</strong>
+    </a>)}</div><Health t={t} /></>;
+}
+
+function schoolRecords(api: CoreClient): Collection {
+  return {
+    list: async signal => (await api.schools.list(signal)).map(s => ({
+      id: s.id, title: s.name, subtitle: s.email ?? '', status: s.status.toLowerCase() as RowStatus, values: schoolValues(s),
+    })),
+    create: async v => {
+      const result = await api.schools.create({ ...schoolProfile(v), owner: { email: v.ownerEmail.trim(), displayName: v.ownerName.trim() } });
+      return { secret: result.temporaryAccess?.password, email: result.temporaryAccess?.email, expiresAt: result.temporaryAccess?.expiresAt };
+    },
+    fields: () => [...schoolFields, ...ownerFields], deleteLabel: 'deactivate',
+  };
+}
+function SchoolDetail({ id, section, t, api, locale }: { id: string; section: string; t: Translate; api: CoreClient; locale: Locale }) {
+  const query = useQuery({ queryKey: ['school', id, locale], queryFn: ({ signal }) => api.schools.get(id, signal) });
+  const cache = useQueryClient();
+  const [action, setAction] = useState<'ban' | 'unban' | 'activate' | 'deactivate'>();
+  const [saved, setSaved] = useState(false);
+  const school = query.data;
+  if (query.error) return <Notice error>{errorText(query.error, t)} <button onClick={() => void query.refetch()}>{t('retry')}</button></Notice>;
+  if (!school) return <div className="progress" role="status" aria-label={t('loading')} />;
+  const managed = collections.find(key => key === section);
+  const items = ['settings', ...collections] as const;
+  const pageUrl = '#/schools/' + id;
+  async function refresh() {
+    setSaved(true);
+    await Promise.all([cache.invalidateQueries({ queryKey: ['school', id] }), cache.invalidateQueries({ queryKey: ['schools'] })]);
   }
-
-  async function signOut() {
-    setSigningOut(true);
-    try {
-      await coreRequest('/session', { method: 'DELETE', token });
-    } finally {
-      onLogout();
-    }
-  }
-
-  return (
-    <>
-      <div className="toolbar">
-        <nav aria-label="Administração">
-          {tabs.map(({ id, label }) => (
-            <button key={id} type="button" aria-current={tab === id ? 'page' : undefined}
-              onClick={() => { setTab(id); setSchool(null); }}>{label}</button>
-          ))}
-        </nav>
-        <div className="actions account">
-          <span>{user.displayName}</span>
-          <button type="button" disabled={signingOut} onClick={() => { void signOut().catch(() => {}); }}>Sair</button>
-        </div>
-      </div>
-      {tab === 'services' && <ServiceStatusPanel />}
-      {tab === 'users' && <Records collection={userCollection} token={token} />}
-      {tab === 'schools' && (school ? (
-        <div className="school-detail">
-          <button type="button" onClick={() => setSchool(null)}>Voltar para escolas</button>
-          <h2>{school.name}</h2>
-          <Records key={school.id + '-members'} collection={membershipCollection(school.id)} token={token} />
-          <Records key={school.id + '-rooms'} collection={classroomCollection(school.id)} token={token} />
-        </div>
-      ) : (
-        <>
-          {moderationError && <p className="error" role="alert">{moderationError}</p>}
-          {temporaryAccess && (
-            <section className="records">
-              <h2>{schoolProvisioning.temporaryAccess}</h2>
-              <p>{schoolProvisioning.sharePrivately}</p>
-              <p>{temporaryAccess.email}</p>
-              <p><code>{temporaryAccess.password}</code></p>
-              <p>{schoolProvisioning.expires(new Date(temporaryAccess.expiresAt).toLocaleString())}</p>
-              <button type="button" onClick={() => setTemporaryAccess(undefined)}>{schoolProvisioning.dismiss}</button>
-            </section>
-          )}
-          <Records key={schoolRevision} collection={schoolCollection} token={token}
-            onCreated={item => setTemporaryAccess(item.temporaryAccess)}
-            rowAction={(item) => (
-              <>
-                {item.status !== 'BANNED' && (
-                  <button type="button" disabled={moderating} onClick={() => setSchool(item)}>Gerenciar</button>
-                )}
-                {!item.active && item.status !== 'BANNED' && (
-                  <button type="button" disabled={moderating} onClick={() => void activate(item)}>
-                    {schoolProvisioning.activate}
-                  </button>
-                )}
-                <button type="button" disabled={moderating} onClick={() => void setBanned(item)}>
-                  {item.status === 'BANNED' ? 'Remover banimento' : 'Banir'}
-                </button>
-              </>
-            )} />
-        </>
-      ))}
-    </>
-  );
+  return <><div className="breadcrumbs"><a href="#/schools">{t('schools')}</a><span>›</span><span>{school.name}</span></div>
+    <div className="page-heading"><div><h1>{school.name}</h1><span className={'badge ' + school.status.toLowerCase()}>{t(school.status.toLowerCase() as RowStatus)}</span></div></div>
+    <nav className="sections" aria-label={t('navigate')}>{items.filter(key => school.status !== 'BANNED' || key === 'settings').map(key =>
+      <a key={key} href={pageUrl + '/' + key} aria-current={(managed ?? 'settings') === key ? 'page' : undefined}>{t(key)}</a>)}</nav>
+    {saved && <Notice>{t('success')}</Notice>}
+    {managed && school.status !== 'BANNED'
+      ? <Records key={managed} t={t} locale={locale} cache={['school-collection', id, managed]} records={schoolCollection(api, id, managed as ManagedCollection, true)} />
+      : <><section className="surface panel"><h2>{t('status')}</h2><div className="toolbar">
+        {school.status === 'BANNED' ? <button className="secondary" onClick={() => setAction('unban')}>{t('unban')}</button> : <>
+          {!school.active && <button onClick={() => setAction('activate')}>{t('activate')}</button>}
+          {school.status !== 'INACTIVE' && <button className="secondary destructive" onClick={() => setAction('deactivate')}>{t('deactivate')}</button>}
+          <button className="secondary destructive" onClick={() => setAction('ban')}>{t('ban')}</button>
+        </>}
+      </div></section>
+      {school.status !== 'BANNED' && <section className="surface panel"><h2>{t('settings')}</h2>
+        <Form key={JSON.stringify(school)} fields={schoolFields} initial={schoolValues(school)} t={t}
+          submit={async v => { await api.schools.update(id, schoolProfile(v)); await refresh(); }} />
+      </section>}</>}
+    {action && <Confirm action={action} t={t} close={() => setAction(undefined)} run={async () => {
+      if (action === 'activate') await api.schools.activate(id);
+      else if (action === 'deactivate') await api.schools.remove(id);
+      else await api.schools.ban(id, action === 'ban');
+      await refresh();
+    }} />}
+  </>;
 }
 
 function App() {
-  const [session, setSession] = useState<Session | null>(null);
-  return (
-    <main style={colors}>
-      <header><p>{brand}</p><h1>Administração da plataforma</h1></header>
-      {session ? <Workspace session={session} onLogout={() => setSession(null)} /> : <LoginForm onLogin={setSession} />}
-    </main>
-  );
+  const [locale, setLocale] = useState<Locale>(() => localStorage.getItem('admin-locale') === 'en' ? 'en' : 'pt-BR');
+  const t = translator(locale);
+  const [session, setSession] = useState<Session>();
+  const currentToken = useRef<string | undefined>(undefined);
+  const [expired, setExpired] = useState(false);
+  const [location, setLocation] = useState(window.location.hash);
+  const [compact, setCompact] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const api = useMemo(() => coreClient({ locale, token: session?.token, onExpired: () => {
+    if (currentToken.current !== session?.token) return;
+    currentToken.current = undefined;
+    client.clear(); setSession(undefined); setExpired(true);
+  } }), [locale, session?.token]);
+  useEffect(() => {
+    const change = () => { setLocation(window.location.hash); setMenu(false); };
+    window.addEventListener('hashchange', change);
+    return () => window.removeEventListener('hashchange', change);
+  }, []);
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    document.title = t('operations') + ' | ' + brand;
+    localStorage.setItem('admin-locale', locale);
+  }, [locale]);
+  const [, area, school, section] = location.split('/');
+  const tab = tabs.find(key => key === area) ?? 'home';
+  const description: Partial<Record<typeof tab, MessageKey>> = { home: 'dashboardDetail', schools: 'schoolListDetail', users: 'userListDetail' };
+  const overview = description[tab];
+  const language = <select className="language" aria-label={t('language')} value={locale} onChange={e => setLocale(e.target.value === 'en' ? 'en' : 'pt-BR')}>
+    <option value="pt-BR">Português (BR)</option><option value="en">English</option>
+  </select>;
+  const logotype = <span className="identity"><span className="brand-mark">m</span><span>{brand}<small>{t('platform')}</small></span></span>;
+  if (!session) return <div className="auth-stage" style={tokens}><section className="auth-card surface">
+    <div className="bar">{logotype}{language}</div><AdminAuth api={api} t={t} message={expired ? t('expiredSession') : ''}
+      login={value => { currentToken.current = value.token; client.clear(); setExpired(false); setSession(value); }} />
+    </section></div>;
+  return <div className={'layout' + (compact ? ' compact' : '') + (menu ? ' menu-open' : '')} style={tokens}>
+    <aside className="rail">{logotype}
+      <nav aria-label={t('navigate')}>{tabs.map((item, i) => {
+        const Icon = navIcons[i];
+        return <a href={'#/' + item} key={item} aria-current={tab === item ? 'page' : undefined} aria-label={t(item)} title={t(item)}>
+          <Icon size={18} aria-hidden /><span className="nav-label">{t(item)}</span>
+        </a>;
+      })}</nav>
+      <button className="rail-control" onClick={() => setCompact(!compact)} title={t(compact ? 'expand' : 'collapse')} aria-label={t(compact ? 'expand' : 'collapse')}>
+        {compact ? <ChevronRight size={18} /> : <ChevronLeft size={18} />} <span className="nav-label">{t('collapse')}</span>
+      </button>
+    </aside>
+    <div className="work"><header className="top">
+      <button className="secondary mobile-menu" aria-label={t('openNav')} aria-expanded={menu} onClick={() => setMenu(!menu)}><Menu size={18} /></button>
+      <span className="top-label">{t('operations')}</span>
+      <span className="top-user"><Avatar name={session.user.displayName} locale={locale} />{session.user.displayName}</span>{language}
+      <button className="secondary" onClick={() => {
+        currentToken.current = undefined; void api.logout().catch(() => undefined); client.clear(); setSession(undefined);
+      }}>{t('signOut')}</button>
+    </header>
+    <main>
+      {tab === 'schools' && school ? <SchoolDetail key={school} id={school} section={section ?? ''} t={t} api={api} locale={locale} /> : <>
+        <div className="page-heading"><div><h1>{t(tab)}</h1>{overview && <p>{t(overview)}</p>}</div></div>
+        {tab === 'home' && <Dashboard api={api} t={t} locale={locale} />}
+        {tab === 'services' && <Health t={t} />}
+        {tab === 'users' && <Records key="users" t={t} locale={locale} cache={['users', 'records']} records={userCollection(api)} />}
+        {tab === 'schools' && <Records key="schools" t={t} locale={locale} cache={['schools', 'records']} records={schoolRecords(api)}
+          view={row => <a className="button secondary" href={'#/schools/' + row.id}>{t('view')}</a>} />}
+      </>}
+    </main></div>
+  </div>;
 }
 
-createRoot(document.getElementById('root')!).render(<App />);
+createRoot(document.getElementById('root')!).render(<QueryClientProvider client={client}><App /></QueryClientProvider>);

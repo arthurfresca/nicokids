@@ -13,7 +13,12 @@ A school platform with independent services for School Core, Billing, Communicat
 | `packages/ui` | Shared brand and design tokens |
 | `packages/api-client` | Shared TypeScript API client |
 
-The platform admin includes local email/password sign-in and School Core management. The school app and other backends currently serve their shells and health checks. The admin web app and School Core CRUD proxy are exposed on loopback for local development.
+Platform Admin and the School App both use the School Core API. Platform staff manage schools, activation, users and school access. School administrators manage their own schools, students, classrooms, memberships and invitations. Teacher and guardian roles land on a translated availability screen. The admin web app and School Core CRUD proxy are exposed on loopback for local development.
+
+- [Platform Admin development guide](apps/platform-admin/README.md)
+- [School App development guide](apps/school/README.md)
+
+Install frontend dependencies with `npm ci` using Node.js 22.13 or later. Run `npm run typecheck` and `npm run test:frontend` from the repository root. The Chromium integration tests run with `npm run test:frontend:web` after both apps have been built and Playwright Chromium installed.
 
 ## Run the web stack
 
@@ -64,12 +69,12 @@ mvn -f services/school-core/pom.xml -Pjooq-codegen jooq-codegen:generate
 With Node.js 22.13+ installed and the Compose stack running:
 
 ```powershell
-npm install
+npm ci
 $env:EXPO_PUBLIC_API_URL = 'http://10.0.2.2:3000'
 npm run school:start
 ```
 
-The address above is for the default Android emulator. For a physical device on the same network, use your computer's LAN IP and allow port 3000 through the local firewall. Press `a` to launch an installed Android development build. To create one locally, install the Expo Android prerequisites and run `npx expo run:android` from `apps/school`. On a Mac with Xcode, use `npx expo run:ios` and set the API URL to `http://localhost:3000` for the iOS simulator. The Compose-served school web build uses same-origin API requests. The admin can also run with `npm run admin:dev` while the Compose school web proxy is running.
+The address above is for the default Android emulator. For a physical device on the same network, use your computer's LAN IP and allow port 3000 through the local firewall. Press `a` to launch an installed Android development build. To create one locally, install the Expo Android prerequisites and run `npx expo run:android` from `apps/school`. On a Mac with Xcode, use `npx expo run:ios` and set the API URL to `http://localhost:3000` for the iOS simulator. The Compose-served school web build uses same-origin API requests. The admin can also run with `npm run admin:dev` while the Compose admin proxy is running on port 3001.
 
 ## Check service isolation
 

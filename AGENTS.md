@@ -80,7 +80,13 @@ The backend uses Java 21, Maven, and Spring Boot 3.5.8 under the `com.minhaescol
 | `packages/ui` | Shared brand, design tokens, and reusable UI | TypeScript workspace package |
 | `packages/api-client` | Shared frontend API client | TypeScript workspace package |
 
-The current frontend has two apps. School management, communication, and agenda are product areas for the school experience. Reuse shared TypeScript code and cross-platform UI where practical. npm workspaces require Node.js 22.13 or later.
+Platform Admin uses Vite, React DOM and TypeScript. The School App uses Expo Router, React Native, React Native Web and a shared codebase for web, Android and iOS. Both use TanStack Query, in-memory bearer sessions and the shared TypeScript API client. Clear query state on logout or session expiry. There is currently no refresh contract. The client sends the active locale through `Accept-Language`. Shared tokens and pt-BR / English messages live in `packages/ui`. Use the workspace lockfile with `npm ci` and Node.js 22.13 or later.
+
+Use Lucide icons across both apps. In the school app, import individual icons from `lucide-react-native/icons/` to keep the Metro bundles small.
+
+School management routes check the requested school against `GET /session/memberships` before rendering scoped data. The role is `SCHOOL_ADMIN`. The teacher and guardian contexts display an availability screen with logout. A multi-role user explicitly chooses a context. Pending and inactive schools remain manageable. Keep authorization in School Core authoritative and maintain tenant and account scoping in query keys. Platform Admin additionally checks the authenticated account's `platformAdmin` flag.
+
+Frontend collection filtering and pagination are local because Core currently returns arrays. Do not implement enrollment, guardian-to-student links, teacher assignments, billing management, or native social login until their contracts exist. Keep invitation links and temporary access credentials out of query caches and persistent storage, except the web invitation token's short-lived browser session storage during the OAuth round trip.
 
 ## School Core implementation
 
@@ -116,5 +122,5 @@ These are design decisions for future work. The root data-model PNGs are proposa
 - Give Core exception handlers precedence over default MVC details when returning field validation and malformed input errors. Keep API error copy in messages.properties (Brazilian Portuguese and the fallback) and messages_en.properties. Use message keys in business failures and validation annotations. The MVC locale resolver uses Accept-Language. Return user-facing validation details for registration and keep stack traces in server logs.
 
 - Start the stack with `docker compose up --build -d`. The school web app is on port 3000 and the loopback-only platform admin is on port 3001. The admin proxy exposes the Core API at `/api/school-core/v1`. Set the Core bootstrap credentials as documented in the README when starting with a fresh database.
-- Run `npm run typecheck` for frontend changes and run the affected Maven build or tests for backend changes. For changes to persistence, authorization, or proxy routing, exercise the affected paths against the local Docker stack.
+- Run `npm run typecheck`, `npm run test:frontend`, and the affected workspace builds for frontend changes. After building both web apps, run `npm run test:frontend:web` against Chromium. Run the affected Maven build or tests for backend changes. For changes to persistence, authorization, or proxy routing, exercise the affected paths against the local Docker stack.
 - Spring Boot Actuator exposes service health. Springdoc supplies Swagger UI at `/swagger-ui.html` using the canonical `META-INF/openapi.yaml`. Maven copies the spec into Spring Boot's static resources at build time, making it available at `/openapi.yaml`. The admin proxy exposes docs under `/api/<service>/`. Use Springdoc's generated UI when maintaining API documentation.
