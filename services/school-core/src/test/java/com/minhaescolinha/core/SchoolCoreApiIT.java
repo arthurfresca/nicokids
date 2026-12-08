@@ -766,6 +766,38 @@ class SchoolCoreApiIT {
     }
 
     @Test
+    void studentClassroomCanBeChosenOnCreationTransferredAndClearedWithSchoolIsolation() throws Exception {
+        String own = school("classroom-student-owner");
+        String other = school("classroom-student-other");
+        String email = "classroom-student-manager@example.test";
+        user(email);
+        member(own, email, "SCHOOL_ADMIN");
+        String manager = login(email);
+        String first = createdId(request(post(own + "/classrooms"), manager, CLASSROOM));
+        String second = createdId(request(post(own + "/classrooms"), manager, CLASSROOM.replace("Example", "Second")
+            .replace("2026", "2027")));
+        String foreign = createdId(request(post(other + "/classrooms"), admin, CLASSROOM));
+        String student = """
+            {"name":"Classroom Student","birthDate":"2020-01-01","active":true,"classroomId":"%s"}
+            """;
+        request(post(own + "/students"), manager, student.formatted(foreign)).andExpect(status().isNotFound());
+        String id = createdId(request(post(own + "/students"), manager, student.formatted(first))
+            .andExpect(jsonPath("$.classroomId").value(first)));
+        String path = own + "/students/" + id;
+        request(put(path), manager, """
+            {"name":"Renamed Student","birthDate":"2020-01-01","active":true}
+            """).andExpect(status().isOk()).andExpect(jsonPath("$.classroomId").value(first));
+        request(put(path + "/classroom"), manager, "{}").andExpect(status().isBadRequest());
+        request(put(path + "/classroom"), manager, "{\"classroomId\":\"" + foreign + "\"}").andExpect(status().isNotFound());
+        request(put(path + "/classroom"), manager, "{\"classroomId\":\"" + second + "\"}").andExpect(status().isOk())
+            .andExpect(jsonPath("$.classroomId").value(second));
+        request(delete(own + "/classrooms/" + first), manager, null).andExpect(status().isNoContent());
+        request(put(path + "/classroom"), manager, "{\"classroomId\":\"" + first + "\"}").andExpect(status().isConflict());
+        request(put(path + "/classroom"), manager, "{\"classroomId\":null}").andExpect(status().isOk())
+            .andExpect(jsonPath("$.classroomId").doesNotExist());
+    }
+
+    @Test
     void schoolAdminInvitesTeacherToRegisterAndTokenCanOnlyBeUsedOnce() throws Exception {
         String school = school("teacher-invite");
         String owner = "teacher-invite-owner@example.test";

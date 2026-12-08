@@ -33,8 +33,9 @@ class JooqStudents implements StudentRepository {
 
     @Override
     public void insert(Student student) {
-        db.insertInto(STUDENTS, STUDENTS.ID, STUDENTS.SCHOOL_ID, STUDENTS.NAME, STUDENTS.BIRTH_DATE, STUDENTS.ACTIVE)
-            .values(student.id(), student.schoolId(), student.name(), student.birthDate().orElse(null), student.active())
+        db.insertInto(STUDENTS, STUDENTS.ID, STUDENTS.SCHOOL_ID, STUDENTS.NAME, STUDENTS.BIRTH_DATE, STUDENTS.ACTIVE, STUDENTS.CLASSROOM_ID)
+            .values(student.id(), student.schoolId(), student.name(), student.birthDate().orElse(null), student.active(),
+                student.classroomId().orElse(null))
             .execute();
     }
 
@@ -42,11 +43,12 @@ class JooqStudents implements StudentRepository {
     public void update(Student student) {
         db.update(STUDENTS).set(STUDENTS.NAME, student.name()).set(STUDENTS.BIRTH_DATE, student.birthDate().orElse(null))
             .set(STUDENTS.ACTIVE, student.active())
+            .set(STUDENTS.CLASSROOM_ID, student.classroomId().orElse(null))
             .where(STUDENTS.SCHOOL_ID.eq(student.schoolId()), STUDENTS.ID.eq(student.id())).execute();
     }
 
     private static Student toDomain(Record row) {
         return new Student(row.get(STUDENTS.ID), row.get(STUDENTS.SCHOOL_ID), row.get(STUDENTS.NAME),
-            Optional.ofNullable(row.get(STUDENTS.BIRTH_DATE)), row.get(STUDENTS.ACTIVE));
+            Optional.ofNullable(row.get(STUDENTS.BIRTH_DATE)), row.get(STUDENTS.ACTIVE), Optional.ofNullable(row.get(STUDENTS.CLASSROOM_ID)));
     }
 }

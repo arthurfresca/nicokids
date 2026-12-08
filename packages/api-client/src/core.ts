@@ -11,7 +11,7 @@ export interface School extends SchoolProfile { id: string; status: SchoolStatus
 export interface Owner { email: string; displayName: string }
 export interface TemporaryAccess { email: string; password: string; expiresAt: string }
 export interface CreatedSchool extends School { temporaryAccess?: TemporaryAccess }
-export interface StudentInput { name: string; birthDate: string | null; active: boolean }
+export interface StudentInput { name: string; birthDate: string | null; active: boolean; classroomId?: string | null }
 export interface Student extends StudentInput { id: string; schoolId: string }
 export interface ClassroomInput { name: string; schoolYear: number; capacity: number | null; active: boolean }
 export interface Classroom extends ClassroomInput { id: string; schoolId: string }
@@ -81,7 +81,11 @@ export function coreClient(options: { origin?: string; locale: Locale; token?: s
       ban: (id: string, banned: boolean) => request<School>(schoolPath(id) + '/ban', 'PUT', { banned }),
       remove: (id: string) => request<void>(schoolPath(id), 'DELETE'),
     },
-    students: (id: string) => resources<Student, StudentInput>(schoolPath(id) + '/students'),
+    students: (id: string) => {
+      const path = schoolPath(id) + '/students';
+      return { ...resources<Student, StudentInput>(path), changeClassroom: (studentId: string, classroomId: string | null) =>
+        request<Student>(path + '/' + encodeURIComponent(studentId) + '/classroom', 'PUT', { classroomId }) };
+    },
     classrooms: (id: string) => resources<Classroom, ClassroomInput>(schoolPath(id) + '/classrooms'),
     memberships: (id: string) => {
       const path = schoolPath(id) + '/memberships';

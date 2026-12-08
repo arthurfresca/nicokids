@@ -2,7 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { join } = require('node:path');
 const { coreClient, listPage, passwordChangeType, schoolRouteAccess } = require(join(process.env.FRONTEND_TEST_MODULES, 'core.js'));
-const { initialValues, validate, registrationFields, schoolFields, schoolProfile, schoolCollection, editorFields } = require(join(process.env.FRONTEND_TEST_MODULES, 'management.js'));
+const { ageInYears, initialValues, validate, registrationFields, schoolFields, schoolProfile, schoolCollection, editorFields } = require(join(process.env.FRONTEND_TEST_MODULES, 'management.js'));
 
 const reply = (data, status = 200) => new Response(status === 204 ? null : JSON.stringify(data), { status });
 const member = (schoolId, role, schoolActive = false) => ({ schoolId, role, schoolName: schoolId, schoolActive });
@@ -106,4 +106,9 @@ test('deactivation is only offered through the separate confirmed action on acti
   const row = { id: 'row', title: 'Student', subtitle: '', status: 'active', values: { active: 'true' } };
   assert.equal(editorFields(students, row).some(field => field.name === 'active'), false);
   assert.equal(editorFields(students, { ...row, status: 'inactive' }).some(field => field.name === 'active'), true);
+});
+
+test('age advances on the birthday rather than at the start of the year', () => {
+  assert.equal(ageInYears('2020-06-15', new Date(2026, 5, 14)), 5);
+  assert.equal(ageInYears('2020-06-15', new Date(2026, 5, 15)), 6);
 });

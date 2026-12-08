@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description" viewBox="0 0 1440 1555" width="1440" height="1555">
   <title id="title">School Core data model</title>
-  <desc id="description">PostgreSQL · core.public · V1__core_management.sql</desc>
+  <desc id="description">PostgreSQL · core.public · migrations through V4__student_classroom.sql</desc>
   <style>
     text { fill: #192b39; font-family: system-ui, sans-serif; }
     .title { font-size: 38px; font-weight: 750; }
@@ -60,6 +60,7 @@
   <text class="mono" x="53" y="639">active · boolean · default true</text>
   <text class="mono" x="53" y="664">created_at · timestamptz · default now()</text>
   <text class="mono" x="53" y="689">UQ index (school_id, school_year, lower(name))</text>
+  <text class="mono" x="53" y="714">UQ (school_id, id)</text>
   <rect x="500" y="448" width="440" height="126" rx="10" fill="#fff" stroke="#cbd6df" />
   <rect x="501" y="449" width="438" height="43" rx="9" fill="#e8f0f8" stroke="none" />
   <text class="heading" x="517" y="476">local_credentials</text>
@@ -98,7 +99,9 @@
   <text class="mono" x="52" y="1152">birth_date · date · ?</text>
   <text class="mono" x="52" y="1177">active · boolean · default true</text>
   <text class="mono" x="52" y="1202">created_at · timestamptz · default now()</text>
-  <text class="body" x="52" y="1246">One school can have many students.</text>
+  <text class="mono" x="52" y="1227">FK classroom_id · uuid · nullable · IDX</text>
+  <text class="body" x="52" y="1250">Same-school FK to classrooms (school_id, id).</text>
+  <text class="body" x="52" y="1270">One current classroom per student, many students per classroom.</text>
   <rect x="610" y="1010" width="794" height="360" rx="10" fill="#fff" stroke="#cbd6df" />
   <rect x="611" y="1011" width="792" height="43" rx="9" fill="#e8f0f8" />
   <text class="heading" x="626" y="1038">school_invitations</text>

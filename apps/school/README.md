@@ -54,6 +54,8 @@ npm run test:frontend:web
 
 Build both web apps before the browser suite. The Chromium tests serve both real production bundles and intercept API responses to exercise authorization and form behavior. Native exports compile JavaScript for each target. Validate signing, permissions, and device behavior with development builds on Android and iOS.
 
-Portuguese is the default UI language. Use the language control for English. Tokens are kept in memory, so a reload or expired session requires sign-in. Google and Facebook use the Core browser OAuth flow. Native apps support local authentication. Invitations are shared manually. Core provides no enrollment, guardian–student links, or classroom assignment API. Collection sorting, searching, and pagination run client-side.
+Portuguese is the default UI language. Use the language control for English. Tokens are kept in memory, so a reload or expired session requires sign-in. Google and Facebook use the Core browser OAuth flow. Native apps support local authentication. Invitations are shared manually. Collection sorting, searching, and pagination run client-side.
+
+Student creation optionally assigns an active classroom. The student list shows age and current classroom and offers assignment or transfer. Open a classroom roster to add an existing student or create one already assigned. Birth dates use the browser date input on web and the native date picker on Android and iOS. The Core stores the current assignment. Enrollment history and guardian–student links are future workflows.
 
 Review `npm audit` and run the native device suites before releasing a new SDK build.

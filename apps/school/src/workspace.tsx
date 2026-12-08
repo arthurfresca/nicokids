@@ -7,6 +7,7 @@ import { schoolRouteAccess, collections, schoolCollection, schoolFields, schoolP
 import { brand, design, featureAccents, roleMessage } from '@minha-escolinha/ui';
 import { AccessFrame, SignIn } from './access';
 import { Records } from './records';
+import { StudentClassrooms } from './student-classrooms';
 import { useAccount } from './session';
 import { Avatar, BrandMark, Button, Dialog, Form, LanguageButton, Loading, Notice, errorText, ui } from './ui';
 
@@ -156,7 +157,9 @@ function Workspace({ schoolId, section }: { schoolId: string; section: Section }
           {section === 'settings' && <Settings key={schoolId} school={school.data} />}
           {section !== 'home' && section !== 'settings' && <>
             {section === 'memberships' && <Text style={ui.muted}>{t('membershipHint')}</Text>}
-            <Records key={section} scope={[schoolId, section]} wide={wide} records={schoolCollection(api, schoolId, section, false)} />
+            {section === 'students' || section === 'classrooms'
+              ? <StudentClassrooms key={section} schoolId={schoolId} section={section} wide={wide} />
+              : <Records key={section} scope={[schoolId, section]} wide={wide} records={schoolCollection(api, schoolId, section, false)} />}
           </>}
         </>}
       </ScrollView>

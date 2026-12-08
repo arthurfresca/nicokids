@@ -44,6 +44,7 @@ The admin proxy exposes the same REST API used by the React app at `http://local
 | Memberships | `GET/POST /schools/{schoolId}/memberships` | `GET/PUT/DELETE /schools/{schoolId}/memberships/{id}` |
 | Classrooms | `GET/POST /schools/{schoolId}/classrooms` | `GET/PUT/DELETE /schools/{schoolId}/classrooms/{id}` |
 | Students | `GET/POST /schools/{schoolId}/students` | `GET/PUT/DELETE /schools/{schoolId}/students/{id}` |
+| Student classroom |  | `PUT /schools/{schoolId}/students/{id}/classroom` |
 | Invitations | `GET/POST /schools/{schoolId}/invitations` | `DELETE /schools/{schoolId}/invitations/{id}` |
 
 - Register a local account with `POST /registration`, then sign in and call `POST /schools` or use **Cadastrar nova escola** in the school app. New schools start `PENDING` with `active: false`. The self-service creator receives the initial `SCHOOL_ADMIN` membership and can see the pending school. After confirming payment, a platform admin can activate it from the school list or via `PUT /schools/{schoolId}/activation`. The Core records who confirmed the payment and when. Platform-created schools require an owner email and name. Share the new account password privately when it is shown. It expires in 24 hours and the owner must replace it before sign-in. Existing owners keep their existing account. Platform administrators keep global management and can assign the `SCHOOL_ADMIN` role.

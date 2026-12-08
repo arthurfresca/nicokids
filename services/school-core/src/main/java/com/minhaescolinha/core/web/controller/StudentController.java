@@ -3,6 +3,8 @@ package com.minhaescolinha.core.web.controller;
 import com.minhaescolinha.core.application.services.StudentService;
 import com.minhaescolinha.core.domain.Actor;
 import com.minhaescolinha.core.web.dto.request.StudentRequest;
+import com.minhaescolinha.core.web.dto.request.CreateStudentRequest;
+import com.minhaescolinha.core.web.dto.request.StudentClassroomRequest;
 import com.minhaescolinha.core.web.dto.response.StudentResponse;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -28,8 +30,8 @@ class StudentController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     StudentResponse create(@AuthenticationPrincipal Actor actor, @PathVariable UUID schoolId,
-                   @Valid @RequestBody StudentRequest input) {
-        return StudentResponse.from(students.create(actor, schoolId, input.toCommand()));
+                   @Valid @RequestBody CreateStudentRequest input) {
+        return StudentResponse.from(students.create(actor, schoolId, input.toCommand(), input.classroomId()));
     }
 
     @GetMapping("/{id}")
@@ -47,5 +49,11 @@ class StudentController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void deactivate(@AuthenticationPrincipal Actor actor, @PathVariable UUID schoolId, @PathVariable UUID id) {
         students.deactivate(actor, schoolId, id);
+    }
+
+    @PutMapping("/{id}/classroom")
+    StudentResponse changeClassroom(@AuthenticationPrincipal Actor actor, @PathVariable UUID schoolId, @PathVariable UUID id,
+                                    @Valid @RequestBody StudentClassroomRequest input) {
+        return StudentResponse.from(students.changeClassroom(actor, schoolId, id, input.classroomId()));
     }
 }

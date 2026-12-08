@@ -11,6 +11,7 @@
   "dependencies": {
     "@minha-escolinha/ui": "*",
     "@tanstack/react-query": "^5.90.0",
+    "@react-native-community/datetimepicker": "9.2.1",
     "@minha-escolinha/api-client": "*",
     "lucide-react-native": "1.88.0",
     "react": "19.3.0",

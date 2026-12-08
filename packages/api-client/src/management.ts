@@ -1,9 +1,10 @@
 import { roles, type CoreClient, type Role, type SchoolProfile } from './core';
 
-export type FieldKind = 'text' | 'email' | 'password' | 'int' | 'date' | 'flag' | 'role';
+export type FieldKind = 'text' | 'email' | 'password' | 'int' | 'date' | 'flag' | 'role' | 'select';
 export interface Field {
   name: string; kind: FieldKind; required?: boolean; initial?: string; max?: number; min?: number;
   pattern?: RegExp; choices?: readonly Role[];
+  options?: readonly { value: string; label: string }[];
 }
 export type Values = Record<string, string>;
 export type Validation = 'required' | 'invalid' | 'validEmail' | 'validPassword' | 'validDate' | 'validNumber';
@@ -67,11 +68,23 @@ export function validate(fields: readonly Field[], values: Values): Record<strin
       || Number(value) < (field.min ?? 0) || Number(value) > (field.max ?? 2147483647))) errors[field.name] = 'validNumber';
     else if (field.kind === 'date' && (!/^\d{4}-\d{2}-\d{2}$/.test(value)
       || Number.isNaN(Date.parse(value)) || new Date(value).toISOString().slice(0, 10) !== value
-      || value > new Date().toISOString().slice(0, 10))) errors[field.name] = 'validDate';
+      || value > localDateString(new Date()))) errors[field.name] = 'validDate';
+    else if (field.kind === 'select' && !field.options?.some(option => option.value === value)) errors[field.name] = 'invalid';
     else if ((field.kind !== 'int' && field.max !== undefined && value.length > field.max)
       || (field.pattern && !field.pattern.test(value))) errors[field.name] = 'invalid';
   }
   return errors;
+}
+
+export function localDateString(date: Date): string {
+  return [String(date.getFullYear()).padStart(4, '0'), String(date.getMonth() + 1).padStart(2, '0'),
+    String(date.getDate()).padStart(2, '0')].join('-');
+}
+
+export function ageInYears(birthDate: string, today: Date): number {
+  const [year, month, day] = birthDate.split('-').map(Number);
+  const hadBirthday = today.getMonth() + 1 > month || (today.getMonth() + 1 === month && today.getDate() >= day);
+  return today.getFullYear() - year - (hadBirthday ? 0 : 1);
 }
 
 function byteLength(value: string) {
@@ -121,7 +134,10 @@ export function schoolCollection(api: CoreClient, school: string, kind: ManagedC
     return {
       list: async signal => (await endpoint.list(signal)).map(u =>
         ({ id: u.id, title: u.name, subtitle: '', date: u.birthDate ?? undefined, status: activeStatus(u.active), values: strings(u) })),
-      create: async v => { await endpoint.create(input(v)); return {}; },
+      create: async v => {
+        await endpoint.create({ ...input(v), classroomId: v.classroomId?.trim() || undefined });
+        return {};
+      },
       update: async (id, v) => { await endpoint.update(id, input(v)); },
       remove: endpoint.remove, deleteLabel: 'deactivate',
       fields: () => [nameField, { name: 'birthDate', kind: 'date', max: 10 }, activeField],

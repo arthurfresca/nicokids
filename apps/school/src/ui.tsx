@@ -3,6 +3,7 @@ import { ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, Sc
   TextInput, View, type TextInputProps } from 'react-native';
 import { ApiError, initialValues, validate, type Field, type Values } from '@minha-escolinha/api-client';
 import { SvgXml } from 'react-native-svg';
+import { DateField } from './date-field';
 import BookOpen from 'lucide-react-native/icons/book-open';
 import { design, initials, languageFlags, roleMessage, type Language, type MessageKey, type Translate } from '@minha-escolinha/ui';
 
@@ -93,8 +94,8 @@ export function Dialog({ title, t, children, close }: { title: string; t: Transl
   </Modal>;
 }
 
-export function Form({ fields, initial, t, submit, label = 'save' }: {
-  fields: Field[]; initial?: Values; t: Translate; submit: (values: Values) => Promise<void>; label?: MessageKey;
+export function Form({ fields, initial, t, submit, label = 'save', locale = 'pt-BR' }: {
+  fields: Field[]; initial?: Values; t: Translate; submit: (values: Values) => Promise<void>; label?: MessageKey; locale?: string;
 }) {
   const [values, setValues] = useState(() => initialValues(fields, initial));
   const [errors, setErrors] = useState<Record<string, MessageKey>>({});
@@ -120,11 +121,15 @@ export function Form({ fields, initial, t, submit, label = 'save' }: {
         : field.kind === 'flag' ? [['true', 'active'], ['false', 'inactive']] as const : undefined;
       return <View key={field.name} style={{ gap: 5 }}>
         <Text style={ui.label}>{name}{field.required ? ' *' : ''}</Text>
-        {choices ? <View style={ui.row}>{choices.map(([value, key]) => <Button key={value} disabled={pending}
+        {field.kind === 'date' ? <DateField label={name} value={values[field.name] ?? ''} disabled={pending}
+          locale={locale} t={t} onChange={value => change(field.name, value)} />
+          : field.kind === 'select' ? <ChoiceField value={values[field.name] ?? ''} options={field.options ?? []}
+            disabled={pending} t={t} onChange={value => change(field.name, value)} />
+          : choices ? <View style={ui.row}>{choices.map(([value, key]) => <Button key={value} disabled={pending}
           label={t(key)} selected={values[field.name] === value} variant={values[field.name] === value ? 'primary' : 'line'}
           onPress={() => change(field.name, value)} />)}</View> :
           <TextInput ref={element => { inputRefs.current[field.name] = element; }} style={[ui.field, errors[field.name] && { borderColor: c.danger }]}
-            accessibilityLabel={name} editable={!pending} placeholder={field.kind === 'date' ? t('dateHint') : undefined}
+            accessibilityLabel={name} editable={!pending}
             placeholderTextColor={c.muted} secureTextEntry={field.kind === 'password'} value={values[field.name] ?? ''}
             keyboardType={field.kind === 'email' ? 'email-address' : field.kind === 'int' ? 'number-pad' : 'default'}
             autoCapitalize={field.kind === 'email' || field.kind === 'password' || field.name === 'slug' ? 'none' : 'sentences'}
@@ -135,5 +140,27 @@ export function Form({ fields, initial, t, submit, label = 'save' }: {
     })}
     {remote && <Notice text={remote} error />}
     <Button label={t(pending ? 'loading' : label)} onPress={() => void save()} disabled={pending} />
+  </View>;
+}
+
+function ChoiceField({ value, options, disabled, t, onChange }: {
+  value: string; options: readonly { value: string; label: string }[]; disabled: boolean;
+  t: Translate; onChange: (value: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const filtered = options.filter(option => option.label.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
+  return <View style={{ gap: 8 }}>
+    <Button variant="line" label={(options.find(option => option.value === value)?.label ?? t('select')) + ' ▾'}
+      disabled={disabled || !options.length} onPress={() => { setQuery(''); setOpen(!open); }} />
+    {open && <>
+      {options.length > 6 && <Input accessibilityLabel={t('search')} placeholder={t('search')} value={query} onChangeText={setQuery} />}
+      {!filtered.length && <Notice text={t('emptySearch')} />}
+      <ScrollView nestedScrollEnabled style={{ maxHeight: 220 }} keyboardShouldPersistTaps="handled">
+        <View style={{ gap: 5 }}>{filtered.map(option => <Button key={option.value} label={option.label}
+          selected={option.value === value} disabled={disabled} variant={option.value === value ? 'primary' : 'line'}
+          onPress={() => { onChange(option.value); setOpen(false); }} />)}</View>
+      </ScrollView>
+    </>}
   </View>;
 }

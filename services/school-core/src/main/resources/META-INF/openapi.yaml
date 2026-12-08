@@ -719,7 +719,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/StudentRequest"
+              $ref: "#/components/schemas/CreateStudentRequest"
       responses:
         "201":
           description: Record created.
@@ -807,6 +807,38 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+  /v1/schools/{schoolId}/students/{id}/classroom:
+    parameters:
+      - $ref: "#/components/parameters/SchoolId"
+      - $ref: "#/components/parameters/Id"
+    put:
+      tags: [Students]
+      summary: Assign, transfer, or clear the student's current classroom
+      description: Requires platform or school administration access. The destination classroom must be active and belong to the same school. Send null to clear the assignment.
+      operationId: changeStudentClassroom
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StudentClassroomRequest"
+      responses:
+        "200":
+          description: Student with its current classroom.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
   /v1/registration:
     post:
       tags: [Users]
@@ -1111,6 +1143,17 @@ components:
         name: {type: string, minLength: 1, maxLength: 150}
         birthDate: {type: string, format: date, nullable: true, description: Today or an earlier date.}
         active: {type: boolean}
+    CreateStudentRequest:
+      allOf:
+        - $ref: "#/components/schemas/StudentRequest"
+        - type: object
+          properties:
+            classroomId: {type: string, format: uuid, nullable: true, description: Optional active classroom in the same school.}
+    StudentClassroomRequest:
+      type: object
+      required: [classroomId]
+      properties:
+        classroomId: {type: string, format: uuid, nullable: true, description: Destination classroom or null to clear.}
     StudentResponse:
       allOf:
         - $ref: "#/components/schemas/StudentRequest"
@@ -1119,6 +1162,7 @@ components:
           properties:
             id: {type: string, format: uuid}
             schoolId: {type: string, format: uuid}
+            classroomId: {type: string, format: uuid, nullable: true, description: Current classroom assignment.}
     CreateInvitationRequest:
       type: object
       required: [email, role]

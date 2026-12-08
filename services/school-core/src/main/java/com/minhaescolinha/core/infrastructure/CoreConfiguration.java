@@ -84,8 +84,8 @@ class CoreConfiguration {
     }
 
     @Bean
-    StudentService studentService(StudentRepository students, SchoolAccess access) {
-        return new StudentService(students, access);
+    StudentService studentService(StudentRepository students, ClassroomRepository classrooms, SchoolAccess access) {
+        return new StudentService(students, classrooms, access);
     }
 
     @Bean

@@ -6,6 +6,7 @@ const { extname, resolve, sep } = require('node:path');
 const { chromium } = require('playwright');
 
 const schoolId = '10000000-0000-0000-0000-000000000001';
+const classroomId = '10000000-0000-0000-0000-000000000002';
 const data = { id: schoolId, name: 'Maple School', slug: 'maple', status: 'PENDING', active: false, locale: 'pt-BR',
   timezone: 'America/Sao_Paulo', email: null, phone: null, cnpj: null };
 const mime = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css' };
@@ -59,9 +60,17 @@ async function fixture(page, role, platformAdmin = false) {
     if (path.endsWith('/health')) return json({ status: 'UP' });
     if (path === '/schools/' + schoolId) return json(data);
     if (path === '/schools/' + schoolId + '/students') {
-      if (method === 'POST') { const student = { id: 'student-id', schoolId, ...req.postDataJSON() }; students.push(student); return json(student); }
+      if (method === 'POST') { const student = { id: 'student-' + (students.length + 1), schoolId, ...req.postDataJSON() }; students.push(student); return json(student); }
       return json(students);
     }
+    if (path.startsWith('/schools/' + schoolId + '/students/') && path.endsWith('/classroom') && method === 'PUT') {
+      const student = students.find(item => item.id === path.split('/').at(-2));
+      Object.assign(student, req.postDataJSON());
+      return json(student);
+    }
+    if (path === '/schools/' + schoolId + '/classrooms') return json([
+      { id: classroomId, schoolId, name: 'Blue Room', active: true, schoolYear: 2026, capacity: null },
+    ]);
     if (['classrooms', 'memberships', 'invitations'].some(section => path === '/schools/' + schoolId + '/' + section)) return json([]);
     return route.fulfill({ status: 404, json: { detail: 'Unknown fixture request' } });
   });
@@ -168,5 +177,32 @@ test('school admin creates a student in an inactive school on desktop and compac
     const callsToCreate = calls.filter(call => call.path.endsWith('/students') && call.method === 'POST');
     assert.equal(callsToCreate.length, 1);
     assert.deepEqual(callsToCreate[0].body, { name: 'Student Example', birthDate: null, active: true });
+  });
+});
+
+test('a manager selects a birth date, assigns an existing student and creates another from a classroom', async () => {
+  await browserPage(390, async page => {
+    const calls = await fixture(page, 'SCHOOL_ADMIN');
+    await page.goto(schoolOrigin + '/schools/' + schoolId + '/students');
+    await page.getByRole('button', { name: 'EN', exact: true }).click();
+    await signIn(page);
+    await page.getByRole('button', { name: '+ Add', exact: true }).click();
+    await page.getByLabel('Name', { exact: true }).fill('Student One');
+    await page.locator('input[type=date]').fill('2020-01-01');
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await page.getByText(/years old · No classroom/).waitFor();
+    await page.getByRole('button', { name: 'Classrooms', exact: true }).click();
+    await page.getByRole('button', { name: 'View students', exact: true }).click();
+    await page.getByRole('button', { name: 'Add existing student', exact: true }).click();
+    await page.getByRole('button', { name: 'Select ▾', exact: true }).click();
+    await page.getByRole('button', { name: 'Student One · No classroom', exact: true }).click();
+    await page.getByRole('button', { name: 'Assign classroom', exact: true }).click();
+    await page.getByText('Student One', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Create new student', exact: true }).click();
+    await page.getByLabel('Name', { exact: true }).fill('Student Two');
+    await page.getByRole('button', { name: 'Create new student', exact: true }).click();
+    await page.getByText('Student Two', { exact: true }).waitFor();
+    assert.ok(calls.some(call => call.path.endsWith('/classroom') && call.body.classroomId === classroomId));
+    assert.ok(calls.some(call => call.method === 'POST' && call.body?.name === 'Student Two' && call.body.classroomId === classroomId));
   });
 });
