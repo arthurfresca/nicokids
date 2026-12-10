@@ -1,0 +1,5598 @@
+S|RO|Rondônia
+S|AC|Acre
+S|AM|Amazonas
+S|RR|Roraima
+S|PA|Pará
+S|AP|Amapá
+S|TO|Tocantins
+S|MA|Maranhão
+S|PI|Piauí
+S|CE|Ceará
+S|RN|Rio Grande do Norte
+S|PB|Paraíba
+S|PE|Pernambuco
+S|AL|Alagoas
+S|SE|Sergipe
+S|BA|Bahia
+S|MG|Minas Gerais
+S|ES|Espírito Santo
+S|RJ|Rio de Janeiro
+S|SP|São Paulo
+S|PR|Paraná
+S|SC|Santa Catarina
+S|RS|Rio Grande do Sul
+S|MS|Mato Grosso do Sul
+S|MT|Mato Grosso
+S|GO|Goiás
+S|DF|Distrito Federal
+C|1100015|RO|Alta Floresta D'Oeste
+C|1100023|RO|Ariquemes
+C|1100031|RO|Cabixi
+C|1100049|RO|Cacoal
+C|1100056|RO|Cerejeiras
+C|1100064|RO|Colorado do Oeste
+C|1100072|RO|Corumbiara
+C|1100080|RO|Costa Marques
+C|1100098|RO|Espigão D'Oeste
+C|1100106|RO|Guajará-Mirim
+C|1100114|RO|Jaru
+C|1100122|RO|Ji-Paraná
+C|1100130|RO|Machadinho D'Oeste
+C|1100148|RO|Nova Brasilândia D'Oeste
+C|1100155|RO|Ouro Preto do Oeste
+C|1100189|RO|Pimenta Bueno
+C|1100205|RO|Porto Velho
+C|1100254|RO|Presidente Médici
+C|1100262|RO|Rio Crespo
+C|1100288|RO|Rolim de Moura
+C|1100296|RO|Santa Luzia D'Oeste
+C|1100304|RO|Vilhena
+C|1100320|RO|São Miguel do Guaporé
+C|1100338|RO|Nova Mamoré
+C|1100346|RO|Alvorada D'Oeste
+C|1100379|RO|Alto Alegre dos Parecis
+C|1100403|RO|Alto Paraíso
+C|1100452|RO|Buritis
+C|1100502|RO|Novo Horizonte do Oeste
+C|1100601|RO|Cacaulândia
+C|1100700|RO|Campo Novo de Rondônia
+C|1100809|RO|Candeias do Jamari
+C|1100908|RO|Castanheiras
+C|1100924|RO|Chupinguaia
+C|1100940|RO|Cujubim
+C|1101005|RO|Governador Jorge Teixeira
+C|1101104|RO|Itapuã do Oeste
+C|1101203|RO|Ministro Andreazza
+C|1101302|RO|Mirante da Serra
+C|1101401|RO|Monte Negro
+C|1101435|RO|Nova União
+C|1101450|RO|Parecis
+C|1101468|RO|Pimenteiras do Oeste
+C|1101476|RO|Primavera de Rondônia
+C|1101484|RO|São Felipe D'Oeste
+C|1101492|RO|São Francisco do Guaporé
+C|1101500|RO|Seringueiras
+C|1101559|RO|Teixeirópolis
+C|1101609|RO|Theobroma
+C|1101708|RO|Urupá
+C|1101757|RO|Vale do Anari
+C|1101807|RO|Vale do Paraíso
+C|1200013|AC|Acrelândia
+C|1200054|AC|Assis Brasil
+C|1200104|AC|Brasiléia
+C|1200138|AC|Bujari
+C|1200179|AC|Capixaba
+C|1200203|AC|Cruzeiro do Sul
+C|1200252|AC|Epitaciolândia
+C|1200302|AC|Feijó
+C|1200328|AC|Jordão
+C|1200336|AC|Mâncio Lima
+C|1200344|AC|Manoel Urbano
+C|1200351|AC|Marechal Thaumaturgo
+C|1200385|AC|Plácido de Castro
+C|1200393|AC|Porto Walter
+C|1200401|AC|Rio Branco
+C|1200427|AC|Rodrigues Alves
+C|1200435|AC|Santa Rosa do Purus
+C|1200450|AC|Senador Guiomard
+C|1200500|AC|Sena Madureira
+C|1200609|AC|Tarauacá
+C|1200708|AC|Xapuri
+C|1200807|AC|Porto Acre
+C|1300029|AM|Alvarães
+C|1300060|AM|Amaturá
+C|1300086|AM|Anamã
+C|1300102|AM|Anori
+C|1300144|AM|Apuí
+C|1300201|AM|Atalaia do Norte
+C|1300300|AM|Autazes
+C|1300409|AM|Barcelos
+C|1300508|AM|Barreirinha
+C|1300607|AM|Benjamin Constant
+C|1300631|AM|Beruri
+C|1300680|AM|Boa Vista do Ramos
+C|1300706|AM|Boca do Acre
+C|1300805|AM|Borba
+C|1300839|AM|Caapiranga
+C|1300904|AM|Canutama
+C|1301001|AM|Carauari
+C|1301100|AM|Careiro
+C|1301159|AM|Careiro da Várzea
+C|1301209|AM|Coari
+C|1301308|AM|Codajás
+C|1301407|AM|Eirunepé
+C|1301506|AM|Envira
+C|1301605|AM|Fonte Boa
+C|1301654|AM|Guajará
+C|1301704|AM|Humaitá
+C|1301803|AM|Ipixuna
+C|1301852|AM|Iranduba
+C|1301902|AM|Itacoatiara
+C|1301951|AM|Itamarati
+C|1302009|AM|Itapiranga
+C|1302108|AM|Japurá
+C|1302207|AM|Juruá
+C|1302306|AM|Jutaí
+C|1302405|AM|Lábrea
+C|1302504|AM|Manacapuru
+C|1302553|AM|Manaquiri
+C|1302603|AM|Manaus
+C|1302702|AM|Manicoré
+C|1302801|AM|Maraã
+C|1302900|AM|Maués
+C|1303007|AM|Nhamundá
+C|1303106|AM|Nova Olinda do Norte
+C|1303205|AM|Novo Airão
+C|1303304|AM|Novo Aripuanã
+C|1303403|AM|Parintins
+C|1303502|AM|Pauini
+C|1303536|AM|Presidente Figueiredo
+C|1303569|AM|Rio Preto da Eva
+C|1303601|AM|Santa Isabel do Rio Negro
+C|1303700|AM|Santo Antônio do Içá
+C|1303809|AM|São Gabriel da Cachoeira
+C|1303908|AM|São Paulo de Olivença
+C|1303957|AM|São Sebastião do Uatumã
+C|1304005|AM|Silves
+C|1304062|AM|Tabatinga
+C|1304104|AM|Tapauá
+C|1304203|AM|Tefé
+C|1304237|AM|Tonantins
+C|1304260|AM|Uarini
+C|1304302|AM|Urucará
+C|1304401|AM|Urucurituba
+C|1400027|RR|Amajari
+C|1400050|RR|Alto Alegre
+C|1400100|RR|Boa Vista
+C|1400159|RR|Bonfim
+C|1400175|RR|Cantá
+C|1400209|RR|Caracaraí
+C|1400233|RR|Caroebe
+C|1400282|RR|Iracema
+C|1400308|RR|Mucajaí
+C|1400407|RR|Normandia
+C|1400456|RR|Pacaraima
+C|1400472|RR|Rorainópolis
+C|1400506|RR|São João da Baliza
+C|1400605|RR|São Luiz do Anauá
+C|1400704|RR|Uiramutã
+C|1500107|PA|Abaetetuba
+C|1500131|PA|Abel Figueiredo
+C|1500206|PA|Acará
+C|1500305|PA|Afuá
+C|1500347|PA|Água Azul do Norte
+C|1500404|PA|Alenquer
+C|1500503|PA|Almeirim
+C|1500602|PA|Altamira
+C|1500701|PA|Anajás
+C|1500800|PA|Ananindeua
+C|1500859|PA|Anapu
+C|1500909|PA|Augusto Corrêa
+C|1500958|PA|Aurora do Pará
+C|1501006|PA|Aveiro
+C|1501105|PA|Bagre
+C|1501204|PA|Baião
+C|1501253|PA|Bannach
+C|1501303|PA|Barcarena
+C|1501402|PA|Belém
+C|1501451|PA|Belterra
+C|1501501|PA|Benevides
+C|1501576|PA|Bom Jesus do Tocantins
+C|1501600|PA|Bonito
+C|1501709|PA|Bragança
+C|1501725|PA|Brasil Novo
+C|1501758|PA|Brejo Grande do Araguaia
+C|1501782|PA|Breu Branco
+C|1501808|PA|Breves
+C|1501907|PA|Bujaru
+C|1501956|PA|Cachoeira do Piriá
+C|1502004|PA|Cachoeira do Arari
+C|1502103|PA|Cametá
+C|1502152|PA|Canaã dos Carajás
+C|1502202|PA|Capanema
+C|1502301|PA|Capitão Poço
+C|1502400|PA|Castanhal
+C|1502509|PA|Chaves
+C|1502608|PA|Colares
+C|1502707|PA|Conceição do Araguaia
+C|1502756|PA|Concórdia do Pará
+C|1502764|PA|Cumaru do Norte
+C|1502772|PA|Curionópolis
+C|1502806|PA|Curralinho
+C|1502855|PA|Curuá
+C|1502905|PA|Curuçá
+C|1502939|PA|Dom Eliseu
+C|1502954|PA|Eldorado do Carajás
+C|1503002|PA|Faro
+C|1503044|PA|Floresta do Araguaia
+C|1503077|PA|Garrafão do Norte
+C|1503093|PA|Goianésia do Pará
+C|1503101|PA|Gurupá
+C|1503200|PA|Igarapé-Açu
+C|1503309|PA|Igarapé-Miri
+C|1503408|PA|Inhangapi
+C|1503457|PA|Ipixuna do Pará
+C|1503507|PA|Irituia
+C|1503606|PA|Itaituba
+C|1503705|PA|Itupiranga
+C|1503754|PA|Jacareacanga
+C|1503804|PA|Jacundá
+C|1503903|PA|Juruti
+C|1504000|PA|Limoeiro do Ajuru
+C|1504059|PA|Mãe do Rio
+C|1504109|PA|Magalhães Barata
+C|1504208|PA|Marabá
+C|1504307|PA|Maracanã
+C|1504406|PA|Marapanim
+C|1504422|PA|Marituba
+C|1504455|PA|Medicilândia
+C|1504505|PA|Melgaço
+C|1504604|PA|Mocajuba
+C|1504703|PA|Moju
+C|1504752|PA|Mojuí dos Campos
+C|1504802|PA|Monte Alegre
+C|1504901|PA|Muaná
+C|1504950|PA|Nova Esperança do Piriá
+C|1504976|PA|Nova Ipixuna
+C|1505007|PA|Nova Timboteua
+C|1505031|PA|Novo Progresso
+C|1505064|PA|Novo Repartimento
+C|1505106|PA|Óbidos
+C|1505205|PA|Oeiras do Pará
+C|1505304|PA|Oriximiná
+C|1505403|PA|Ourém
+C|1505437|PA|Ourilândia do Norte
+C|1505486|PA|Pacajá
+C|1505494|PA|Palestina do Pará
+C|1505502|PA|Paragominas
+C|1505536|PA|Parauapebas
+C|1505551|PA|Pau D'Arco
+C|1505601|PA|Peixe-Boi
+C|1505635|PA|Piçarra
+C|1505650|PA|Placas
+C|1505700|PA|Ponta de Pedras
+C|1505809|PA|Portel
+C|1505908|PA|Porto de Moz
+C|1506005|PA|Prainha
+C|1506104|PA|Primavera
+C|1506112|PA|Quatipuru
+C|1506138|PA|Redenção
+C|1506161|PA|Rio Maria
+C|1506187|PA|Rondon do Pará
+C|1506195|PA|Rurópolis
+C|1506203|PA|Salinópolis
+C|1506302|PA|Salvaterra
+C|1506351|PA|Santa Bárbara do Pará
+C|1506401|PA|Santa Cruz do Arari
+C|1506500|PA|Santa Izabel do Pará
+C|1506559|PA|Santa Luzia do Pará
+C|1506583|PA|Santa Maria das Barreiras
+C|1506609|PA|Santa Maria do Pará
+C|1506708|PA|Santana do Araguaia
+C|1506807|PA|Santarém
+C|1506906|PA|Santarém Novo
+C|1507003|PA|Santo Antônio do Tauá
+C|1507102|PA|São Caetano de Odivelas
+C|1507151|PA|São Domingos do Araguaia
+C|1507201|PA|São Domingos do Capim
+C|1507300|PA|São Félix do Xingu
+C|1507409|PA|São Francisco do Pará
+C|1507458|PA|São Geraldo do Araguaia
+C|1507466|PA|São João da Ponta
+C|1507474|PA|São João de Pirabas
+C|1507508|PA|São João do Araguaia
+C|1507607|PA|São Miguel do Guamá
+C|1507706|PA|São Sebastião da Boa Vista
+C|1507755|PA|Sapucaia
+C|1507805|PA|Senador José Porfírio
+C|1507904|PA|Soure
+C|1507953|PA|Tailândia
+C|1507961|PA|Terra Alta
+C|1507979|PA|Terra Santa
+C|1508001|PA|Tomé-Açu
+C|1508035|PA|Tracuateua
+C|1508050|PA|Trairão
+C|1508084|PA|Tucumã
+C|1508100|PA|Tucuruí
+C|1508126|PA|Ulianópolis
+C|1508159|PA|Uruará
+C|1508209|PA|Vigia
+C|1508308|PA|Viseu
+C|1508357|PA|Vitória do Xingu
+C|1508407|PA|Xinguara
+C|1600055|AP|Serra do Navio
+C|1600105|AP|Amapá
+C|1600154|AP|Pedra Branca do Amapari
+C|1600204|AP|Calçoene
+C|1600212|AP|Cutias
+C|1600238|AP|Ferreira Gomes
+C|1600253|AP|Itaubal
+C|1600279|AP|Laranjal do Jari
+C|1600303|AP|Macapá
+C|1600402|AP|Mazagão
+C|1600501|AP|Oiapoque
+C|1600535|AP|Porto Grande
+C|1600550|AP|Pracuúba
+C|1600600|AP|Santana
+C|1600709|AP|Tartarugalzinho
+C|1600808|AP|Vitória do Jari
+C|1700251|TO|Abreulândia
+C|1700301|TO|Aguiarnópolis
+C|1700350|TO|Aliança do Tocantins
+C|1700400|TO|Almas
+C|1700707|TO|Alvorada
+C|1701002|TO|Ananás
+C|1701051|TO|Angico
+C|1701101|TO|Aparecida do Rio Negro
+C|1701309|TO|Aragominas
+C|1701903|TO|Araguacema
+C|1702000|TO|Araguaçu
+C|1702109|TO|Araguaína
+C|1702158|TO|Araguanã
+C|1702208|TO|Araguatins
+C|1702307|TO|Arapoema
+C|1702406|TO|Arraias
+C|1702554|TO|Augustinópolis
+C|1702703|TO|Aurora do Tocantins
+C|1702901|TO|Axixá do Tocantins
+C|1703008|TO|Babaçulândia
+C|1703057|TO|Bandeirantes do Tocantins
+C|1703073|TO|Barra do Ouro
+C|1703107|TO|Barrolândia
+C|1703206|TO|Bernardo Sayão
+C|1703305|TO|Bom Jesus do Tocantins
+C|1703602|TO|Brasilândia do Tocantins
+C|1703701|TO|Brejinho de Nazaré
+C|1703800|TO|Buriti do Tocantins
+C|1703826|TO|Cachoeirinha
+C|1703842|TO|Campos Lindos
+C|1703867|TO|Cariri do Tocantins
+C|1703883|TO|Carmolândia
+C|1703891|TO|Carrasco Bonito
+C|1703909|TO|Caseara
+C|1704105|TO|Centenário
+C|1704600|TO|Chapada de Areia
+C|1705102|TO|Chapada da Natividade
+C|1705508|TO|Colinas do Tocantins
+C|1705557|TO|Combinado
+C|1705607|TO|Conceição do Tocantins
+C|1706001|TO|Couto Magalhães
+C|1706100|TO|Cristalândia
+C|1706258|TO|Crixás do Tocantins
+C|1706506|TO|Darcinópolis
+C|1707009|TO|Dianópolis
+C|1707108|TO|Divinópolis do Tocantins
+C|1707207|TO|Dois Irmãos do Tocantins
+C|1707306|TO|Dueré
+C|1707405|TO|Esperantina
+C|1707553|TO|Fátima
+C|1707652|TO|Figueirópolis
+C|1707702|TO|Filadélfia
+C|1708205|TO|Formoso do Araguaia
+C|1708254|TO|Tabocão
+C|1708304|TO|Goianorte
+C|1709005|TO|Goiatins
+C|1709302|TO|Guaraí
+C|1709500|TO|Gurupi
+C|1709807|TO|Ipueiras
+C|1710508|TO|Itacajá
+C|1710706|TO|Itaguatins
+C|1710904|TO|Itapiratins
+C|1711100|TO|Itaporã do Tocantins
+C|1711506|TO|Jaú do Tocantins
+C|1711803|TO|Juarina
+C|1711902|TO|Lagoa da Confusão
+C|1711951|TO|Lagoa do Tocantins
+C|1712009|TO|Lajeado
+C|1712157|TO|Lavandeira
+C|1712405|TO|Lizarda
+C|1712454|TO|Luzinópolis
+C|1712504|TO|Marianópolis do Tocantins
+C|1712702|TO|Mateiros
+C|1712801|TO|Maurilândia do Tocantins
+C|1713205|TO|Miracema do Tocantins
+C|1713304|TO|Miranorte
+C|1713601|TO|Monte do Carmo
+C|1713700|TO|Monte Santo do Tocantins
+C|1713809|TO|Palmeiras do Tocantins
+C|1713957|TO|Muricilândia
+C|1714203|TO|Natividade
+C|1714302|TO|Nazaré
+C|1714880|TO|Nova Olinda
+C|1715002|TO|Nova Rosalândia
+C|1715101|TO|Novo Acordo
+C|1715150|TO|Novo Alegre
+C|1715259|TO|Novo Jardim
+C|1715507|TO|Oliveira de Fátima
+C|1715705|TO|Palmeirante
+C|1715754|TO|Palmeirópolis
+C|1716109|TO|Paraíso do Tocantins
+C|1716208|TO|Paranã
+C|1716307|TO|Pau D'Arco
+C|1716505|TO|Pedro Afonso
+C|1716604|TO|Peixe
+C|1716653|TO|Pequizeiro
+C|1716703|TO|Colméia
+C|1717008|TO|Pindorama do Tocantins
+C|1717206|TO|Piraquê
+C|1717503|TO|Pium
+C|1717800|TO|Ponte Alta do Bom Jesus
+C|1717909|TO|Ponte Alta do Tocantins
+C|1718006|TO|Porto Alegre do Tocantins
+C|1718204|TO|Porto Nacional
+C|1718303|TO|Praia Norte
+C|1718402|TO|Presidente Kennedy
+C|1718451|TO|Pugmil
+C|1718501|TO|Recursolândia
+C|1718550|TO|Riachinho
+C|1718659|TO|Rio da Conceição
+C|1718709|TO|Rio dos Bois
+C|1718758|TO|Rio Sono
+C|1718808|TO|Sampaio
+C|1718840|TO|Sandolândia
+C|1718865|TO|Santa Fé do Araguaia
+C|1718881|TO|Santa Maria do Tocantins
+C|1718899|TO|Santa Rita do Tocantins
+C|1718907|TO|Santa Rosa do Tocantins
+C|1719004|TO|Santa Tereza do Tocantins
+C|1720002|TO|Santa Terezinha do Tocantins
+C|1720101|TO|São Bento do Tocantins
+C|1720150|TO|São Félix do Tocantins
+C|1720200|TO|São Miguel do Tocantins
+C|1720259|TO|São Salvador do Tocantins
+C|1720309|TO|São Sebastião do Tocantins
+C|1720499|TO|São Valério
+C|1720655|TO|Silvanópolis
+C|1720804|TO|Sítio Novo do Tocantins
+C|1720853|TO|Sucupira
+C|1720903|TO|Taguatinga
+C|1720937|TO|Taipas do Tocantins
+C|1720978|TO|Talismã
+C|1721000|TO|Palmas
+C|1721109|TO|Tocantínia
+C|1721208|TO|Tocantinópolis
+C|1721257|TO|Tupirama
+C|1721307|TO|Tupiratins
+C|1722081|TO|Wanderlândia
+C|1722107|TO|Xambioá
+C|2100055|MA|Açailândia
+C|2100105|MA|Afonso Cunha
+C|2100154|MA|Água Doce do Maranhão
+C|2100204|MA|Alcântara
+C|2100303|MA|Aldeias Altas
+C|2100402|MA|Altamira do Maranhão
+C|2100436|MA|Alto Alegre do Maranhão
+C|2100477|MA|Alto Alegre do Pindaré
+C|2100501|MA|Alto Parnaíba
+C|2100550|MA|Amapá do Maranhão
+C|2100600|MA|Amarante do Maranhão
+C|2100709|MA|Anajatuba
+C|2100808|MA|Anapurus
+C|2100832|MA|Apicum-Açu
+C|2100873|MA|Araguanã
+C|2100907|MA|Araioses
+C|2100956|MA|Arame
+C|2101004|MA|Arari
+C|2101103|MA|Axixá
+C|2101202|MA|Bacabal
+C|2101251|MA|Bacabeira
+C|2101301|MA|Bacuri
+C|2101350|MA|Bacurituba
+C|2101400|MA|Balsas
+C|2101509|MA|Barão de Grajaú
+C|2101608|MA|Barra do Corda
+C|2101707|MA|Barreirinhas
+C|2101731|MA|Belágua
+C|2101772|MA|Bela Vista do Maranhão
+C|2101806|MA|Benedito Leite
+C|2101905|MA|Bequimão
+C|2101939|MA|Bernardo do Mearim
+C|2101970|MA|Boa Vista do Gurupi
+C|2102002|MA|Bom Jardim
+C|2102036|MA|Bom Jesus das Selvas
+C|2102077|MA|Bom Lugar
+C|2102101|MA|Brejo
+C|2102150|MA|Brejo de Areia
+C|2102200|MA|Buriti
+C|2102309|MA|Buriti Bravo
+C|2102325|MA|Buriticupu
+C|2102358|MA|Buritirana
+C|2102374|MA|Cachoeira Grande
+C|2102408|MA|Cajapió
+C|2102507|MA|Cajari
+C|2102556|MA|Campestre do Maranhão
+C|2102606|MA|Cândido Mendes
+C|2102705|MA|Cantanhede
+C|2102754|MA|Capinzal do Norte
+C|2102804|MA|Carolina
+C|2102903|MA|Carutapera
+C|2103000|MA|Caxias
+C|2103109|MA|Cedral
+C|2103125|MA|Central do Maranhão
+C|2103158|MA|Centro do Guilherme
+C|2103174|MA|Centro Novo do Maranhão
+C|2103208|MA|Chapadinha
+C|2103257|MA|Cidelândia
+C|2103307|MA|Codó
+C|2103406|MA|Coelho Neto
+C|2103505|MA|Colinas
+C|2103554|MA|Conceição do Lago-Açu
+C|2103604|MA|Coroatá
+C|2103703|MA|Cururupu
+C|2103752|MA|Davinópolis
+C|2103802|MA|Dom Pedro
+C|2103901|MA|Duque Bacelar
+C|2104008|MA|Esperantinópolis
+C|2104057|MA|Estreito
+C|2104073|MA|Feira Nova do Maranhão
+C|2104081|MA|Fernando Falcão
+C|2104099|MA|Formosa da Serra Negra
+C|2104107|MA|Fortaleza dos Nogueiras
+C|2104206|MA|Fortuna
+C|2104305|MA|Godofredo Viana
+C|2104404|MA|Gonçalves Dias
+C|2104503|MA|Governador Archer
+C|2104552|MA|Ribeirãozinho do Maranhão
+C|2104602|MA|Governador Eugênio Barros
+C|2104628|MA|Governador Luiz Rocha
+C|2104651|MA|Governador Newton Bello
+C|2104677|MA|Governador Nunes Freire
+C|2104701|MA|Graça Aranha
+C|2104800|MA|Grajaú
+C|2104909|MA|Guimarães
+C|2105005|MA|Humberto de Campos
+C|2105104|MA|Icatu
+C|2105153|MA|Igarapé do Meio
+C|2105203|MA|Igarapé Grande
+C|2105302|MA|Imperatriz
+C|2105351|MA|Itaipava do Grajaú
+C|2105401|MA|Itapecuru Mirim
+C|2105427|MA|Itinga do Maranhão
+C|2105450|MA|Jatobá
+C|2105476|MA|Jenipapo dos Vieiras
+C|2105500|MA|João Lisboa
+C|2105609|MA|Joselândia
+C|2105658|MA|Junco do Maranhão
+C|2105708|MA|Lago da Pedra
+C|2105807|MA|Lago do Junco
+C|2105906|MA|Lago Verde
+C|2105922|MA|Lagoa do Mato
+C|2105948|MA|Lago dos Rodrigues
+C|2105963|MA|Lagoa Grande do Maranhão
+C|2105989|MA|Lajeado Novo
+C|2106003|MA|Lima Campos
+C|2106102|MA|Loreto
+C|2106201|MA|Luís Domingues
+C|2106300|MA|Magalhães de Almeida
+C|2106326|MA|Maracaçumé
+C|2106359|MA|Marajá do Sena
+C|2106375|MA|Maranhãozinho
+C|2106409|MA|Mata Roma
+C|2106508|MA|Matinha
+C|2106607|MA|Matões
+C|2106631|MA|Matões do Norte
+C|2106672|MA|Milagres do Maranhão
+C|2106706|MA|Mirador
+C|2106755|MA|Miranda do Norte
+C|2106805|MA|Mirinzal
+C|2106904|MA|Monção
+C|2107001|MA|Montes Altos
+C|2107100|MA|Morros
+C|2107209|MA|Nina Rodrigues
+C|2107258|MA|Nova Colinas
+C|2107308|MA|Nova Iorque
+C|2107357|MA|Nova Olinda do Maranhão
+C|2107407|MA|Olho d'Água das Cunhãs
+C|2107456|MA|Olinda Nova do Maranhão
+C|2107506|MA|Paço do Lumiar
+C|2107605|MA|Palmeirândia
+C|2107704|MA|Paraibano
+C|2107803|MA|Parnarama
+C|2107902|MA|Passagem Franca
+C|2108009|MA|Pastos Bons
+C|2108058|MA|Paulino Neves
+C|2108108|MA|Paulo Ramos
+C|2108207|MA|Pedreiras
+C|2108256|MA|Pedro do Rosário
+C|2108306|MA|Penalva
+C|2108405|MA|Peri Mirim
+C|2108454|MA|Peritoró
+C|2108504|MA|Pindaré-Mirim
+C|2108603|MA|Pinheiro
+C|2108702|MA|Pio XII
+C|2108801|MA|Pirapemas
+C|2108900|MA|Poção de Pedras
+C|2109007|MA|Porto Franco
+C|2109056|MA|Porto Rico do Maranhão
+C|2109106|MA|Presidente Dutra
+C|2109205|MA|Presidente Juscelino
+C|2109239|MA|Presidente Médici
+C|2109270|MA|Presidente Sarney
+C|2109304|MA|Presidente Vargas
+C|2109403|MA|Primeira Cruz
+C|2109452|MA|Raposa
+C|2109502|MA|Riachão
+C|2109551|MA|Ribamar Fiquene
+C|2109601|MA|Rosário
+C|2109700|MA|Sambaíba
+C|2109759|MA|Santa Filomena do Maranhão
+C|2109809|MA|Santa Helena
+C|2109908|MA|Santa Inês
+C|2110005|MA|Santa Luzia
+C|2110039|MA|Santa Luzia do Paruá
+C|2110104|MA|Santa Quitéria do Maranhão
+C|2110203|MA|Santa Rita
+C|2110237|MA|Santana do Maranhão
+C|2110278|MA|Santo Amaro do Maranhão
+C|2110302|MA|Santo Antônio dos Lopes
+C|2110401|MA|São Benedito do Rio Preto
+C|2110500|MA|São Bento
+C|2110609|MA|São Bernardo
+C|2110658|MA|São Domingos do Azeitão
+C|2110708|MA|São Domingos do Maranhão
+C|2110807|MA|São Félix de Balsas
+C|2110856|MA|São Francisco do Brejão
+C|2110906|MA|São Francisco do Maranhão
+C|2111003|MA|São João Batista
+C|2111029|MA|São João do Carú
+C|2111052|MA|São João do Paraíso
+C|2111078|MA|São João do Soter
+C|2111102|MA|São João dos Patos
+C|2111201|MA|São José de Ribamar
+C|2111250|MA|São José dos Basílios
+C|2111300|MA|São Luís
+C|2111409|MA|São Luís Gonzaga do Maranhão
+C|2111508|MA|São Mateus do Maranhão
+C|2111532|MA|São Pedro da Água Branca
+C|2111573|MA|São Pedro dos Crentes
+C|2111607|MA|São Raimundo das Mangabeiras
+C|2111631|MA|São Raimundo do Doca Bezerra
+C|2111672|MA|São Roberto
+C|2111706|MA|São Vicente Ferrer
+C|2111722|MA|Satubinha
+C|2111748|MA|Senador Alexandre Costa
+C|2111763|MA|Senador La Rocque
+C|2111789|MA|Serrano do Maranhão
+C|2111805|MA|Sítio Novo
+C|2111904|MA|Sucupira do Norte
+C|2111953|MA|Sucupira do Riachão
+C|2112001|MA|Tasso Fragoso
+C|2112100|MA|Timbiras
+C|2112209|MA|Timon
+C|2112233|MA|Trizidela do Vale
+C|2112274|MA|Tufilândia
+C|2112308|MA|Tuntum
+C|2112407|MA|Turiaçu
+C|2112456|MA|Turilândia
+C|2112506|MA|Tutóia
+C|2112605|MA|Urbano Santos
+C|2112704|MA|Vargem Grande
+C|2112803|MA|Viana
+C|2112852|MA|Vila Nova dos Martírios
+C|2112902|MA|Vitória do Mearim
+C|2113009|MA|Vitorino Freire
+C|2114007|MA|Zé Doca
+C|2200053|PI|Acauã
+C|2200103|PI|Agricolândia
+C|2200202|PI|Água Branca
+C|2200251|PI|Alagoinha do Piauí
+C|2200277|PI|Alegrete do Piauí
+C|2200301|PI|Alto Longá
+C|2200400|PI|Altos
+C|2200459|PI|Alvorada do Gurguéia
+C|2200509|PI|Amarante
+C|2200608|PI|Angical do Piauí
+C|2200707|PI|Anísio de Abreu
+C|2200806|PI|Antônio Almeida
+C|2200905|PI|Aroazes
+C|2200954|PI|Aroeiras do Itaim
+C|2201002|PI|Arraial
+C|2201051|PI|Assunção do Piauí
+C|2201101|PI|Avelino Lopes
+C|2201150|PI|Baixa Grande do Ribeiro
+C|2201176|PI|Barra D'Alcântara
+C|2201200|PI|Barras
+C|2201309|PI|Barreiras do Piauí
+C|2201408|PI|Barro Duro
+C|2201507|PI|Batalha
+C|2201556|PI|Bela Vista do Piauí
+C|2201572|PI|Belém do Piauí
+C|2201606|PI|Beneditinos
+C|2201705|PI|Bertolínia
+C|2201739|PI|Betânia do Piauí
+C|2201770|PI|Boa Hora
+C|2201804|PI|Bocaina
+C|2201903|PI|Bom Jesus
+C|2201919|PI|Bom Princípio do Piauí
+C|2201929|PI|Bonfim do Piauí
+C|2201945|PI|Boqueirão do Piauí
+C|2201960|PI|Brasileira
+C|2201988|PI|Brejo do Piauí
+C|2202000|PI|Buriti dos Lopes
+C|2202026|PI|Buriti dos Montes
+C|2202059|PI|Cabeceiras do Piauí
+C|2202075|PI|Cajazeiras do Piauí
+C|2202083|PI|Cajueiro da Praia
+C|2202091|PI|Caldeirão Grande do Piauí
+C|2202109|PI|Campinas do Piauí
+C|2202117|PI|Campo Alegre do Fidalgo
+C|2202133|PI|Campo Grande do Piauí
+C|2202174|PI|Campo Largo do Piauí
+C|2202208|PI|Campo Maior
+C|2202251|PI|Canavieira
+C|2202307|PI|Canto do Buriti
+C|2202406|PI|Capitão de Campos
+C|2202455|PI|Capitão Gervásio Oliveira
+C|2202505|PI|Caracol
+C|2202539|PI|Caraúbas do Piauí
+C|2202554|PI|Caridade do Piauí
+C|2202604|PI|Castelo do Piauí
+C|2202653|PI|Caxingó
+C|2202703|PI|Cocal
+C|2202711|PI|Cocal de Telha
+C|2202729|PI|Cocal dos Alves
+C|2202737|PI|Coivaras
+C|2202752|PI|Colônia do Gurguéia
+C|2202778|PI|Colônia do Piauí
+C|2202802|PI|Conceição do Canindé
+C|2202851|PI|Coronel José Dias
+C|2202901|PI|Corrente
+C|2203008|PI|Cristalândia do Piauí
+C|2203107|PI|Cristino Castro
+C|2203206|PI|Curimatá
+C|2203230|PI|Currais
+C|2203255|PI|Curralinhos
+C|2203271|PI|Curral Novo do Piauí
+C|2203305|PI|Demerval Lobão
+C|2203354|PI|Dirceu Arcoverde
+C|2203404|PI|Dom Expedito Lopes
+C|2203420|PI|Domingos Mourão
+C|2203453|PI|Dom Inocêncio
+C|2203503|PI|Elesbão Veloso
+C|2203602|PI|Eliseu Martins
+C|2203701|PI|Esperantina
+C|2203750|PI|Fartura do Piauí
+C|2203800|PI|Flores do Piauí
+C|2203859|PI|Floresta do Piauí
+C|2203909|PI|Floriano
+C|2204006|PI|Francinópolis
+C|2204105|PI|Francisco Ayres
+C|2204154|PI|Francisco Macedo
+C|2204204|PI|Francisco Santos
+C|2204303|PI|Fronteiras
+C|2204352|PI|Geminiano
+C|2204402|PI|Gilbués
+C|2204501|PI|Guadalupe
+C|2204550|PI|Guaribas
+C|2204600|PI|Hugo Napoleão
+C|2204659|PI|Ilha Grande
+C|2204709|PI|Inhuma
+C|2204808|PI|Ipiranga do Piauí
+C|2204907|PI|Isaías Coelho
+C|2205003|PI|Itainópolis
+C|2205102|PI|Itaueira
+C|2205151|PI|Jacobina do Piauí
+C|2205201|PI|Jaicós
+C|2205250|PI|Jardim do Mulato
+C|2205276|PI|Jatobá do Piauí
+C|2205300|PI|Jerumenha
+C|2205359|PI|João Costa
+C|2205409|PI|Joaquim Pires
+C|2205458|PI|Joca Marques
+C|2205508|PI|José de Freitas
+C|2205516|PI|Juazeiro do Piauí
+C|2205524|PI|Júlio Borges
+C|2205532|PI|Jurema
+C|2205540|PI|Lagoinha do Piauí
+C|2205557|PI|Lagoa Alegre
+C|2205565|PI|Lagoa do Barro do Piauí
+C|2205573|PI|Lagoa de São Francisco
+C|2205581|PI|Lagoa do Piauí
+C|2205599|PI|Lagoa do Sítio
+C|2205607|PI|Landri Sales
+C|2205706|PI|Luís Correia
+C|2205805|PI|Luzilândia
+C|2205854|PI|Madeiro
+C|2205904|PI|Manoel Emídio
+C|2205953|PI|Marcolândia
+C|2206001|PI|Marcos Parente
+C|2206050|PI|Massapê do Piauí
+C|2206100|PI|Matias Olímpio
+C|2206209|PI|Miguel Alves
+C|2206308|PI|Miguel Leão
+C|2206357|PI|Milton Brandão
+C|2206407|PI|Monsenhor Gil
+C|2206506|PI|Monsenhor Hipólito
+C|2206605|PI|Monte Alegre do Piauí
+C|2206654|PI|Morro Cabeça no Tempo
+C|2206670|PI|Morro do Chapéu do Piauí
+C|2206696|PI|Murici dos Portelas
+C|2206704|PI|Nazaré do Piauí
+C|2206720|PI|Nazária
+C|2206753|PI|Nossa Senhora de Nazaré
+C|2206803|PI|Nossa Senhora dos Remédios
+C|2206902|PI|Novo Oriente do Piauí
+C|2206951|PI|Novo Santo Antônio
+C|2207009|PI|Oeiras
+C|2207108|PI|Olho D'Água do Piauí
+C|2207207|PI|Padre Marcos
+C|2207306|PI|Paes Landim
+C|2207355|PI|Pajeú do Piauí
+C|2207405|PI|Palmeira do Piauí
+C|2207504|PI|Palmeirais
+C|2207553|PI|Paquetá
+C|2207603|PI|Parnaguá
+C|2207702|PI|Parnaíba
+C|2207751|PI|Passagem Franca do Piauí
+C|2207777|PI|Patos do Piauí
+C|2207793|PI|Pau D'Arco do Piauí
+C|2207801|PI|Paulistana
+C|2207850|PI|Pavussu
+C|2207900|PI|Pedro II
+C|2207934|PI|Pedro Laurentino
+C|2207959|PI|Nova Santa Rita
+C|2208007|PI|Picos
+C|2208106|PI|Pimenteiras
+C|2208205|PI|Pio IX
+C|2208304|PI|Piracuruca
+C|2208403|PI|Piripiri
+C|2208502|PI|Porto
+C|2208551|PI|Porto Alegre do Piauí
+C|2208601|PI|Prata do Piauí
+C|2208650|PI|Queimada Nova
+C|2208700|PI|Redenção do Gurguéia
+C|2208809|PI|Regeneração
+C|2208858|PI|Riacho Frio
+C|2208874|PI|Ribeira do Piauí
+C|2208908|PI|Ribeiro Gonçalves
+C|2209005|PI|Rio Grande do Piauí
+C|2209104|PI|Santa Cruz do Piauí
+C|2209153|PI|Santa Cruz dos Milagres
+C|2209203|PI|Santa Filomena
+C|2209302|PI|Santa Luz
+C|2209351|PI|Santana do Piauí
+C|2209377|PI|Santa Rosa do Piauí
+C|2209401|PI|Santo Antônio de Lisboa
+C|2209450|PI|Santo Antônio dos Milagres
+C|2209500|PI|Santo Inácio do Piauí
+C|2209559|PI|São Braz do Piauí
+C|2209609|PI|São Félix do Piauí
+C|2209658|PI|São Francisco de Assis do Piauí
+C|2209708|PI|São Francisco do Piauí
+C|2209757|PI|São Gonçalo do Gurguéia
+C|2209807|PI|São Gonçalo do Piauí
+C|2209856|PI|São João da Canabrava
+C|2209872|PI|São João da Fronteira
+C|2209906|PI|São João da Serra
+C|2209955|PI|São João da Varjota
+C|2209971|PI|São João do Arraial
+C|2210003|PI|São João do Piauí
+C|2210052|PI|São José do Divino
+C|2210102|PI|São José do Peixe
+C|2210201|PI|São José do Piauí
+C|2210300|PI|São Julião
+C|2210359|PI|São Lourenço do Piauí
+C|2210375|PI|São Luis do Piauí
+C|2210383|PI|São Miguel da Baixa Grande
+C|2210391|PI|São Miguel do Fidalgo
+C|2210409|PI|São Miguel do Tapuio
+C|2210508|PI|São Pedro do Piauí
+C|2210607|PI|São Raimundo Nonato
+C|2210623|PI|Sebastião Barros
+C|2210631|PI|Sebastião Leal
+C|2210656|PI|Sigefredo Pacheco
+C|2210706|PI|Simões
+C|2210805|PI|Simplício Mendes
+C|2210904|PI|Socorro do Piauí
+C|2210938|PI|Sussuapara
+C|2210953|PI|Tamboril do Piauí
+C|2210979|PI|Tanque do Piauí
+C|2211001|PI|Teresina
+C|2211100|PI|União
+C|2211209|PI|Uruçuí
+C|2211308|PI|Valença do Piauí
+C|2211357|PI|Várzea Branca
+C|2211407|PI|Várzea Grande
+C|2211506|PI|Vera Mendes
+C|2211605|PI|Vila Nova do Piauí
+C|2211704|PI|Wall Ferraz
+C|2300101|CE|Abaiara
+C|2300150|CE|Acarape
+C|2300200|CE|Acaraú
+C|2300309|CE|Acopiara
+C|2300408|CE|Aiuaba
+C|2300507|CE|Alcântaras
+C|2300606|CE|Altaneira
+C|2300705|CE|Alto Santo
+C|2300754|CE|Amontada
+C|2300804|CE|Antonina do Norte
+C|2300903|CE|Apuiarés
+C|2301000|CE|Aquiraz
+C|2301109|CE|Aracati
+C|2301208|CE|Aracoiaba
+C|2301257|CE|Ararendá
+C|2301307|CE|Araripe
+C|2301406|CE|Aratuba
+C|2301505|CE|Arneiroz
+C|2301604|CE|Assaré
+C|2301703|CE|Aurora
+C|2301802|CE|Baixio
+C|2301851|CE|Banabuiú
+C|2301901|CE|Barbalha
+C|2301950|CE|Barreira
+C|2302008|CE|Barro
+C|2302057|CE|Barroquinha
+C|2302107|CE|Baturité
+C|2302206|CE|Beberibe
+C|2302305|CE|Bela Cruz
+C|2302404|CE|Boa Viagem
+C|2302503|CE|Brejo Santo
+C|2302602|CE|Camocim
+C|2302701|CE|Campos Sales
+C|2302800|CE|Canindé
+C|2302909|CE|Capistrano
+C|2303006|CE|Caridade
+C|2303105|CE|Cariré
+C|2303204|CE|Caririaçu
+C|2303303|CE|Cariús
+C|2303402|CE|Carnaubal
+C|2303501|CE|Cascavel
+C|2303600|CE|Catarina
+C|2303659|CE|Catunda
+C|2303709|CE|Caucaia
+C|2303808|CE|Cedro
+C|2303907|CE|Chaval
+C|2303931|CE|Choró
+C|2303956|CE|Chorozinho
+C|2304004|CE|Coreaú
+C|2304103|CE|Crateús
+C|2304202|CE|Crato
+C|2304236|CE|Croatá
+C|2304251|CE|Cruz
+C|2304269|CE|Deputado Irapuan Pinheiro
+C|2304277|CE|Ereré
+C|2304285|CE|Eusébio
+C|2304301|CE|Farias Brito
+C|2304350|CE|Forquilha
+C|2304400|CE|Fortaleza
+C|2304459|CE|Fortim
+C|2304509|CE|Frecheirinha
+C|2304608|CE|General Sampaio
+C|2304657|CE|Graça
+C|2304707|CE|Granja
+C|2304806|CE|Granjeiro
+C|2304905|CE|Groaíras
+C|2304954|CE|Guaiúba
+C|2305001|CE|Guaraciaba do Norte
+C|2305100|CE|Guaramiranga
+C|2305209|CE|Hidrolândia
+C|2305233|CE|Horizonte
+C|2305266|CE|Ibaretama
+C|2305308|CE|Ibiapina
+C|2305332|CE|Ibicuitinga
+C|2305357|CE|Icapuí
+C|2305407|CE|Icó
+C|2305506|CE|Iguatu
+C|2305605|CE|Independência
+C|2305654|CE|Ipaporanga
+C|2305704|CE|Ipaumirim
+C|2305803|CE|Ipu
+C|2305902|CE|Ipueiras
+C|2306009|CE|Iracema
+C|2306108|CE|Irauçuba
+C|2306207|CE|Itaiçaba
+C|2306256|CE|Itaitinga
+C|2306306|CE|Itapajé
+C|2306405|CE|Itapipoca
+C|2306504|CE|Itapiúna
+C|2306553|CE|Itarema
+C|2306603|CE|Itatira
+C|2306702|CE|Jaguaretama
+C|2306801|CE|Jaguaribara
+C|2306900|CE|Jaguaribe
+C|2307007|CE|Jaguaruana
+C|2307106|CE|Jardim
+C|2307205|CE|Jati
+C|2307254|CE|Jijoca de Jericoacoara
+C|2307304|CE|Juazeiro do Norte
+C|2307403|CE|Jucás
+C|2307502|CE|Lavras da Mangabeira
+C|2307601|CE|Limoeiro do Norte
+C|2307635|CE|Madalena
+C|2307650|CE|Maracanaú
+C|2307700|CE|Maranguape
+C|2307809|CE|Marco
+C|2307908|CE|Martinópole
+C|2308005|CE|Massapê
+C|2308104|CE|Mauriti
+C|2308203|CE|Meruoca
+C|2308302|CE|Milagres
+C|2308351|CE|Milhã
+C|2308377|CE|Miraíma
+C|2308401|CE|Missão Velha
+C|2308500|CE|Mombaça
+C|2308609|CE|Monsenhor Tabosa
+C|2308708|CE|Morada Nova
+C|2308807|CE|Moraújo
+C|2308906|CE|Morrinhos
+C|2309003|CE|Mucambo
+C|2309102|CE|Mulungu
+C|2309201|CE|Nova Olinda
+C|2309300|CE|Nova Russas
+C|2309409|CE|Novo Oriente
+C|2309458|CE|Ocara
+C|2309508|CE|Orós
+C|2309607|CE|Pacajus
+C|2309706|CE|Pacatuba
+C|2309805|CE|Pacoti
+C|2309904|CE|Pacujá
+C|2310001|CE|Palhano
+C|2310100|CE|Palmácia
+C|2310209|CE|Paracuru
+C|2310258|CE|Paraipaba
+C|2310308|CE|Parambu
+C|2310407|CE|Paramoti
+C|2310506|CE|Pedra Branca
+C|2310605|CE|Penaforte
+C|2310704|CE|Pentecoste
+C|2310803|CE|Pereiro
+C|2310852|CE|Pindoretama
+C|2310902|CE|Piquet Carneiro
+C|2310951|CE|Pires Ferreira
+C|2311009|CE|Poranga
+C|2311108|CE|Porteiras
+C|2311207|CE|Potengi
+C|2311231|CE|Potiretama
+C|2311264|CE|Quiterianópolis
+C|2311306|CE|Quixadá
+C|2311355|CE|Quixelô
+C|2311405|CE|Quixeramobim
+C|2311504|CE|Quixeré
+C|2311603|CE|Redenção
+C|2311702|CE|Reriutaba
+C|2311801|CE|Russas
+C|2311900|CE|Saboeiro
+C|2311959|CE|Salitre
+C|2312007|CE|Santana do Acaraú
+C|2312106|CE|Santana do Cariri
+C|2312205|CE|Santa Quitéria
+C|2312304|CE|São Benedito
+C|2312403|CE|São Gonçalo do Amarante
+C|2312502|CE|São João do Jaguaribe
+C|2312601|CE|São Luís do Curu
+C|2312700|CE|Senador Pompeu
+C|2312809|CE|Senador Sá
+C|2312908|CE|Sobral
+C|2313005|CE|Solonópole
+C|2313104|CE|Tabuleiro do Norte
+C|2313203|CE|Tamboril
+C|2313252|CE|Tarrafas
+C|2313302|CE|Tauá
+C|2313351|CE|Tejuçuoca
+C|2313401|CE|Tianguá
+C|2313500|CE|Trairi
+C|2313559|CE|Tururu
+C|2313609|CE|Ubajara
+C|2313708|CE|Umari
+C|2313757|CE|Umirim
+C|2313807|CE|Uruburetama
+C|2313906|CE|Uruoca
+C|2313955|CE|Varjota
+C|2314003|CE|Várzea Alegre
+C|2314102|CE|Viçosa do Ceará
+C|2400109|RN|Acari
+C|2400208|RN|Assú
+C|2400307|RN|Afonso Bezerra
+C|2400406|RN|Água Nova
+C|2400505|RN|Alexandria
+C|2400604|RN|Almino Afonso
+C|2400703|RN|Alto do Rodrigues
+C|2400802|RN|Angicos
+C|2400901|RN|Antônio Martins
+C|2401008|RN|Apodi
+C|2401107|RN|Areia Branca
+C|2401206|RN|Arez
+C|2401305|RN|Campo Grande
+C|2401404|RN|Baía Formosa
+C|2401453|RN|Baraúna
+C|2401503|RN|Barcelona
+C|2401602|RN|Bento Fernandes
+C|2401651|RN|Bodó
+C|2401701|RN|Bom Jesus
+C|2401800|RN|Brejinho
+C|2401859|RN|Caiçara do Norte
+C|2401909|RN|Caiçara do Rio do Vento
+C|2402006|RN|Caicó
+C|2402105|RN|Campo Redondo
+C|2402204|RN|Canguaretama
+C|2402303|RN|Caraúbas
+C|2402402|RN|Carnaúba dos Dantas
+C|2402501|RN|Carnaubais
+C|2402600|RN|Ceará-Mirim
+C|2402709|RN|Cerro Corá
+C|2402808|RN|Coronel Ezequiel
+C|2402907|RN|Coronel João Pessoa
+C|2403004|RN|Cruzeta
+C|2403103|RN|Currais Novos
+C|2403202|RN|Doutor Severiano
+C|2403251|RN|Parnamirim
+C|2403301|RN|Encanto
+C|2403400|RN|Equador
+C|2403509|RN|Espírito Santo
+C|2403608|RN|Extremoz
+C|2403707|RN|Felipe Guerra
+C|2403756|RN|Fernando Pedroza
+C|2403806|RN|Florânia
+C|2403905|RN|Francisco Dantas
+C|2404002|RN|Frutuoso Gomes
+C|2404101|RN|Galinhos
+C|2404200|RN|Goianinha
+C|2404309|RN|Governador Dix-Sept Rosado
+C|2404408|RN|Grossos
+C|2404507|RN|Guamaré
+C|2404606|RN|Ielmo Marinho
+C|2404705|RN|Ipanguaçu
+C|2404804|RN|Ipueira
+C|2404853|RN|Itajá
+C|2404903|RN|Itaú
+C|2405009|RN|Jaçanã
+C|2405108|RN|Jandaíra
+C|2405207|RN|Janduís
+C|2405306|RN|Januário Cicco
+C|2405405|RN|Japi
+C|2405504|RN|Jardim de Angicos
+C|2405603|RN|Jardim de Piranhas
+C|2405702|RN|Jardim do Seridó
+C|2405801|RN|João Câmara
+C|2405900|RN|João Dias
+C|2406007|RN|José da Penha
+C|2406106|RN|Jucurutu
+C|2406155|RN|Jundiá
+C|2406205|RN|Lagoa d'Anta
+C|2406304|RN|Lagoa de Pedras
+C|2406403|RN|Lagoa de Velhos
+C|2406502|RN|Lagoa Nova
+C|2406601|RN|Lagoa Salgada
+C|2406700|RN|Lajes
+C|2406809|RN|Lajes Pintadas
+C|2406908|RN|Lucrécia
+C|2407005|RN|Luís Gomes
+C|2407104|RN|Macaíba
+C|2407203|RN|Macau
+C|2407252|RN|Major Sales
+C|2407302|RN|Marcelino Vieira
+C|2407401|RN|Martins
+C|2407500|RN|Maxaranguape
+C|2407609|RN|Messias Targino
+C|2407708|RN|Montanhas
+C|2407807|RN|Monte Alegre
+C|2407906|RN|Monte das Gameleiras
+C|2408003|RN|Mossoró
+C|2408102|RN|Natal
+C|2408201|RN|Nísia Floresta
+C|2408300|RN|Nova Cruz
+C|2408409|RN|Olho d'Água do Borges
+C|2408508|RN|Ouro Branco
+C|2408607|RN|Paraná
+C|2408706|RN|Paraú
+C|2408805|RN|Parazinho
+C|2408904|RN|Parelhas
+C|2408953|RN|Rio do Fogo
+C|2409100|RN|Passa e Fica
+C|2409209|RN|Passagem
+C|2409308|RN|Patu
+C|2409332|RN|Santa Maria
+C|2409407|RN|Pau dos Ferros
+C|2409506|RN|Pedra Grande
+C|2409605|RN|Pedra Preta
+C|2409704|RN|Pedro Avelino
+C|2409803|RN|Pedro Velho
+C|2409902|RN|Pendências
+C|2410009|RN|Pilões
+C|2410108|RN|Poço Branco
+C|2410207|RN|Portalegre
+C|2410256|RN|Porto do Mangue
+C|2410306|RN|Serra Caiada
+C|2410405|RN|Pureza
+C|2410504|RN|Rafael Fernandes
+C|2410603|RN|Rafael Godeiro
+C|2410702|RN|Riacho da Cruz
+C|2410801|RN|Riacho de Santana
+C|2410900|RN|Riachuelo
+C|2411007|RN|Rodolfo Fernandes
+C|2411056|RN|Tibau
+C|2411106|RN|Ruy Barbosa
+C|2411205|RN|Santa Cruz
+C|2411403|RN|Santana do Matos
+C|2411429|RN|Santana do Seridó
+C|2411502|RN|Santo Antônio
+C|2411601|RN|São Bento do Norte
+C|2411700|RN|São Bento do Trairí
+C|2411809|RN|São Fernando
+C|2411908|RN|São Francisco do Oeste
+C|2412005|RN|São Gonçalo do Amarante
+C|2412104|RN|São João do Sabugi
+C|2412203|RN|São José de Mipibu
+C|2412302|RN|São José do Campestre
+C|2412401|RN|São José do Seridó
+C|2412500|RN|São Miguel
+C|2412559|RN|São Miguel do Gostoso
+C|2412609|RN|São Paulo do Potengi
+C|2412708|RN|São Pedro
+C|2412807|RN|São Rafael
+C|2412906|RN|São Tomé
+C|2413003|RN|São Vicente
+C|2413102|RN|Senador Elói de Souza
+C|2413201|RN|Senador Georgino Avelino
+C|2413300|RN|Serra de São Bento
+C|2413359|RN|Serra do Mel
+C|2413409|RN|Serra Negra do Norte
+C|2413508|RN|Serrinha
+C|2413557|RN|Serrinha dos Pintos
+C|2413607|RN|Severiano Melo
+C|2413706|RN|Sítio Novo
+C|2413805|RN|Taboleiro Grande
+C|2413904|RN|Taipu
+C|2414001|RN|Tangará
+C|2414100|RN|Tenente Ananias
+C|2414159|RN|Tenente Laurentino Cruz
+C|2414209|RN|Tibau do Sul
+C|2414308|RN|Timbaúba dos Batistas
+C|2414407|RN|Touros
+C|2414456|RN|Triunfo Potiguar
+C|2414506|RN|Umarizal
+C|2414605|RN|Upanema
+C|2414704|RN|Várzea
+C|2414753|RN|Venha-Ver
+C|2414803|RN|Vera Cruz
+C|2414902|RN|Viçosa
+C|2415008|RN|Vila Flor
+C|2500106|PB|Água Branca
+C|2500205|PB|Aguiar
+C|2500304|PB|Alagoa Grande
+C|2500403|PB|Alagoa Nova
+C|2500502|PB|Alagoinha
+C|2500536|PB|Alcantil
+C|2500577|PB|Algodão de Jandaíra
+C|2500601|PB|Alhandra
+C|2500700|PB|São João do Rio do Peixe
+C|2500734|PB|Amparo
+C|2500775|PB|Aparecida
+C|2500809|PB|Araçagi
+C|2500908|PB|Arara
+C|2501005|PB|Araruna
+C|2501104|PB|Areia
+C|2501153|PB|Areia de Baraúnas
+C|2501203|PB|Areial
+C|2501302|PB|Aroeiras
+C|2501351|PB|Assunção
+C|2501401|PB|Baía da Traição
+C|2501500|PB|Bananeiras
+C|2501534|PB|Baraúna
+C|2501575|PB|Barra de Santana
+C|2501609|PB|Barra de Santa Rosa
+C|2501708|PB|Barra de São Miguel
+C|2501807|PB|Bayeux
+C|2501906|PB|Belém
+C|2502003|PB|Belém do Brejo do Cruz
+C|2502052|PB|Bernardino Batista
+C|2502102|PB|Boa Ventura
+C|2502151|PB|Boa Vista
+C|2502201|PB|Bom Jesus
+C|2502300|PB|Bom Sucesso
+C|2502409|PB|Bonito de Santa Fé
+C|2502508|PB|Boqueirão
+C|2502607|PB|Igaracy
+C|2502706|PB|Borborema
+C|2502805|PB|Brejo do Cruz
+C|2502904|PB|Brejo dos Santos
+C|2503001|PB|Caaporã
+C|2503100|PB|Cabaceiras
+C|2503209|PB|Cabedelo
+C|2503308|PB|Cachoeira dos Índios
+C|2503407|PB|Cacimba de Areia
+C|2503506|PB|Cacimba de Dentro
+C|2503555|PB|Cacimbas
+C|2503605|PB|Caiçara
+C|2503704|PB|Cajazeiras
+C|2503753|PB|Cajazeirinhas
+C|2503803|PB|Caldas Brandão
+C|2503902|PB|Camalaú
+C|2504009|PB|Campina Grande
+C|2504033|PB|Capim
+C|2504074|PB|Caraúbas
+C|2504108|PB|Carrapateira
+C|2504157|PB|Casserengue
+C|2504207|PB|Catingueira
+C|2504306|PB|Catolé do Rocha
+C|2504355|PB|Caturité
+C|2504405|PB|Conceição
+C|2504504|PB|Condado
+C|2504603|PB|Conde
+C|2504702|PB|Congo
+C|2504801|PB|Coremas
+C|2504850|PB|Coxixola
+C|2504900|PB|Cruz do Espírito Santo
+C|2505006|PB|Cubati
+C|2505105|PB|Cuité
+C|2505204|PB|Cuitegi
+C|2505238|PB|Cuité de Mamanguape
+C|2505279|PB|Curral de Cima
+C|2505303|PB|Curral Velho
+C|2505352|PB|Damião
+C|2505402|PB|Desterro
+C|2505501|PB|Vista Serrana
+C|2505600|PB|Diamante
+C|2505709|PB|Dona Inês
+C|2505808|PB|Duas Estradas
+C|2505907|PB|Emas
+C|2506004|PB|Esperança
+C|2506103|PB|Fagundes
+C|2506202|PB|Frei Martinho
+C|2506251|PB|Gado Bravo
+C|2506301|PB|Guarabira
+C|2506400|PB|Gurinhém
+C|2506509|PB|Gurjão
+C|2506608|PB|Ibiara
+C|2506707|PB|Imaculada
+C|2506806|PB|Ingá
+C|2506905|PB|Itabaiana
+C|2507002|PB|Itaporanga
+C|2507101|PB|Itapororoca
+C|2507200|PB|Itatuba
+C|2507309|PB|Jacaraú
+C|2507408|PB|Jericó
+C|2507507|PB|João Pessoa
+C|2507606|PB|Juarez Távora
+C|2507705|PB|Juazeirinho
+C|2507804|PB|Junco do Seridó
+C|2507903|PB|Juripiranga
+C|2508000|PB|Juru
+C|2508109|PB|Lagoa
+C|2508208|PB|Lagoa de Dentro
+C|2508307|PB|Lagoa Seca
+C|2508406|PB|Lastro
+C|2508505|PB|Livramento
+C|2508554|PB|Logradouro
+C|2508604|PB|Lucena
+C|2508703|PB|Mãe d'Água
+C|2508802|PB|Malta
+C|2508901|PB|Mamanguape
+C|2509008|PB|Manaíra
+C|2509057|PB|Marcação
+C|2509107|PB|Mari
+C|2509156|PB|Marizópolis
+C|2509206|PB|Massaranduba
+C|2509305|PB|Mataraca
+C|2509339|PB|Matinhas
+C|2509370|PB|Mato Grosso
+C|2509396|PB|Maturéia
+C|2509404|PB|Mogeiro
+C|2509503|PB|Montadas
+C|2509602|PB|Monte Horebe
+C|2509701|PB|Monteiro
+C|2509800|PB|Mulungu
+C|2509909|PB|Natuba
+C|2510006|PB|Nazarezinho
+C|2510105|PB|Nova Floresta
+C|2510204|PB|Nova Olinda
+C|2510303|PB|Nova Palmeira
+C|2510402|PB|Olho d'Água
+C|2510501|PB|Olivedos
+C|2510600|PB|Ouro Velho
+C|2510659|PB|Parari
+C|2510709|PB|Passagem
+C|2510808|PB|Patos
+C|2510907|PB|Paulista
+C|2511004|PB|Pedra Branca
+C|2511103|PB|Pedra Lavrada
+C|2511202|PB|Pedras de Fogo
+C|2511301|PB|Piancó
+C|2511400|PB|Picuí
+C|2511509|PB|Pilar
+C|2511608|PB|Pilões
+C|2511707|PB|Pilõezinhos
+C|2511806|PB|Pirpirituba
+C|2511905|PB|Pitimbu
+C|2512002|PB|Pocinhos
+C|2512036|PB|Poço Dantas
+C|2512077|PB|Poço de José de Moura
+C|2512101|PB|Pombal
+C|2512200|PB|Prata
+C|2512309|PB|Princesa Isabel
+C|2512408|PB|Puxinanã
+C|2512507|PB|Queimadas
+C|2512606|PB|Quixaba
+C|2512705|PB|Remígio
+C|2512721|PB|Pedro Régis
+C|2512747|PB|Riachão
+C|2512754|PB|Riachão do Bacamarte
+C|2512762|PB|Riachão do Poço
+C|2512788|PB|Riacho de Santo Antônio
+C|2512804|PB|Riacho dos Cavalos
+C|2512903|PB|Rio Tinto
+C|2513000|PB|Salgadinho
+C|2513109|PB|Salgado de São Félix
+C|2513158|PB|Santa Cecília
+C|2513208|PB|Santa Cruz
+C|2513307|PB|Santa Helena
+C|2513356|PB|Santa Inês
+C|2513406|PB|Santa Luzia
+C|2513505|PB|Santana de Mangueira
+C|2513604|PB|Santana dos Garrotes
+C|2513653|PB|Joca Claudino
+C|2513703|PB|Santa Rita
+C|2513802|PB|Santa Teresinha
+C|2513851|PB|Santo André
+C|2513901|PB|São Bento
+C|2513927|PB|São Bentinho
+C|2513943|PB|São Domingos do Cariri
+C|2513968|PB|São Domingos
+C|2513984|PB|São Francisco
+C|2514008|PB|São João do Cariri
+C|2514107|PB|São João do Tigre
+C|2514206|PB|São José da Lagoa Tapada
+C|2514305|PB|São José de Caiana
+C|2514404|PB|São José de Espinharas
+C|2514453|PB|São José dos Ramos
+C|2514503|PB|São José de Piranhas
+C|2514552|PB|São José de Princesa
+C|2514602|PB|São José do Bonfim
+C|2514651|PB|São José do Brejo do Cruz
+C|2514701|PB|São José do Sabugi
+C|2514800|PB|São José dos Cordeiros
+C|2514909|PB|São Mamede
+C|2515005|PB|São Miguel de Taipu
+C|2515104|PB|São Sebastião de Lagoa de Roça
+C|2515203|PB|São Sebastião do Umbuzeiro
+C|2515302|PB|Sapé
+C|2515401|PB|São Vicente do Seridó
+C|2515500|PB|Serra Branca
+C|2515609|PB|Serra da Raiz
+C|2515708|PB|Serra Grande
+C|2515807|PB|Serra Redonda
+C|2515906|PB|Serraria
+C|2515930|PB|Sertãozinho
+C|2515971|PB|Sobrado
+C|2516003|PB|Solânea
+C|2516102|PB|Soledade
+C|2516151|PB|Sossêgo
+C|2516201|PB|Sousa
+C|2516300|PB|Sumé
+C|2516409|PB|Tacima
+C|2516508|PB|Taperoá
+C|2516607|PB|Tavares
+C|2516706|PB|Teixeira
+C|2516755|PB|Tenório
+C|2516805|PB|Triunfo
+C|2516904|PB|Uiraúna
+C|2517001|PB|Umbuzeiro
+C|2517100|PB|Várzea
+C|2517209|PB|Vieirópolis
+C|2517407|PB|Zabelê
+C|2600054|PE|Abreu e Lima
+C|2600104|PE|Afogados da Ingazeira
+C|2600203|PE|Afrânio
+C|2600302|PE|Agrestina
+C|2600401|PE|Água Preta
+C|2600500|PE|Águas Belas
+C|2600609|PE|Alagoinha
+C|2600708|PE|Aliança
+C|2600807|PE|Altinho
+C|2600906|PE|Amaraji
+C|2601003|PE|Angelim
+C|2601052|PE|Araçoiaba
+C|2601102|PE|Araripina
+C|2601201|PE|Arcoverde
+C|2601300|PE|Barra de Guabiraba
+C|2601409|PE|Barreiros
+C|2601508|PE|Belém de Maria
+C|2601607|PE|Belém do São Francisco
+C|2601706|PE|Belo Jardim
+C|2601805|PE|Betânia
+C|2601904|PE|Bezerros
+C|2602001|PE|Bodocó
+C|2602100|PE|Bom Conselho
+C|2602209|PE|Bom Jardim
+C|2602308|PE|Bonito
+C|2602407|PE|Brejão
+C|2602506|PE|Brejinho
+C|2602605|PE|Brejo da Madre de Deus
+C|2602704|PE|Buenos Aires
+C|2602803|PE|Buíque
+C|2602902|PE|Cabo de Santo Agostinho
+C|2603009|PE|Cabrobó
+C|2603108|PE|Cachoeirinha
+C|2603207|PE|Caetés
+C|2603306|PE|Calçado
+C|2603405|PE|Calumbi
+C|2603454|PE|Camaragibe
+C|2603504|PE|Camocim de São Félix
+C|2603603|PE|Camutanga
+C|2603702|PE|Canhotinho
+C|2603801|PE|Capoeiras
+C|2603900|PE|Carnaíba
+C|2603926|PE|Carnaubeira da Penha
+C|2604007|PE|Carpina
+C|2604106|PE|Caruaru
+C|2604155|PE|Casinhas
+C|2604205|PE|Catende
+C|2604304|PE|Cedro
+C|2604403|PE|Chã de Alegria
+C|2604502|PE|Chã Grande
+C|2604601|PE|Condado
+C|2604700|PE|Correntes
+C|2604809|PE|Cortês
+C|2604908|PE|Cumaru
+C|2605004|PE|Cupira
+C|2605103|PE|Custódia
+C|2605152|PE|Dormentes
+C|2605202|PE|Escada
+C|2605301|PE|Exu
+C|2605400|PE|Feira Nova
+C|2605459|PE|Fernando de Noronha
+C|2605509|PE|Ferreiros
+C|2605608|PE|Flores
+C|2605707|PE|Floresta
+C|2605806|PE|Frei Miguelinho
+C|2605905|PE|Gameleira
+C|2606002|PE|Garanhuns
+C|2606101|PE|Glória do Goitá
+C|2606200|PE|Goiana
+C|2606309|PE|Granito
+C|2606408|PE|Gravatá
+C|2606507|PE|Iati
+C|2606606|PE|Ibimirim
+C|2606705|PE|Ibirajuba
+C|2606804|PE|Igarassu
+C|2606903|PE|Iguaracy
+C|2607000|PE|Inajá
+C|2607109|PE|Ingazeira
+C|2607208|PE|Ipojuca
+C|2607307|PE|Ipubi
+C|2607406|PE|Itacuruba
+C|2607505|PE|Itaíba
+C|2607604|PE|Ilha de Itamaracá
+C|2607653|PE|Itambé
+C|2607703|PE|Itapetim
+C|2607752|PE|Itapissuma
+C|2607802|PE|Itaquitinga
+C|2607901|PE|Jaboatão dos Guararapes
+C|2607950|PE|Jaqueira
+C|2608008|PE|Jataúba
+C|2608057|PE|Jatobá
+C|2608107|PE|João Alfredo
+C|2608206|PE|Joaquim Nabuco
+C|2608255|PE|Jucati
+C|2608305|PE|Jupi
+C|2608404|PE|Jurema
+C|2608453|PE|Lagoa do Carro
+C|2608503|PE|Lagoa de Itaenga
+C|2608602|PE|Lagoa do Ouro
+C|2608701|PE|Lagoa dos Gatos
+C|2608750|PE|Lagoa Grande
+C|2608800|PE|Lajedo
+C|2608909|PE|Limoeiro
+C|2609006|PE|Macaparana
+C|2609105|PE|Machados
+C|2609154|PE|Manari
+C|2609204|PE|Maraial
+C|2609303|PE|Mirandiba
+C|2609402|PE|Moreno
+C|2609501|PE|Nazaré da Mata
+C|2609600|PE|Olinda
+C|2609709|PE|Orobó
+C|2609808|PE|Orocó
+C|2609907|PE|Ouricuri
+C|2610004|PE|Palmares
+C|2610103|PE|Palmeirina
+C|2610202|PE|Panelas
+C|2610301|PE|Paranatama
+C|2610400|PE|Parnamirim
+C|2610509|PE|Passira
+C|2610608|PE|Paudalho
+C|2610707|PE|Paulista
+C|2610806|PE|Pedra
+C|2610905|PE|Pesqueira
+C|2611002|PE|Petrolândia
+C|2611101|PE|Petrolina
+C|2611200|PE|Poção
+C|2611309|PE|Pombos
+C|2611408|PE|Primavera
+C|2611507|PE|Quipapá
+C|2611533|PE|Quixaba
+C|2611606|PE|Recife
+C|2611705|PE|Riacho das Almas
+C|2611804|PE|Ribeirão
+C|2611903|PE|Rio Formoso
+C|2612000|PE|Sairé
+C|2612109|PE|Salgadinho
+C|2612208|PE|Salgueiro
+C|2612307|PE|Saloá
+C|2612406|PE|Sanharó
+C|2612455|PE|Santa Cruz
+C|2612471|PE|Santa Cruz da Baixa Verde
+C|2612505|PE|Santa Cruz do Capibaribe
+C|2612554|PE|Santa Filomena
+C|2612604|PE|Santa Maria da Boa Vista
+C|2612703|PE|Santa Maria do Cambucá
+C|2612802|PE|Santa Terezinha
+C|2612901|PE|São Benedito do Sul
+C|2613008|PE|São Bento do Una
+C|2613107|PE|São Caitano
+C|2613206|PE|São João
+C|2613305|PE|São Joaquim do Monte
+C|2613404|PE|São José da Coroa Grande
+C|2613503|PE|São José do Belmonte
+C|2613602|PE|São José do Egito
+C|2613701|PE|São Lourenço da Mata
+C|2613800|PE|São Vicente Férrer
+C|2613909|PE|Serra Talhada
+C|2614006|PE|Serrita
+C|2614105|PE|Sertânia
+C|2614204|PE|Sirinhaém
+C|2614303|PE|Moreilândia
+C|2614402|PE|Solidão
+C|2614501|PE|Surubim
+C|2614600|PE|Tabira
+C|2614709|PE|Tacaimbó
+C|2614808|PE|Tacaratu
+C|2614857|PE|Tamandaré
+C|2615003|PE|Taquaritinga do Norte
+C|2615102|PE|Terezinha
+C|2615201|PE|Terra Nova
+C|2615300|PE|Timbaúba
+C|2615409|PE|Toritama
+C|2615508|PE|Tracunhaém
+C|2615607|PE|Trindade
+C|2615706|PE|Triunfo
+C|2615805|PE|Tupanatinga
+C|2615904|PE|Tuparetama
+C|2616001|PE|Venturosa
+C|2616100|PE|Verdejante
+C|2616183|PE|Vertente do Lério
+C|2616209|PE|Vertentes
+C|2616308|PE|Vicência
+C|2616407|PE|Vitória de Santo Antão
+C|2616506|PE|Xexéu
+C|2700102|AL|Água Branca
+C|2700201|AL|Anadia
+C|2700300|AL|Arapiraca
+C|2700409|AL|Atalaia
+C|2700508|AL|Barra de Santo Antônio
+C|2700607|AL|Barra de São Miguel
+C|2700706|AL|Batalha
+C|2700805|AL|Belém
+C|2700904|AL|Belo Monte
+C|2701001|AL|Boca da Mata
+C|2701100|AL|Branquinha
+C|2701209|AL|Cacimbinhas
+C|2701308|AL|Cajueiro
+C|2701357|AL|Campestre
+C|2701407|AL|Campo Alegre
+C|2701506|AL|Campo Grande
+C|2701605|AL|Canapi
+C|2701704|AL|Capela
+C|2701803|AL|Carneiros
+C|2701902|AL|Chã Preta
+C|2702009|AL|Coité do Nóia
+C|2702108|AL|Colônia Leopoldina
+C|2702207|AL|Coqueiro Seco
+C|2702306|AL|Coruripe
+C|2702355|AL|Craíbas
+C|2702405|AL|Delmiro Gouveia
+C|2702504|AL|Dois Riachos
+C|2702553|AL|Estrela de Alagoas
+C|2702603|AL|Feira Grande
+C|2702702|AL|Feliz Deserto
+C|2702801|AL|Flexeiras
+C|2702900|AL|Girau do Ponciano
+C|2703007|AL|Ibateguara
+C|2703106|AL|Igaci
+C|2703205|AL|Igreja Nova
+C|2703304|AL|Inhapi
+C|2703403|AL|Jacaré dos Homens
+C|2703502|AL|Jacuípe
+C|2703601|AL|Japaratinga
+C|2703700|AL|Jaramataia
+C|2703759|AL|Jequiá da Praia
+C|2703809|AL|Joaquim Gomes
+C|2703908|AL|Jundiá
+C|2704005|AL|Junqueiro
+C|2704104|AL|Lagoa da Canoa
+C|2704203|AL|Limoeiro de Anadia
+C|2704302|AL|Maceió
+C|2704401|AL|Major Isidoro
+C|2704500|AL|Maragogi
+C|2704609|AL|Maravilha
+C|2704708|AL|Marechal Deodoro
+C|2704807|AL|Maribondo
+C|2704906|AL|Mar Vermelho
+C|2705002|AL|Mata Grande
+C|2705101|AL|Matriz de Camaragibe
+C|2705200|AL|Messias
+C|2705309|AL|Minador do Negrão
+C|2705408|AL|Monteirópolis
+C|2705507|AL|Murici
+C|2705606|AL|Novo Lino
+C|2705705|AL|Olho d'Água das Flores
+C|2705804|AL|Olho d'Água do Casado
+C|2705903|AL|Olho d'Água Grande
+C|2706000|AL|Olivença
+C|2706109|AL|Ouro Branco
+C|2706208|AL|Palestina
+C|2706307|AL|Palmeira dos Índios
+C|2706406|AL|Pão de Açúcar
+C|2706422|AL|Pariconha
+C|2706448|AL|Paripueira
+C|2706505|AL|Passo de Camaragibe
+C|2706604|AL|Paulo Jacinto
+C|2706703|AL|Penedo
+C|2706802|AL|Piaçabuçu
+C|2706901|AL|Pilar
+C|2707008|AL|Pindoba
+C|2707107|AL|Piranhas
+C|2707206|AL|Poço das Trincheiras
+C|2707305|AL|Porto Calvo
+C|2707404|AL|Porto de Pedras
+C|2707503|AL|Porto Real do Colégio
+C|2707602|AL|Quebrangulo
+C|2707701|AL|Rio Largo
+C|2707800|AL|Roteiro
+C|2707909|AL|Santa Luzia do Norte
+C|2708006|AL|Santana do Ipanema
+C|2708105|AL|Santana do Mundaú
+C|2708204|AL|São Brás
+C|2708303|AL|São José da Laje
+C|2708402|AL|São José da Tapera
+C|2708501|AL|São Luís do Quitunde
+C|2708600|AL|São Miguel dos Campos
+C|2708709|AL|São Miguel dos Milagres
+C|2708808|AL|São Sebastião
+C|2708907|AL|Satuba
+C|2708956|AL|Senador Rui Palmeira
+C|2709004|AL|Tanque d'Arca
+C|2709103|AL|Taquarana
+C|2709152|AL|Teotônio Vilela
+C|2709202|AL|Traipu
+C|2709301|AL|União dos Palmares
+C|2709400|AL|Viçosa
+C|2800100|SE|Amparo do São Francisco
+C|2800209|SE|Aquidabã
+C|2800308|SE|Aracaju
+C|2800407|SE|Arauá
+C|2800506|SE|Areia Branca
+C|2800605|SE|Barra dos Coqueiros
+C|2800670|SE|Boquim
+C|2800704|SE|Brejo Grande
+C|2801009|SE|Campo do Brito
+C|2801108|SE|Canhoba
+C|2801207|SE|Canindé de São Francisco
+C|2801306|SE|Capela
+C|2801405|SE|Carira
+C|2801504|SE|Carmópolis
+C|2801603|SE|Cedro de São João
+C|2801702|SE|Cristinápolis
+C|2801900|SE|Cumbe
+C|2802007|SE|Divina Pastora
+C|2802106|SE|Estância
+C|2802205|SE|Feira Nova
+C|2802304|SE|Frei Paulo
+C|2802403|SE|Gararu
+C|2802502|SE|General Maynard
+C|2802601|SE|Graccho Cardoso
+C|2802700|SE|Ilha das Flores
+C|2802809|SE|Indiaroba
+C|2802908|SE|Itabaiana
+C|2803005|SE|Itabaianinha
+C|2803104|SE|Itabi
+C|2803203|SE|Itaporanga d'Ajuda
+C|2803302|SE|Japaratuba
+C|2803401|SE|Japoatã
+C|2803500|SE|Lagarto
+C|2803609|SE|Laranjeiras
+C|2803708|SE|Macambira
+C|2803807|SE|Malhada dos Bois
+C|2803906|SE|Malhador
+C|2804003|SE|Maruim
+C|2804102|SE|Moita Bonita
+C|2804201|SE|Monte Alegre de Sergipe
+C|2804300|SE|Muribeca
+C|2804409|SE|Neópolis
+C|2804458|SE|Nossa Senhora Aparecida
+C|2804508|SE|Nossa Senhora da Glória
+C|2804607|SE|Nossa Senhora das Dores
+C|2804706|SE|Nossa Senhora de Lourdes
+C|2804805|SE|Nossa Senhora do Socorro
+C|2804904|SE|Pacatuba
+C|2805000|SE|Pedra Mole
+C|2805109|SE|Pedrinhas
+C|2805208|SE|Pinhão
+C|2805307|SE|Pirambu
+C|2805406|SE|Poço Redondo
+C|2805505|SE|Poço Verde
+C|2805604|SE|Porto da Folha
+C|2805703|SE|Propriá
+C|2805802|SE|Riachão do Dantas
+C|2805901|SE|Riachuelo
+C|2806008|SE|Ribeirópolis
+C|2806107|SE|Rosário do Catete
+C|2806206|SE|Salgado
+C|2806305|SE|Santa Luzia do Itanhy
+C|2806404|SE|Santana do São Francisco
+C|2806503|SE|Santa Rosa de Lima
+C|2806602|SE|Santo Amaro das Brotas
+C|2806701|SE|São Cristóvão
+C|2806800|SE|São Domingos
+C|2806909|SE|São Francisco
+C|2807006|SE|São Miguel do Aleixo
+C|2807105|SE|Simão Dias
+C|2807204|SE|Siriri
+C|2807303|SE|Telha
+C|2807402|SE|Tobias Barreto
+C|2807501|SE|Tomar do Geru
+C|2807600|SE|Umbaúba
+C|2900108|BA|Abaíra
+C|2900207|BA|Abaré
+C|2900306|BA|Acajutiba
+C|2900355|BA|Adustina
+C|2900405|BA|Água Fria
+C|2900504|BA|Érico Cardoso
+C|2900603|BA|Aiquara
+C|2900702|BA|Alagoinhas
+C|2900801|BA|Alcobaça
+C|2900900|BA|Almadina
+C|2901007|BA|Amargosa
+C|2901106|BA|Amélia Rodrigues
+C|2901155|BA|América Dourada
+C|2901205|BA|Anagé
+C|2901304|BA|Andaraí
+C|2901353|BA|Andorinha
+C|2901403|BA|Angical
+C|2901502|BA|Anguera
+C|2901601|BA|Antas
+C|2901700|BA|Antônio Cardoso
+C|2901809|BA|Antônio Gonçalves
+C|2901908|BA|Aporá
+C|2901957|BA|Apuarema
+C|2902005|BA|Aracatu
+C|2902054|BA|Araçás
+C|2902104|BA|Araci
+C|2902203|BA|Aramari
+C|2902252|BA|Arataca
+C|2902302|BA|Aratuípe
+C|2902401|BA|Aurelino Leal
+C|2902500|BA|Baianópolis
+C|2902609|BA|Baixa Grande
+C|2902658|BA|Banzaê
+C|2902708|BA|Barra
+C|2902807|BA|Barra da Estiva
+C|2902906|BA|Barra do Choça
+C|2903003|BA|Barra do Mendes
+C|2903102|BA|Barra do Rocha
+C|2903201|BA|Barreiras
+C|2903235|BA|Barro Alto
+C|2903276|BA|Barrocas
+C|2903300|BA|Barro Preto
+C|2903409|BA|Belmonte
+C|2903508|BA|Belo Campo
+C|2903607|BA|Biritinga
+C|2903706|BA|Boa Nova
+C|2903805|BA|Boa Vista do Tupim
+C|2903904|BA|Bom Jesus da Lapa
+C|2903953|BA|Bom Jesus da Serra
+C|2904001|BA|Boninal
+C|2904050|BA|Bonito
+C|2904100|BA|Boquira
+C|2904209|BA|Botuporã
+C|2904308|BA|Brejões
+C|2904407|BA|Brejolândia
+C|2904506|BA|Brotas de Macaúbas
+C|2904605|BA|Brumado
+C|2904704|BA|Buerarema
+C|2904753|BA|Buritirama
+C|2904803|BA|Caatiba
+C|2904852|BA|Cabaceiras do Paraguaçu
+C|2904902|BA|Cachoeira
+C|2905008|BA|Caculé
+C|2905107|BA|Caém
+C|2905156|BA|Caetanos
+C|2905206|BA|Caetité
+C|2905305|BA|Cafarnaum
+C|2905404|BA|Cairu
+C|2905503|BA|Caldeirão Grande
+C|2905602|BA|Camacan
+C|2905701|BA|Camaçari
+C|2905800|BA|Camamu
+C|2905909|BA|Campo Alegre de Lourdes
+C|2906006|BA|Campo Formoso
+C|2906105|BA|Canápolis
+C|2906204|BA|Canarana
+C|2906303|BA|Canavieiras
+C|2906402|BA|Candeal
+C|2906501|BA|Candeias
+C|2906600|BA|Candiba
+C|2906709|BA|Cândido Sales
+C|2906808|BA|Cansanção
+C|2906824|BA|Canudos
+C|2906857|BA|Capela do Alto Alegre
+C|2906873|BA|Capim Grosso
+C|2906899|BA|Caraíbas
+C|2906907|BA|Caravelas
+C|2907004|BA|Cardeal da Silva
+C|2907103|BA|Carinhanha
+C|2907202|BA|Casa Nova
+C|2907301|BA|Castro Alves
+C|2907400|BA|Catolândia
+C|2907509|BA|Catu
+C|2907558|BA|Caturama
+C|2907608|BA|Central
+C|2907707|BA|Chorrochó
+C|2907806|BA|Cícero Dantas
+C|2907905|BA|Cipó
+C|2908002|BA|Coaraci
+C|2908101|BA|Cocos
+C|2908200|BA|Conceição da Feira
+C|2908309|BA|Conceição do Almeida
+C|2908408|BA|Conceição do Coité
+C|2908507|BA|Conceição do Jacuípe
+C|2908606|BA|Conde
+C|2908705|BA|Condeúba
+C|2908804|BA|Contendas do Sincorá
+C|2908903|BA|Coração de Maria
+C|2909000|BA|Cordeiros
+C|2909109|BA|Coribe
+C|2909208|BA|Coronel João Sá
+C|2909307|BA|Correntina
+C|2909406|BA|Cotegipe
+C|2909505|BA|Cravolândia
+C|2909604|BA|Crisópolis
+C|2909703|BA|Cristópolis
+C|2909802|BA|Cruz das Almas
+C|2909901|BA|Curaçá
+C|2910008|BA|Dário Meira
+C|2910057|BA|Dias d'Ávila
+C|2910107|BA|Dom Basílio
+C|2910206|BA|Dom Macedo Costa
+C|2910305|BA|Elísio Medrado
+C|2910404|BA|Encruzilhada
+C|2910503|BA|Entre Rios
+C|2910602|BA|Esplanada
+C|2910701|BA|Euclides da Cunha
+C|2910727|BA|Eunápolis
+C|2910750|BA|Fátima
+C|2910776|BA|Feira da Mata
+C|2910800|BA|Feira de Santana
+C|2910859|BA|Filadélfia
+C|2910909|BA|Firmino Alves
+C|2911006|BA|Floresta Azul
+C|2911105|BA|Formosa do Rio Preto
+C|2911204|BA|Gandu
+C|2911253|BA|Gavião
+C|2911303|BA|Gentio do Ouro
+C|2911402|BA|Glória
+C|2911501|BA|Gongogi
+C|2911600|BA|Governador Mangabeira
+C|2911659|BA|Guajeru
+C|2911709|BA|Guanambi
+C|2911808|BA|Guaratinga
+C|2911857|BA|Heliópolis
+C|2911907|BA|Iaçu
+C|2912004|BA|Ibiassucê
+C|2912103|BA|Ibicaraí
+C|2912202|BA|Ibicoara
+C|2912301|BA|Ibicuí
+C|2912400|BA|Ibipeba
+C|2912509|BA|Ibipitanga
+C|2912608|BA|Ibiquera
+C|2912707|BA|Ibirapitanga
+C|2912806|BA|Ibirapuã
+C|2912905|BA|Ibirataia
+C|2913002|BA|Ibitiara
+C|2913101|BA|Ibititá
+C|2913200|BA|Ibotirama
+C|2913309|BA|Ichu
+C|2913408|BA|Igaporã
+C|2913457|BA|Igrapiúna
+C|2913507|BA|Iguaí
+C|2913606|BA|Ilhéus
+C|2913705|BA|Inhambupe
+C|2913804|BA|Ipecaetá
+C|2913903|BA|Ipiaú
+C|2914000|BA|Ipirá
+C|2914109|BA|Ipupiara
+C|2914208|BA|Irajuba
+C|2914307|BA|Iramaia
+C|2914406|BA|Iraquara
+C|2914505|BA|Irará
+C|2914604|BA|Irecê
+C|2914653|BA|Itabela
+C|2914703|BA|Itaberaba
+C|2914802|BA|Itabuna
+C|2914901|BA|Itacaré
+C|2915007|BA|Itaeté
+C|2915106|BA|Itagi
+C|2915205|BA|Itagibá
+C|2915304|BA|Itagimirim
+C|2915353|BA|Itaguaçu da Bahia
+C|2915403|BA|Itaju do Colônia
+C|2915502|BA|Itajuípe
+C|2915601|BA|Itamaraju
+C|2915700|BA|Itamari
+C|2915809|BA|Itambé
+C|2915908|BA|Itanagra
+C|2916005|BA|Itanhém
+C|2916104|BA|Itaparica
+C|2916203|BA|Itapé
+C|2916302|BA|Itapebi
+C|2916401|BA|Itapetinga
+C|2916500|BA|Itapicuru
+C|2916609|BA|Itapitanga
+C|2916708|BA|Itaquara
+C|2916807|BA|Itarantim
+C|2916856|BA|Itatim
+C|2916906|BA|Itiruçu
+C|2917003|BA|Itiúba
+C|2917102|BA|Itororó
+C|2917201|BA|Ituaçu
+C|2917300|BA|Ituberá
+C|2917334|BA|Iuiu
+C|2917359|BA|Jaborandi
+C|2917409|BA|Jacaraci
+C|2917508|BA|Jacobina
+C|2917607|BA|Jaguaquara
+C|2917706|BA|Jaguarari
+C|2917805|BA|Jaguaripe
+C|2917904|BA|Jandaíra
+C|2918001|BA|Jequié
+C|2918100|BA|Jeremoabo
+C|2918209|BA|Jiquiriçá
+C|2918308|BA|Jitaúna
+C|2918357|BA|João Dourado
+C|2918407|BA|Juazeiro
+C|2918456|BA|Jucuruçu
+C|2918506|BA|Jussara
+C|2918555|BA|Jussari
+C|2918605|BA|Jussiape
+C|2918704|BA|Lafaiete Coutinho
+C|2918753|BA|Lagoa Real
+C|2918803|BA|Laje
+C|2918902|BA|Lajedão
+C|2919009|BA|Lajedinho
+C|2919058|BA|Lajedo do Tabocal
+C|2919108|BA|Lamarão
+C|2919157|BA|Lapão
+C|2919207|BA|Lauro de Freitas
+C|2919306|BA|Lençóis
+C|2919405|BA|Licínio de Almeida
+C|2919504|BA|Livramento de Nossa Senhora
+C|2919553|BA|Luís Eduardo Magalhães
+C|2919603|BA|Macajuba
+C|2919702|BA|Macarani
+C|2919801|BA|Macaúbas
+C|2919900|BA|Macururé
+C|2919926|BA|Madre de Deus
+C|2919959|BA|Maetinga
+C|2920007|BA|Maiquinique
+C|2920106|BA|Mairi
+C|2920205|BA|Malhada
+C|2920304|BA|Malhada de Pedras
+C|2920403|BA|Manoel Vitorino
+C|2920452|BA|Mansidão
+C|2920502|BA|Maracás
+C|2920601|BA|Maragogipe
+C|2920700|BA|Maraú
+C|2920809|BA|Marcionílio Souza
+C|2920908|BA|Mascote
+C|2921005|BA|Mata de São João
+C|2921054|BA|Matina
+C|2921104|BA|Medeiros Neto
+C|2921203|BA|Miguel Calmon
+C|2921302|BA|Milagres
+C|2921401|BA|Mirangaba
+C|2921450|BA|Mirante
+C|2921500|BA|Monte Santo
+C|2921609|BA|Morpará
+C|2921708|BA|Morro do Chapéu
+C|2921807|BA|Mortugaba
+C|2921906|BA|Mucugê
+C|2922003|BA|Mucuri
+C|2922052|BA|Mulungu do Morro
+C|2922102|BA|Mundo Novo
+C|2922201|BA|Muniz Ferreira
+C|2922250|BA|Muquém do São Francisco
+C|2922300|BA|Muritiba
+C|2922409|BA|Mutuípe
+C|2922508|BA|Nazaré
+C|2922607|BA|Nilo Peçanha
+C|2922656|BA|Nordestina
+C|2922706|BA|Nova Canaã
+C|2922730|BA|Nova Fátima
+C|2922755|BA|Nova Ibiá
+C|2922805|BA|Nova Itarana
+C|2922854|BA|Nova Redenção
+C|2922904|BA|Nova Soure
+C|2923001|BA|Nova Viçosa
+C|2923035|BA|Novo Horizonte
+C|2923050|BA|Novo Triunfo
+C|2923100|BA|Olindina
+C|2923209|BA|Oliveira dos Brejinhos
+C|2923308|BA|Ouriçangas
+C|2923357|BA|Ourolândia
+C|2923407|BA|Palmas de Monte Alto
+C|2923506|BA|Palmeiras
+C|2923605|BA|Paramirim
+C|2923704|BA|Paratinga
+C|2923803|BA|Paripiranga
+C|2923902|BA|Pau Brasil
+C|2924009|BA|Paulo Afonso
+C|2924058|BA|Pé de Serra
+C|2924108|BA|Pedrão
+C|2924207|BA|Pedro Alexandre
+C|2924306|BA|Piatã
+C|2924405|BA|Pilão Arcado
+C|2924504|BA|Pindaí
+C|2924603|BA|Pindobaçu
+C|2924652|BA|Pintadas
+C|2924678|BA|Piraí do Norte
+C|2924702|BA|Piripá
+C|2924801|BA|Piritiba
+C|2924900|BA|Planaltino
+C|2925006|BA|Planalto
+C|2925105|BA|Poções
+C|2925204|BA|Pojuca
+C|2925253|BA|Ponto Novo
+C|2925303|BA|Porto Seguro
+C|2925402|BA|Potiraguá
+C|2925501|BA|Prado
+C|2925600|BA|Presidente Dutra
+C|2925709|BA|Presidente Jânio Quadros
+C|2925758|BA|Presidente Tancredo Neves
+C|2925808|BA|Queimadas
+C|2925907|BA|Quijingue
+C|2925931|BA|Quixabeira
+C|2925956|BA|Rafael Jambeiro
+C|2926004|BA|Remanso
+C|2926103|BA|Retirolândia
+C|2926202|BA|Riachão das Neves
+C|2926301|BA|Riachão do Jacuípe
+C|2926400|BA|Riacho de Santana
+C|2926509|BA|Ribeira do Amparo
+C|2926608|BA|Ribeira do Pombal
+C|2926657|BA|Ribeirão do Largo
+C|2926707|BA|Rio de Contas
+C|2926806|BA|Rio do Antônio
+C|2926905|BA|Rio do Pires
+C|2927002|BA|Rio Real
+C|2927101|BA|Rodelas
+C|2927200|BA|Ruy Barbosa
+C|2927309|BA|Salinas da Margarida
+C|2927408|BA|Salvador
+C|2927507|BA|Santa Bárbara
+C|2927606|BA|Santa Brígida
+C|2927705|BA|Santa Cruz Cabrália
+C|2927804|BA|Santa Cruz da Vitória
+C|2927903|BA|Santa Inês
+C|2928000|BA|Santaluz
+C|2928059|BA|Santa Luzia
+C|2928109|BA|Santa Maria da Vitória
+C|2928208|BA|Santana
+C|2928307|BA|Santanópolis
+C|2928406|BA|Santa Rita de Cássia
+C|2928505|BA|Santa Terezinha
+C|2928604|BA|Santo Amaro
+C|2928703|BA|Santo Antônio de Jesus
+C|2928802|BA|Santo Estêvão
+C|2928901|BA|São Desidério
+C|2928950|BA|São Domingos
+C|2929008|BA|São Félix
+C|2929057|BA|São Félix do Coribe
+C|2929107|BA|São Felipe
+C|2929206|BA|São Francisco do Conde
+C|2929255|BA|São Gabriel
+C|2929305|BA|São Gonçalo dos Campos
+C|2929354|BA|São José da Vitória
+C|2929370|BA|São José do Jacuípe
+C|2929404|BA|São Miguel das Matas
+C|2929503|BA|São Sebastião do Passé
+C|2929602|BA|Sapeaçu
+C|2929701|BA|Sátiro Dias
+C|2929750|BA|Saubara
+C|2929800|BA|Saúde
+C|2929909|BA|Seabra
+C|2930006|BA|Sebastião Laranjeiras
+C|2930105|BA|Senhor do Bonfim
+C|2930154|BA|Serra do Ramalho
+C|2930204|BA|Sento Sé
+C|2930303|BA|Serra Dourada
+C|2930402|BA|Serra Preta
+C|2930501|BA|Serrinha
+C|2930600|BA|Serrolândia
+C|2930709|BA|Simões Filho
+C|2930758|BA|Sítio do Mato
+C|2930766|BA|Sítio do Quinto
+C|2930774|BA|Sobradinho
+C|2930808|BA|Souto Soares
+C|2930907|BA|Tabocas do Brejo Velho
+C|2931004|BA|Tanhaçu
+C|2931053|BA|Tanque Novo
+C|2931103|BA|Tanquinho
+C|2931202|BA|Taperoá
+C|2931301|BA|Tapiramutá
+C|2931350|BA|Teixeira de Freitas
+C|2931400|BA|Teodoro Sampaio
+C|2931509|BA|Teofilândia
+C|2931608|BA|Teolândia
+C|2931707|BA|Terra Nova
+C|2931806|BA|Tremedal
+C|2931905|BA|Tucano
+C|2932002|BA|Uauá
+C|2932101|BA|Ubaíra
+C|2932200|BA|Ubaitaba
+C|2932309|BA|Ubatã
+C|2932408|BA|Uibaí
+C|2932457|BA|Umburanas
+C|2932507|BA|Una
+C|2932606|BA|Urandi
+C|2932705|BA|Uruçuca
+C|2932804|BA|Utinga
+C|2932903|BA|Valença
+C|2933000|BA|Valente
+C|2933059|BA|Várzea da Roça
+C|2933109|BA|Várzea do Poço
+C|2933158|BA|Várzea Nova
+C|2933174|BA|Varzedo
+C|2933208|BA|Vera Cruz
+C|2933257|BA|Vereda
+C|2933307|BA|Vitória da Conquista
+C|2933406|BA|Wagner
+C|2933455|BA|Wanderley
+C|2933505|BA|Wenceslau Guimarães
+C|2933604|BA|Xique-Xique
+C|3100104|MG|Abadia dos Dourados
+C|3100203|MG|Abaeté
+C|3100302|MG|Abre Campo
+C|3100401|MG|Acaiaca
+C|3100500|MG|Açucena
+C|3100609|MG|Água Boa
+C|3100708|MG|Água Comprida
+C|3100807|MG|Aguanil
+C|3100906|MG|Águas Formosas
+C|3101003|MG|Águas Vermelhas
+C|3101102|MG|Aimorés
+C|3101201|MG|Aiuruoca
+C|3101300|MG|Alagoa
+C|3101409|MG|Albertina
+C|3101508|MG|Além Paraíba
+C|3101607|MG|Alfenas
+C|3101631|MG|Alfredo Vasconcelos
+C|3101706|MG|Almenara
+C|3101805|MG|Alpercata
+C|3101904|MG|Alpinópolis
+C|3102001|MG|Alterosa
+C|3102050|MG|Alto Caparaó
+C|3102100|MG|Alto Rio Doce
+C|3102209|MG|Alvarenga
+C|3102308|MG|Alvinópolis
+C|3102407|MG|Alvorada de Minas
+C|3102506|MG|Amparo do Serra
+C|3102605|MG|Andradas
+C|3102704|MG|Cachoeira de Pajeú
+C|3102803|MG|Andrelândia
+C|3102852|MG|Angelândia
+C|3102902|MG|Antônio Carlos
+C|3103009|MG|Antônio Dias
+C|3103108|MG|Antônio Prado de Minas
+C|3103207|MG|Araçaí
+C|3103306|MG|Aracitaba
+C|3103405|MG|Araçuaí
+C|3103504|MG|Araguari
+C|3103603|MG|Arantina
+C|3103702|MG|Araponga
+C|3103751|MG|Araporã
+C|3103801|MG|Arapuá
+C|3103900|MG|Araújos
+C|3104007|MG|Araxá
+C|3104106|MG|Arceburgo
+C|3104205|MG|Arcos
+C|3104304|MG|Areado
+C|3104403|MG|Argirita
+C|3104452|MG|Aricanduva
+C|3104502|MG|Arinos
+C|3104601|MG|Astolfo Dutra
+C|3104700|MG|Ataléia
+C|3104809|MG|Augusto de Lima
+C|3104908|MG|Baependi
+C|3105004|MG|Baldim
+C|3105103|MG|Bambuí
+C|3105202|MG|Bandeira
+C|3105301|MG|Bandeira do Sul
+C|3105400|MG|Barão de Cocais
+C|3105509|MG|Barão do Monte Alto
+C|3105608|MG|Barbacena
+C|3105707|MG|Barra Longa
+C|3105905|MG|Barroso
+C|3106002|MG|Bela Vista de Minas
+C|3106101|MG|Belmiro Braga
+C|3106200|MG|Belo Horizonte
+C|3106309|MG|Belo Oriente
+C|3106408|MG|Belo Vale
+C|3106507|MG|Berilo
+C|3106606|MG|Bertópolis
+C|3106655|MG|Berizal
+C|3106705|MG|Betim
+C|3106804|MG|Bias Fortes
+C|3106903|MG|Bicas
+C|3107000|MG|Biquinhas
+C|3107109|MG|Boa Esperança
+C|3107208|MG|Bocaina de Minas
+C|3107307|MG|Bocaiúva
+C|3107406|MG|Bom Despacho
+C|3107505|MG|Bom Jardim de Minas
+C|3107604|MG|Bom Jesus da Penha
+C|3107703|MG|Bom Jesus do Amparo
+C|3107802|MG|Bom Jesus do Galho
+C|3107901|MG|Bom Repouso
+C|3108008|MG|Bom Sucesso
+C|3108107|MG|Bonfim
+C|3108206|MG|Bonfinópolis de Minas
+C|3108255|MG|Bonito de Minas
+C|3108305|MG|Borda da Mata
+C|3108404|MG|Botelhos
+C|3108503|MG|Botumirim
+C|3108552|MG|Brasilândia de Minas
+C|3108602|MG|Brasília de Minas
+C|3108701|MG|Brás Pires
+C|3108800|MG|Braúnas
+C|3108909|MG|Brazópolis
+C|3109006|MG|Brumadinho
+C|3109105|MG|Bueno Brandão
+C|3109204|MG|Buenópolis
+C|3109253|MG|Bugre
+C|3109303|MG|Buritis
+C|3109402|MG|Buritizeiro
+C|3109451|MG|Cabeceira Grande
+C|3109501|MG|Cabo Verde
+C|3109600|MG|Cachoeira da Prata
+C|3109709|MG|Cachoeira de Minas
+C|3109808|MG|Cachoeira Dourada
+C|3109907|MG|Caetanópolis
+C|3110004|MG|Caeté
+C|3110103|MG|Caiana
+C|3110202|MG|Cajuri
+C|3110301|MG|Caldas
+C|3110400|MG|Camacho
+C|3110509|MG|Camanducaia
+C|3110608|MG|Cambuí
+C|3110707|MG|Cambuquira
+C|3110806|MG|Campanário
+C|3110905|MG|Campanha
+C|3111002|MG|Campestre
+C|3111101|MG|Campina Verde
+C|3111150|MG|Campo Azul
+C|3111200|MG|Campo Belo
+C|3111309|MG|Campo do Meio
+C|3111408|MG|Campo Florido
+C|3111507|MG|Campos Altos
+C|3111606|MG|Campos Gerais
+C|3111705|MG|Canaã
+C|3111804|MG|Canápolis
+C|3111903|MG|Cana Verde
+C|3112000|MG|Candeias
+C|3112059|MG|Cantagalo
+C|3112109|MG|Caparaó
+C|3112208|MG|Capela Nova
+C|3112307|MG|Capelinha
+C|3112406|MG|Capetinga
+C|3112505|MG|Capim Branco
+C|3112604|MG|Capinópolis
+C|3112653|MG|Capitão Andrade
+C|3112703|MG|Capitão Enéas
+C|3112802|MG|Capitólio
+C|3112901|MG|Caputira
+C|3113008|MG|Caraí
+C|3113107|MG|Caranaíba
+C|3113206|MG|Carandaí
+C|3113305|MG|Carangola
+C|3113404|MG|Caratinga
+C|3113503|MG|Carbonita
+C|3113602|MG|Careaçu
+C|3113701|MG|Carlos Chagas
+C|3113800|MG|Carmésia
+C|3113909|MG|Carmo da Cachoeira
+C|3114006|MG|Carmo da Mata
+C|3114105|MG|Carmo de Minas
+C|3114204|MG|Carmo do Cajuru
+C|3114303|MG|Carmo do Paranaíba
+C|3114402|MG|Carmo do Rio Claro
+C|3114501|MG|Carmópolis de Minas
+C|3114550|MG|Carneirinho
+C|3114600|MG|Carrancas
+C|3114709|MG|Carvalhópolis
+C|3114808|MG|Carvalhos
+C|3114907|MG|Casa Grande
+C|3115003|MG|Cascalho Rico
+C|3115102|MG|Cássia
+C|3115201|MG|Conceição da Barra de Minas
+C|3115300|MG|Cataguases
+C|3115359|MG|Catas Altas
+C|3115409|MG|Catas Altas da Noruega
+C|3115458|MG|Catuji
+C|3115474|MG|Catuti
+C|3115508|MG|Caxambu
+C|3115607|MG|Cedro do Abaeté
+C|3115706|MG|Central de Minas
+C|3115805|MG|Centralina
+C|3115904|MG|Chácara
+C|3116001|MG|Chalé
+C|3116100|MG|Chapada do Norte
+C|3116159|MG|Chapada Gaúcha
+C|3116209|MG|Chiador
+C|3116308|MG|Cipotânea
+C|3116407|MG|Claraval
+C|3116506|MG|Claro dos Poções
+C|3116605|MG|Cláudio
+C|3116704|MG|Coimbra
+C|3116803|MG|Coluna
+C|3116902|MG|Comendador Gomes
+C|3117009|MG|Comercinho
+C|3117108|MG|Conceição da Aparecida
+C|3117207|MG|Conceição das Pedras
+C|3117306|MG|Conceição das Alagoas
+C|3117405|MG|Conceição de Ipanema
+C|3117504|MG|Conceição do Mato Dentro
+C|3117603|MG|Conceição do Pará
+C|3117702|MG|Conceição do Rio Verde
+C|3117801|MG|Conceição dos Ouros
+C|3117836|MG|Cônego Marinho
+C|3117876|MG|Confins
+C|3117900|MG|Congonhal
+C|3118007|MG|Congonhas
+C|3118106|MG|Congonhas do Norte
+C|3118205|MG|Conquista
+C|3118304|MG|Conselheiro Lafaiete
+C|3118403|MG|Conselheiro Pena
+C|3118502|MG|Consolação
+C|3118601|MG|Contagem
+C|3118700|MG|Coqueiral
+C|3118809|MG|Coração de Jesus
+C|3118908|MG|Cordisburgo
+C|3119005|MG|Cordislândia
+C|3119104|MG|Corinto
+C|3119203|MG|Coroaci
+C|3119302|MG|Coromandel
+C|3119401|MG|Coronel Fabriciano
+C|3119500|MG|Coronel Murta
+C|3119609|MG|Coronel Pacheco
+C|3119708|MG|Coronel Xavier Chaves
+C|3119807|MG|Córrego Danta
+C|3119906|MG|Córrego do Bom Jesus
+C|3119955|MG|Córrego Fundo
+C|3120003|MG|Córrego Novo
+C|3120102|MG|Couto de Magalhães de Minas
+C|3120151|MG|Crisólita
+C|3120201|MG|Cristais
+C|3120300|MG|Cristália
+C|3120409|MG|Cristiano Otoni
+C|3120508|MG|Cristina
+C|3120607|MG|Crucilândia
+C|3120706|MG|Cruzeiro da Fortaleza
+C|3120805|MG|Cruzília
+C|3120839|MG|Cuparaque
+C|3120870|MG|Curral de Dentro
+C|3120904|MG|Curvelo
+C|3121001|MG|Datas
+C|3121100|MG|Delfim Moreira
+C|3121209|MG|Delfinópolis
+C|3121258|MG|Delta
+C|3121308|MG|Descoberto
+C|3121407|MG|Desterro de Entre Rios
+C|3121506|MG|Desterro do Melo
+C|3121605|MG|Diamantina
+C|3121704|MG|Diogo de Vasconcelos
+C|3121803|MG|Dionísio
+C|3121902|MG|Divinésia
+C|3122009|MG|Divino
+C|3122108|MG|Divino das Laranjeiras
+C|3122207|MG|Divinolândia de Minas
+C|3122306|MG|Divinópolis
+C|3122355|MG|Divisa Alegre
+C|3122405|MG|Divisa Nova
+C|3122454|MG|Divisópolis
+C|3122470|MG|Dom Bosco
+C|3122504|MG|Dom Cavati
+C|3122603|MG|Dom Joaquim
+C|3122702|MG|Dom Silvério
+C|3122801|MG|Dom Viçoso
+C|3122900|MG|Dona Euzébia
+C|3123007|MG|Dores de Campos
+C|3123106|MG|Dores de Guanhães
+C|3123205|MG|Dores do Indaiá
+C|3123304|MG|Dores do Turvo
+C|3123403|MG|Doresópolis
+C|3123502|MG|Douradoquara
+C|3123528|MG|Durandé
+C|3123601|MG|Elói Mendes
+C|3123700|MG|Engenheiro Caldas
+C|3123809|MG|Engenheiro Navarro
+C|3123858|MG|Entre Folhas
+C|3123908|MG|Entre Rios de Minas
+C|3124005|MG|Ervália
+C|3124104|MG|Esmeraldas
+C|3124203|MG|Espera Feliz
+C|3124302|MG|Espinosa
+C|3124401|MG|Espírito Santo do Dourado
+C|3124500|MG|Estiva
+C|3124609|MG|Estrela Dalva
+C|3124708|MG|Estrela do Indaiá
+C|3124807|MG|Estrela do Sul
+C|3124906|MG|Eugenópolis
+C|3125002|MG|Ewbank da Câmara
+C|3125101|MG|Extrema
+C|3125200|MG|Fama
+C|3125309|MG|Faria Lemos
+C|3125408|MG|Felício dos Santos
+C|3125507|MG|São Gonçalo do Rio Preto
+C|3125606|MG|Felisburgo
+C|3125705|MG|Felixlândia
+C|3125804|MG|Fernandes Tourinho
+C|3125903|MG|Ferros
+C|3125952|MG|Fervedouro
+C|3126000|MG|Florestal
+C|3126109|MG|Formiga
+C|3126208|MG|Formoso
+C|3126307|MG|Fortaleza de Minas
+C|3126406|MG|Fortuna de Minas
+C|3126505|MG|Francisco Badaró
+C|3126604|MG|Francisco Dumont
+C|3126703|MG|Francisco Sá
+C|3126752|MG|Franciscópolis
+C|3126802|MG|Frei Gaspar
+C|3126901|MG|Frei Inocêncio
+C|3126950|MG|Frei Lagonegro
+C|3127008|MG|Fronteira
+C|3127057|MG|Fronteira dos Vales
+C|3127073|MG|Fruta de Leite
+C|3127107|MG|Frutal
+C|3127206|MG|Funilândia
+C|3127305|MG|Galiléia
+C|3127339|MG|Gameleiras
+C|3127354|MG|Glaucilândia
+C|3127370|MG|Goiabeira
+C|3127388|MG|Goianá
+C|3127404|MG|Gonçalves
+C|3127503|MG|Gonzaga
+C|3127602|MG|Gouveia
+C|3127701|MG|Governador Valadares
+C|3127800|MG|Grão Mogol
+C|3127909|MG|Grupiara
+C|3128006|MG|Guanhães
+C|3128105|MG|Guapé
+C|3128204|MG|Guaraciaba
+C|3128253|MG|Guaraciama
+C|3128303|MG|Guaranésia
+C|3128402|MG|Guarani
+C|3128501|MG|Guarará
+C|3128600|MG|Guarda-Mor
+C|3128709|MG|Guaxupé
+C|3128808|MG|Guidoval
+C|3128907|MG|Guimarânia
+C|3129004|MG|Guiricema
+C|3129103|MG|Gurinhatã
+C|3129202|MG|Heliodora
+C|3129301|MG|Iapu
+C|3129400|MG|Ibertioga
+C|3129509|MG|Ibiá
+C|3129608|MG|Ibiaí
+C|3129657|MG|Ibiracatu
+C|3129707|MG|Ibiraci
+C|3129806|MG|Ibirité
+C|3129905|MG|Ibitiúra de Minas
+C|3130002|MG|Ibituruna
+C|3130051|MG|Icaraí de Minas
+C|3130101|MG|Igarapé
+C|3130200|MG|Igaratinga
+C|3130309|MG|Iguatama
+C|3130408|MG|Ijaci
+C|3130507|MG|Ilicínea
+C|3130556|MG|Imbé de Minas
+C|3130606|MG|Inconfidentes
+C|3130655|MG|Indaiabira
+C|3130705|MG|Indianópolis
+C|3130804|MG|Ingaí
+C|3130903|MG|Inhapim
+C|3131000|MG|Inhaúma
+C|3131109|MG|Inimutaba
+C|3131158|MG|Ipaba
+C|3131208|MG|Ipanema
+C|3131307|MG|Ipatinga
+C|3131406|MG|Ipiaçu
+C|3131505|MG|Ipuiúna
+C|3131604|MG|Iraí de Minas
+C|3131703|MG|Itabira
+C|3131802|MG|Itabirinha
+C|3131901|MG|Itabirito
+C|3132008|MG|Itacambira
+C|3132107|MG|Itacarambi
+C|3132206|MG|Itaguara
+C|3132305|MG|Itaipé
+C|3132404|MG|Itajubá
+C|3132503|MG|Itamarandiba
+C|3132602|MG|Itamarati de Minas
+C|3132701|MG|Itambacuri
+C|3132800|MG|Itambé do Mato Dentro
+C|3132909|MG|Itamogi
+C|3133006|MG|Itamonte
+C|3133105|MG|Itanhandu
+C|3133204|MG|Itanhomi
+C|3133303|MG|Itaobim
+C|3133402|MG|Itapagipe
+C|3133501|MG|Itapecerica
+C|3133600|MG|Itapeva
+C|3133709|MG|Itatiaiuçu
+C|3133758|MG|Itaú de Minas
+C|3133808|MG|Itaúna
+C|3133907|MG|Itaverava
+C|3134004|MG|Itinga
+C|3134103|MG|Itueta
+C|3134202|MG|Ituiutaba
+C|3134301|MG|Itumirim
+C|3134400|MG|Iturama
+C|3134509|MG|Itutinga
+C|3134608|MG|Jaboticatubas
+C|3134707|MG|Jacinto
+C|3134806|MG|Jacuí
+C|3134905|MG|Jacutinga
+C|3135001|MG|Jaguaraçu
+C|3135050|MG|Jaíba
+C|3135076|MG|Jampruca
+C|3135100|MG|Janaúba
+C|3135209|MG|Januária
+C|3135308|MG|Japaraíba
+C|3135357|MG|Japonvar
+C|3135407|MG|Jeceaba
+C|3135456|MG|Jenipapo de Minas
+C|3135506|MG|Jequeri
+C|3135605|MG|Jequitaí
+C|3135704|MG|Jequitibá
+C|3135803|MG|Jequitinhonha
+C|3135902|MG|Jesuânia
+C|3136009|MG|Joaíma
+C|3136108|MG|Joanésia
+C|3136207|MG|João Monlevade
+C|3136306|MG|João Pinheiro
+C|3136405|MG|Joaquim Felício
+C|3136504|MG|Jordânia
+C|3136520|MG|José Gonçalves de Minas
+C|3136553|MG|José Raydan
+C|3136579|MG|Josenópolis
+C|3136603|MG|Nova União
+C|3136652|MG|Juatuba
+C|3136702|MG|Juiz de Fora
+C|3136801|MG|Juramento
+C|3136900|MG|Juruaia
+C|3136959|MG|Juvenília
+C|3137007|MG|Ladainha
+C|3137106|MG|Lagamar
+C|3137205|MG|Lagoa da Prata
+C|3137304|MG|Lagoa dos Patos
+C|3137403|MG|Lagoa Dourada
+C|3137502|MG|Lagoa Formosa
+C|3137536|MG|Lagoa Grande
+C|3137601|MG|Lagoa Santa
+C|3137700|MG|Lajinha
+C|3137809|MG|Lambari
+C|3137908|MG|Lamim
+C|3138005|MG|Laranjal
+C|3138104|MG|Lassance
+C|3138203|MG|Lavras
+C|3138302|MG|Leandro Ferreira
+C|3138351|MG|Leme do Prado
+C|3138401|MG|Leopoldina
+C|3138500|MG|Liberdade
+C|3138609|MG|Lima Duarte
+C|3138625|MG|Limeira do Oeste
+C|3138658|MG|Lontra
+C|3138674|MG|Luisburgo
+C|3138682|MG|Luislândia
+C|3138708|MG|Luminárias
+C|3138807|MG|Luz
+C|3138906|MG|Machacalis
+C|3139003|MG|Machado
+C|3139102|MG|Madre de Deus de Minas
+C|3139201|MG|Malacacheta
+C|3139250|MG|Mamonas
+C|3139300|MG|Manga
+C|3139409|MG|Manhuaçu
+C|3139508|MG|Manhumirim
+C|3139607|MG|Mantena
+C|3139706|MG|Maravilhas
+C|3139805|MG|Mar de Espanha
+C|3139904|MG|Maria da Fé
+C|3140001|MG|Mariana
+C|3140100|MG|Marilac
+C|3140159|MG|Mário Campos
+C|3140209|MG|Maripá de Minas
+C|3140308|MG|Marliéria
+C|3140407|MG|Marmelópolis
+C|3140506|MG|Martinho Campos
+C|3140530|MG|Martins Soares
+C|3140555|MG|Mata Verde
+C|3140605|MG|Materlândia
+C|3140704|MG|Mateus Leme
+C|3140803|MG|Matias Barbosa
+C|3140852|MG|Matias Cardoso
+C|3140902|MG|Matipó
+C|3141009|MG|Mato Verde
+C|3141108|MG|Matozinhos
+C|3141207|MG|Matutina
+C|3141306|MG|Medeiros
+C|3141405|MG|Medina
+C|3141504|MG|Mendes Pimentel
+C|3141603|MG|Mercês
+C|3141702|MG|Mesquita
+C|3141801|MG|Minas Novas
+C|3141900|MG|Minduri
+C|3142007|MG|Mirabela
+C|3142106|MG|Miradouro
+C|3142205|MG|Miraí
+C|3142254|MG|Miravânia
+C|3142304|MG|Moeda
+C|3142403|MG|Moema
+C|3142502|MG|Monjolos
+C|3142601|MG|Monsenhor Paulo
+C|3142700|MG|Montalvânia
+C|3142809|MG|Monte Alegre de Minas
+C|3142908|MG|Monte Azul
+C|3143005|MG|Monte Belo
+C|3143104|MG|Monte Carmelo
+C|3143153|MG|Monte Formoso
+C|3143203|MG|Monte Santo de Minas
+C|3143302|MG|Montes Claros
+C|3143401|MG|Monte Sião
+C|3143450|MG|Montezuma
+C|3143500|MG|Morada Nova de Minas
+C|3143609|MG|Morro da Garça
+C|3143708|MG|Morro do Pilar
+C|3143807|MG|Munhoz
+C|3143906|MG|Muriaé
+C|3144003|MG|Mutum
+C|3144102|MG|Muzambinho
+C|3144201|MG|Nacip Raydan
+C|3144300|MG|Nanuque
+C|3144359|MG|Naque
+C|3144375|MG|Natalândia
+C|3144409|MG|Natércia
+C|3144508|MG|Nazareno
+C|3144607|MG|Nepomuceno
+C|3144656|MG|Ninheira
+C|3144672|MG|Nova Belém
+C|3144706|MG|Nova Era
+C|3144805|MG|Nova Lima
+C|3144904|MG|Nova Módica
+C|3145000|MG|Nova Ponte
+C|3145059|MG|Nova Porteirinha
+C|3145109|MG|Nova Resende
+C|3145208|MG|Nova Serrana
+C|3145307|MG|Novo Cruzeiro
+C|3145356|MG|Novo Oriente de Minas
+C|3145372|MG|Novorizonte
+C|3145406|MG|Olaria
+C|3145455|MG|Olhos-d'Água
+C|3145505|MG|Olímpio Noronha
+C|3145604|MG|Oliveira
+C|3145703|MG|Oliveira Fortes
+C|3145802|MG|Onça de Pitangui
+C|3145851|MG|Oratórios
+C|3145877|MG|Orizânia
+C|3145901|MG|Ouro Branco
+C|3146008|MG|Ouro Fino
+C|3146107|MG|Ouro Preto
+C|3146206|MG|Ouro Verde de Minas
+C|3146255|MG|Padre Carvalho
+C|3146305|MG|Padre Paraíso
+C|3146404|MG|Paineiras
+C|3146503|MG|Pains
+C|3146552|MG|Pai Pedro
+C|3146602|MG|Paiva
+C|3146701|MG|Palma
+C|3146750|MG|Palmópolis
+C|3146909|MG|Papagaios
+C|3147006|MG|Paracatu
+C|3147105|MG|Pará de Minas
+C|3147204|MG|Paraguaçu
+C|3147303|MG|Paraisópolis
+C|3147402|MG|Paraopeba
+C|3147501|MG|Passabém
+C|3147600|MG|Passa Quatro
+C|3147709|MG|Passa Tempo
+C|3147808|MG|Passa Vinte
+C|3147907|MG|Passos
+C|3147956|MG|Patis
+C|3148004|MG|Patos de Minas
+C|3148103|MG|Patrocínio
+C|3148202|MG|Patrocínio do Muriaé
+C|3148301|MG|Paula Cândido
+C|3148400|MG|Paulistas
+C|3148509|MG|Pavão
+C|3148608|MG|Peçanha
+C|3148707|MG|Pedra Azul
+C|3148756|MG|Pedra Bonita
+C|3148806|MG|Pedra do Anta
+C|3148905|MG|Pedra do Indaiá
+C|3149002|MG|Pedra Dourada
+C|3149101|MG|Pedralva
+C|3149150|MG|Pedras de Maria da Cruz
+C|3149200|MG|Pedrinópolis
+C|3149309|MG|Pedro Leopoldo
+C|3149408|MG|Pedro Teixeira
+C|3149507|MG|Pequeri
+C|3149606|MG|Pequi
+C|3149705|MG|Perdigão
+C|3149804|MG|Perdizes
+C|3149903|MG|Perdões
+C|3149952|MG|Periquito
+C|3150000|MG|Pescador
+C|3150109|MG|Piau
+C|3150158|MG|Piedade de Caratinga
+C|3150208|MG|Piedade de Ponte Nova
+C|3150307|MG|Piedade do Rio Grande
+C|3150406|MG|Piedade dos Gerais
+C|3150505|MG|Pimenta
+C|3150539|MG|Pingo-d'Água
+C|3150570|MG|Pintópolis
+C|3150604|MG|Piracema
+C|3150703|MG|Pirajuba
+C|3150802|MG|Piranga
+C|3150901|MG|Piranguçu
+C|3151008|MG|Piranguinho
+C|3151107|MG|Pirapetinga
+C|3151206|MG|Pirapora
+C|3151305|MG|Piraúba
+C|3151404|MG|Pitangui
+C|3151503|MG|Piumhi
+C|3151602|MG|Planura
+C|3151701|MG|Poço Fundo
+C|3151800|MG|Poços de Caldas
+C|3151909|MG|Pocrane
+C|3152006|MG|Pompéu
+C|3152105|MG|Ponte Nova
+C|3152131|MG|Ponto Chique
+C|3152170|MG|Ponto dos Volantes
+C|3152204|MG|Porteirinha
+C|3152303|MG|Porto Firme
+C|3152402|MG|Poté
+C|3152501|MG|Pouso Alegre
+C|3152600|MG|Pouso Alto
+C|3152709|MG|Prados
+C|3152808|MG|Prata
+C|3152907|MG|Pratápolis
+C|3153004|MG|Pratinha
+C|3153103|MG|Presidente Bernardes
+C|3153202|MG|Presidente Juscelino
+C|3153301|MG|Presidente Kubitschek
+C|3153400|MG|Presidente Olegário
+C|3153509|MG|Alto Jequitibá
+C|3153608|MG|Prudente de Morais
+C|3153707|MG|Quartel Geral
+C|3153806|MG|Queluzito
+C|3153905|MG|Raposos
+C|3154002|MG|Raul Soares
+C|3154101|MG|Recreio
+C|3154150|MG|Reduto
+C|3154200|MG|Resende Costa
+C|3154309|MG|Resplendor
+C|3154408|MG|Ressaquinha
+C|3154457|MG|Riachinho
+C|3154507|MG|Riacho dos Machados
+C|3154606|MG|Ribeirão das Neves
+C|3154705|MG|Ribeirão Vermelho
+C|3154804|MG|Rio Acima
+C|3154903|MG|Rio Casca
+C|3155009|MG|Rio Doce
+C|3155108|MG|Rio do Prado
+C|3155207|MG|Rio Espera
+C|3155306|MG|Rio Manso
+C|3155405|MG|Rio Novo
+C|3155504|MG|Rio Paranaíba
+C|3155603|MG|Rio Pardo de Minas
+C|3155702|MG|Rio Piracicaba
+C|3155801|MG|Rio Pomba
+C|3155900|MG|Rio Preto
+C|3156007|MG|Rio Vermelho
+C|3156106|MG|Ritápolis
+C|3156205|MG|Rochedo de Minas
+C|3156304|MG|Rodeiro
+C|3156403|MG|Romaria
+C|3156452|MG|Rosário da Limeira
+C|3156502|MG|Rubelita
+C|3156601|MG|Rubim
+C|3156700|MG|Sabará
+C|3156809|MG|Sabinópolis
+C|3156908|MG|Sacramento
+C|3157005|MG|Salinas
+C|3157104|MG|Salto da Divisa
+C|3157203|MG|Santa Bárbara
+C|3157252|MG|Santa Bárbara do Leste
+C|3157278|MG|Santa Bárbara do Monte Verde
+C|3157302|MG|Santa Bárbara do Tugúrio
+C|3157336|MG|Santa Cruz de Minas
+C|3157377|MG|Santa Cruz de Salinas
+C|3157401|MG|Santa Cruz do Escalvado
+C|3157500|MG|Santa Efigênia de Minas
+C|3157609|MG|Santa Fé de Minas
+C|3157658|MG|Santa Helena de Minas
+C|3157708|MG|Santa Juliana
+C|3157807|MG|Santa Luzia
+C|3157906|MG|Santa Margarida
+C|3158003|MG|Santa Maria de Itabira
+C|3158102|MG|Santa Maria do Salto
+C|3158201|MG|Santa Maria do Suaçuí
+C|3158300|MG|Santana da Vargem
+C|3158409|MG|Santana de Cataguases
+C|3158508|MG|Santana de Pirapama
+C|3158607|MG|Santana do Deserto
+C|3158706|MG|Santana do Garambéu
+C|3158805|MG|Santana do Jacaré
+C|3158904|MG|Santana do Manhuaçu
+C|3158953|MG|Santana do Paraíso
+C|3159001|MG|Santana do Riacho
+C|3159100|MG|Santana dos Montes
+C|3159209|MG|Santa Rita de Caldas
+C|3159308|MG|Santa Rita de Jacutinga
+C|3159357|MG|Santa Rita de Minas
+C|3159407|MG|Santa Rita de Ibitipoca
+C|3159506|MG|Santa Rita do Itueto
+C|3159605|MG|Santa Rita do Sapucaí
+C|3159704|MG|Santa Rosa da Serra
+C|3159803|MG|Santa Vitória
+C|3159902|MG|Santo Antônio do Amparo
+C|3160009|MG|Santo Antônio do Aventureiro
+C|3160108|MG|Santo Antônio do Grama
+C|3160207|MG|Santo Antônio do Itambé
+C|3160306|MG|Santo Antônio do Jacinto
+C|3160405|MG|Santo Antônio do Monte
+C|3160454|MG|Santo Antônio do Retiro
+C|3160504|MG|Santo Antônio do Rio Abaixo
+C|3160603|MG|Santo Hipólito
+C|3160702|MG|Santos Dumont
+C|3160801|MG|São Bento Abade
+C|3160900|MG|São Brás do Suaçuí
+C|3160959|MG|São Domingos das Dores
+C|3161007|MG|São Domingos do Prata
+C|3161056|MG|São Félix de Minas
+C|3161106|MG|São Francisco
+C|3161205|MG|São Francisco de Paula
+C|3161304|MG|São Francisco de Sales
+C|3161403|MG|São Francisco do Glória
+C|3161502|MG|São Geraldo
+C|3161601|MG|São Geraldo da Piedade
+C|3161650|MG|São Geraldo do Baixio
+C|3161700|MG|São Gonçalo do Abaeté
+C|3161809|MG|São Gonçalo do Pará
+C|3161908|MG|São Gonçalo do Rio Abaixo
+C|3162005|MG|São Gonçalo do Sapucaí
+C|3162104|MG|São Gotardo
+C|3162203|MG|São João Batista do Glória
+C|3162252|MG|São João da Lagoa
+C|3162302|MG|São João da Mata
+C|3162401|MG|São João da Ponte
+C|3162450|MG|São João das Missões
+C|3162500|MG|São João del Rei
+C|3162559|MG|São João do Manhuaçu
+C|3162575|MG|São João do Manteninha
+C|3162609|MG|São João do Oriente
+C|3162658|MG|São João do Pacuí
+C|3162708|MG|São João do Paraíso
+C|3162807|MG|São João Evangelista
+C|3162906|MG|São João Nepomuceno
+C|3162922|MG|São Joaquim de Bicas
+C|3162948|MG|São José da Barra
+C|3162955|MG|São José da Lapa
+C|3163003|MG|São José da Safira
+C|3163102|MG|São José da Varginha
+C|3163201|MG|São José do Alegre
+C|3163300|MG|São José do Divino
+C|3163409|MG|São José do Goiabal
+C|3163508|MG|São José do Jacuri
+C|3163607|MG|São José do Mantimento
+C|3163706|MG|São Lourenço
+C|3163805|MG|São Miguel do Anta
+C|3163904|MG|São Pedro da União
+C|3164001|MG|São Pedro dos Ferros
+C|3164100|MG|São Pedro do Suaçuí
+C|3164209|MG|São Romão
+C|3164308|MG|São Roque de Minas
+C|3164407|MG|São Sebastião da Bela Vista
+C|3164431|MG|São Sebastião da Vargem Alegre
+C|3164472|MG|São Sebastião do Anta
+C|3164506|MG|São Sebastião do Maranhão
+C|3164605|MG|São Sebastião do Oeste
+C|3164704|MG|São Sebastião do Paraíso
+C|3164803|MG|São Sebastião do Rio Preto
+C|3164902|MG|São Sebastião do Rio Verde
+C|3165008|MG|São Tiago
+C|3165107|MG|São Tomás de Aquino
+C|3165206|MG|São Tomé das Letras
+C|3165305|MG|São Vicente de Minas
+C|3165404|MG|Sapucaí-Mirim
+C|3165503|MG|Sardoá
+C|3165537|MG|Sarzedo
+C|3165552|MG|Setubinha
+C|3165560|MG|Sem-Peixe
+C|3165578|MG|Senador Amaral
+C|3165602|MG|Senador Cortes
+C|3165701|MG|Senador Firmino
+C|3165800|MG|Senador José Bento
+C|3165909|MG|Senador Modestino Gonçalves
+C|3166006|MG|Senhora de Oliveira
+C|3166105|MG|Senhora do Porto
+C|3166204|MG|Senhora dos Remédios
+C|3166303|MG|Sericita
+C|3166402|MG|Seritinga
+C|3166501|MG|Serra Azul de Minas
+C|3166600|MG|Serra da Saudade
+C|3166709|MG|Serra dos Aimorés
+C|3166808|MG|Serra do Salitre
+C|3166907|MG|Serrania
+C|3166956|MG|Serranópolis de Minas
+C|3167004|MG|Serranos
+C|3167103|MG|Serro
+C|3167202|MG|Sete Lagoas
+C|3167301|MG|Silveirânia
+C|3167400|MG|Silvianópolis
+C|3167509|MG|Simão Pereira
+C|3167608|MG|Simonésia
+C|3167707|MG|Sobrália
+C|3167806|MG|Soledade de Minas
+C|3167905|MG|Tabuleiro
+C|3168002|MG|Taiobeiras
+C|3168051|MG|Taparuba
+C|3168101|MG|Tapira
+C|3168200|MG|Tapiraí
+C|3168309|MG|Taquaraçu de Minas
+C|3168408|MG|Tarumirim
+C|3168507|MG|Teixeiras
+C|3168606|MG|Teófilo Otoni
+C|3168705|MG|Timóteo
+C|3168804|MG|Tiradentes
+C|3168903|MG|Tiros
+C|3169000|MG|Tocantins
+C|3169059|MG|Tocos do Moji
+C|3169109|MG|Toledo
+C|3169208|MG|Tombos
+C|3169307|MG|Três Corações
+C|3169356|MG|Três Marias
+C|3169406|MG|Três Pontas
+C|3169505|MG|Tumiritinga
+C|3169604|MG|Tupaciguara
+C|3169703|MG|Turmalina
+C|3169802|MG|Turvolândia
+C|3169901|MG|Ubá
+C|3170008|MG|Ubaí
+C|3170057|MG|Ubaporanga
+C|3170107|MG|Uberaba
+C|3170206|MG|Uberlândia
+C|3170305|MG|Umburatiba
+C|3170404|MG|Unaí
+C|3170438|MG|União de Minas
+C|3170479|MG|Uruana de Minas
+C|3170503|MG|Urucânia
+C|3170529|MG|Urucuia
+C|3170578|MG|Vargem Alegre
+C|3170602|MG|Vargem Bonita
+C|3170651|MG|Vargem Grande do Rio Pardo
+C|3170701|MG|Varginha
+C|3170750|MG|Varjão de Minas
+C|3170800|MG|Várzea da Palma
+C|3170909|MG|Varzelândia
+C|3171006|MG|Vazante
+C|3171030|MG|Verdelândia
+C|3171071|MG|Veredinha
+C|3171105|MG|Veríssimo
+C|3171154|MG|Vermelho Novo
+C|3171204|MG|Vespasiano
+C|3171303|MG|Viçosa
+C|3171402|MG|Vieiras
+C|3171501|MG|Mathias Lobato
+C|3171600|MG|Virgem da Lapa
+C|3171709|MG|Virgínia
+C|3171808|MG|Virginópolis
+C|3171907|MG|Virgolândia
+C|3172004|MG|Visconde do Rio Branco
+C|3172103|MG|Volta Grande
+C|3172202|MG|Wenceslau Braz
+C|3200102|ES|Afonso Cláudio
+C|3200136|ES|Águia Branca
+C|3200169|ES|Água Doce do Norte
+C|3200201|ES|Alegre
+C|3200300|ES|Alfredo Chaves
+C|3200359|ES|Alto Rio Novo
+C|3200409|ES|Anchieta
+C|3200508|ES|Apiacá
+C|3200607|ES|Aracruz
+C|3200706|ES|Atílio Vivácqua
+C|3200805|ES|Baixo Guandu
+C|3200904|ES|Barra de São Francisco
+C|3201001|ES|Boa Esperança
+C|3201100|ES|Bom Jesus do Norte
+C|3201159|ES|Brejetuba
+C|3201209|ES|Cachoeiro de Itapemirim
+C|3201308|ES|Cariacica
+C|3201407|ES|Castelo
+C|3201506|ES|Colatina
+C|3201605|ES|Conceição da Barra
+C|3201704|ES|Conceição do Castelo
+C|3201803|ES|Divino de São Lourenço
+C|3201902|ES|Domingos Martins
+C|3202009|ES|Dores do Rio Preto
+C|3202108|ES|Ecoporanga
+C|3202207|ES|Fundão
+C|3202256|ES|Governador Lindenberg
+C|3202306|ES|Guaçuí
+C|3202405|ES|Guarapari
+C|3202454|ES|Ibatiba
+C|3202504|ES|Ibiraçu
+C|3202553|ES|Ibitirama
+C|3202603|ES|Iconha
+C|3202652|ES|Irupi
+C|3202702|ES|Itaguaçu
+C|3202801|ES|Itapemirim
+C|3202900|ES|Itarana
+C|3203007|ES|Iúna
+C|3203056|ES|Jaguaré
+C|3203106|ES|Jerônimo Monteiro
+C|3203130|ES|João Neiva
+C|3203163|ES|Laranja da Terra
+C|3203205|ES|Linhares
+C|3203304|ES|Mantenópolis
+C|3203320|ES|Marataízes
+C|3203346|ES|Marechal Floriano
+C|3203353|ES|Marilândia
+C|3203403|ES|Mimoso do Sul
+C|3203502|ES|Montanha
+C|3203601|ES|Mucurici
+C|3203700|ES|Muniz Freire
+C|3203809|ES|Muqui
+C|3203908|ES|Nova Venécia
+C|3204005|ES|Pancas
+C|3204054|ES|Pedro Canário
+C|3204104|ES|Pinheiros
+C|3204203|ES|Piúma
+C|3204252|ES|Ponto Belo
+C|3204302|ES|Presidente Kennedy
+C|3204351|ES|Rio Bananal
+C|3204401|ES|Rio Novo do Sul
+C|3204500|ES|Santa Leopoldina
+C|3204559|ES|Santa Maria de Jetibá
+C|3204609|ES|Santa Teresa
+C|3204658|ES|São Domingos do Norte
+C|3204708|ES|São Gabriel da Palha
+C|3204807|ES|São José do Calçado
+C|3204906|ES|São Mateus
+C|3204955|ES|São Roque do Canaã
+C|3205002|ES|Serra
+C|3205010|ES|Sooretama
+C|3205036|ES|Vargem Alta
+C|3205069|ES|Venda Nova do Imigrante
+C|3205101|ES|Viana
+C|3205150|ES|Vila Pavão
+C|3205176|ES|Vila Valério
+C|3205200|ES|Vila Velha
+C|3205309|ES|Vitória
+C|3300100|RJ|Angra dos Reis
+C|3300159|RJ|Aperibé
+C|3300209|RJ|Araruama
+C|3300225|RJ|Areal
+C|3300233|RJ|Armação dos Búzios
+C|3300258|RJ|Arraial do Cabo
+C|3300308|RJ|Barra do Piraí
+C|3300407|RJ|Barra Mansa
+C|3300456|RJ|Belford Roxo
+C|3300506|RJ|Bom Jardim
+C|3300605|RJ|Bom Jesus do Itabapoana
+C|3300704|RJ|Cabo Frio
+C|3300803|RJ|Cachoeiras de Macacu
+C|3300902|RJ|Cambuci
+C|3300936|RJ|Carapebus
+C|3300951|RJ|Comendador Levy Gasparian
+C|3301009|RJ|Campos dos Goytacazes
+C|3301108|RJ|Cantagalo
+C|3301157|RJ|Cardoso Moreira
+C|3301207|RJ|Carmo
+C|3301306|RJ|Casimiro de Abreu
+C|3301405|RJ|Conceição de Macabu
+C|3301504|RJ|Cordeiro
+C|3301603|RJ|Duas Barras
+C|3301702|RJ|Duque de Caxias
+C|3301801|RJ|Engenheiro Paulo de Frontin
+C|3301850|RJ|Guapimirim
+C|3301876|RJ|Iguaba Grande
+C|3301900|RJ|Itaboraí
+C|3302007|RJ|Itaguaí
+C|3302056|RJ|Italva
+C|3302106|RJ|Itaocara
+C|3302205|RJ|Itaperuna
+C|3302254|RJ|Itatiaia
+C|3302270|RJ|Japeri
+C|3302304|RJ|Laje do Muriaé
+C|3302403|RJ|Macaé
+C|3302452|RJ|Macuco
+C|3302502|RJ|Magé
+C|3302601|RJ|Mangaratiba
+C|3302700|RJ|Maricá
+C|3302809|RJ|Mendes
+C|3302858|RJ|Mesquita
+C|3302908|RJ|Miguel Pereira
+C|3303005|RJ|Miracema
+C|3303104|RJ|Natividade
+C|3303203|RJ|Nilópolis
+C|3303302|RJ|Niterói
+C|3303401|RJ|Nova Friburgo
+C|3303500|RJ|Nova Iguaçu
+C|3303609|RJ|Paracambi
+C|3303708|RJ|Paraíba do Sul
+C|3303807|RJ|Paraty
+C|3303856|RJ|Paty do Alferes
+C|3303906|RJ|Petrópolis
+C|3303955|RJ|Pinheiral
+C|3304003|RJ|Piraí
+C|3304102|RJ|Porciúncula
+C|3304110|RJ|Porto Real
+C|3304128|RJ|Quatis
+C|3304144|RJ|Queimados
+C|3304151|RJ|Quissamã
+C|3304201|RJ|Resende
+C|3304300|RJ|Rio Bonito
+C|3304409|RJ|Rio Claro
+C|3304508|RJ|Rio das Flores
+C|3304524|RJ|Rio das Ostras
+C|3304557|RJ|Rio de Janeiro
+C|3304607|RJ|Santa Maria Madalena
+C|3304706|RJ|Santo Antônio de Pádua
+C|3304755|RJ|São Francisco de Itabapoana
+C|3304805|RJ|São Fidélis
+C|3304904|RJ|São Gonçalo
+C|3305000|RJ|São João da Barra
+C|3305109|RJ|São João de Meriti
+C|3305133|RJ|São José de Ubá
+C|3305158|RJ|São José do Vale do Rio Preto
+C|3305208|RJ|São Pedro da Aldeia
+C|3305307|RJ|São Sebastião do Alto
+C|3305406|RJ|Sapucaia
+C|3305505|RJ|Saquarema
+C|3305554|RJ|Seropédica
+C|3305604|RJ|Silva Jardim
+C|3305703|RJ|Sumidouro
+C|3305752|RJ|Tanguá
+C|3305802|RJ|Teresópolis
+C|3305901|RJ|Trajano de Moraes
+C|3306008|RJ|Três Rios
+C|3306107|RJ|Valença
+C|3306156|RJ|Varre-Sai
+C|3306206|RJ|Vassouras
+C|3306305|RJ|Volta Redonda
+C|3500105|SP|Adamantina
+C|3500204|SP|Adolfo
+C|3500303|SP|Aguaí
+C|3500402|SP|Águas da Prata
+C|3500501|SP|Águas de Lindóia
+C|3500550|SP|Águas de Santa Bárbara
+C|3500600|SP|Águas de São Pedro
+C|3500709|SP|Agudos
+C|3500758|SP|Alambari
+C|3500808|SP|Alfredo Marcondes
+C|3500907|SP|Altair
+C|3501004|SP|Altinópolis
+C|3501103|SP|Alto Alegre
+C|3501152|SP|Alumínio
+C|3501202|SP|Álvares Florence
+C|3501301|SP|Álvares Machado
+C|3501400|SP|Álvaro de Carvalho
+C|3501509|SP|Alvinlândia
+C|3501608|SP|Americana
+C|3501707|SP|Américo Brasiliense
+C|3501806|SP|Américo de Campos
+C|3501905|SP|Amparo
+C|3502002|SP|Analândia
+C|3502101|SP|Andradina
+C|3502200|SP|Angatuba
+C|3502309|SP|Anhembi
+C|3502408|SP|Anhumas
+C|3502507|SP|Aparecida
+C|3502606|SP|Aparecida d'Oeste
+C|3502705|SP|Apiaí
+C|3502754|SP|Araçariguama
+C|3502804|SP|Araçatuba
+C|3502903|SP|Araçoiaba da Serra
+C|3503000|SP|Aramina
+C|3503109|SP|Arandu
+C|3503158|SP|Arapeí
+C|3503208|SP|Araraquara
+C|3503307|SP|Araras
+C|3503356|SP|Arco-Íris
+C|3503406|SP|Arealva
+C|3503505|SP|Areias
+C|3503604|SP|Areiópolis
+C|3503703|SP|Ariranha
+C|3503802|SP|Artur Nogueira
+C|3503901|SP|Arujá
+C|3503950|SP|Aspásia
+C|3504008|SP|Assis
+C|3504107|SP|Atibaia
+C|3504206|SP|Auriflama
+C|3504305|SP|Avaí
+C|3504404|SP|Avanhandava
+C|3504503|SP|Avaré
+C|3504602|SP|Bady Bassitt
+C|3504701|SP|Balbinos
+C|3504800|SP|Bálsamo
+C|3504909|SP|Bananal
+C|3505005|SP|Barão de Antonina
+C|3505104|SP|Barbosa
+C|3505203|SP|Bariri
+C|3505302|SP|Barra Bonita
+C|3505351|SP|Barra do Chapéu
+C|3505401|SP|Barra do Turvo
+C|3505500|SP|Barretos
+C|3505609|SP|Barrinha
+C|3505708|SP|Barueri
+C|3505807|SP|Bastos
+C|3505906|SP|Batatais
+C|3506003|SP|Bauru
+C|3506102|SP|Bebedouro
+C|3506201|SP|Bento de Abreu
+C|3506300|SP|Bernardino de Campos
+C|3506359|SP|Bertioga
+C|3506409|SP|Bilac
+C|3506508|SP|Birigui
+C|3506607|SP|Biritiba Mirim
+C|3506706|SP|Boa Esperança do Sul
+C|3506805|SP|Bocaina
+C|3506904|SP|Bofete
+C|3507001|SP|Boituva
+C|3507100|SP|Bom Jesus dos Perdões
+C|3507159|SP|Bom Sucesso de Itararé
+C|3507209|SP|Borá
+C|3507308|SP|Boracéia
+C|3507407|SP|Borborema
+C|3507456|SP|Borebi
+C|3507506|SP|Botucatu
+C|3507605|SP|Bragança Paulista
+C|3507704|SP|Braúna
+C|3507753|SP|Brejo Alegre
+C|3507803|SP|Brodowski
+C|3507902|SP|Brotas
+C|3508009|SP|Buri
+C|3508108|SP|Buritama
+C|3508207|SP|Buritizal
+C|3508306|SP|Cabrália Paulista
+C|3508405|SP|Cabreúva
+C|3508504|SP|Caçapava
+C|3508603|SP|Cachoeira Paulista
+C|3508702|SP|Caconde
+C|3508801|SP|Cafelândia
+C|3508900|SP|Caiabu
+C|3509007|SP|Caieiras
+C|3509106|SP|Caiuá
+C|3509205|SP|Cajamar
+C|3509254|SP|Cajati
+C|3509304|SP|Cajobi
+C|3509403|SP|Cajuru
+C|3509452|SP|Campina do Monte Alegre
+C|3509502|SP|Campinas
+C|3509601|SP|Campo Limpo Paulista
+C|3509700|SP|Campos do Jordão
+C|3509809|SP|Campos Novos Paulista
+C|3509908|SP|Cananéia
+C|3509957|SP|Canas
+C|3510005|SP|Cândido Mota
+C|3510104|SP|Cândido Rodrigues
+C|3510153|SP|Canitar
+C|3510203|SP|Capão Bonito
+C|3510302|SP|Capela do Alto
+C|3510401|SP|Capivari
+C|3510500|SP|Caraguatatuba
+C|3510609|SP|Carapicuíba
+C|3510708|SP|Cardoso
+C|3510807|SP|Casa Branca
+C|3510906|SP|Cássia dos Coqueiros
+C|3511003|SP|Castilho
+C|3511102|SP|Catanduva
+C|3511201|SP|Catiguá
+C|3511300|SP|Cedral
+C|3511409|SP|Cerqueira César
+C|3511508|SP|Cerquilho
+C|3511607|SP|Cesário Lange
+C|3511706|SP|Charqueada
+C|3511904|SP|Clementina
+C|3512001|SP|Colina
+C|3512100|SP|Colômbia
+C|3512209|SP|Conchal
+C|3512308|SP|Conchas
+C|3512407|SP|Cordeirópolis
+C|3512506|SP|Coroados
+C|3512605|SP|Coronel Macedo
+C|3512704|SP|Corumbataí
+C|3512803|SP|Cosmópolis
+C|3512902|SP|Cosmorama
+C|3513009|SP|Cotia
+C|3513108|SP|Cravinhos
+C|3513207|SP|Cristais Paulista
+C|3513306|SP|Cruzália
+C|3513405|SP|Cruzeiro
+C|3513504|SP|Cubatão
+C|3513603|SP|Cunha
+C|3513702|SP|Descalvado
+C|3513801|SP|Diadema
+C|3513850|SP|Dirce Reis
+C|3513900|SP|Divinolândia
+C|3514007|SP|Dobrada
+C|3514106|SP|Dois Córregos
+C|3514205|SP|Dolcinópolis
+C|3514304|SP|Dourado
+C|3514403|SP|Dracena
+C|3514502|SP|Duartina
+C|3514601|SP|Dumont
+C|3514700|SP|Echaporã
+C|3514809|SP|Eldorado
+C|3514908|SP|Elias Fausto
+C|3514924|SP|Elisiário
+C|3514957|SP|Embaúba
+C|3515004|SP|Embu das Artes
+C|3515103|SP|Embu-Guaçu
+C|3515129|SP|Emilianópolis
+C|3515152|SP|Engenheiro Coelho
+C|3515186|SP|Espírito Santo do Pinhal
+C|3515194|SP|Espírito Santo do Turvo
+C|3515202|SP|Estrela d'Oeste
+C|3515301|SP|Estrela do Norte
+C|3515350|SP|Euclides da Cunha Paulista
+C|3515400|SP|Fartura
+C|3515509|SP|Fernandópolis
+C|3515608|SP|Fernando Prestes
+C|3515657|SP|Fernão
+C|3515707|SP|Ferraz de Vasconcelos
+C|3515806|SP|Flora Rica
+C|3515905|SP|Floreal
+C|3516002|SP|Flórida Paulista
+C|3516101|SP|Florínea
+C|3516200|SP|Franca
+C|3516309|SP|Francisco Morato
+C|3516408|SP|Franco da Rocha
+C|3516507|SP|Gabriel Monteiro
+C|3516606|SP|Gália
+C|3516705|SP|Garça
+C|3516804|SP|Gastão Vidigal
+C|3516853|SP|Gavião Peixoto
+C|3516903|SP|General Salgado
+C|3517000|SP|Getulina
+C|3517109|SP|Glicério
+C|3517208|SP|Guaiçara
+C|3517307|SP|Guaimbê
+C|3517406|SP|Guaíra
+C|3517505|SP|Guapiaçu
+C|3517604|SP|Guapiara
+C|3517703|SP|Guará
+C|3517802|SP|Guaraçaí
+C|3517901|SP|Guaraci
+C|3518008|SP|Guarani d'Oeste
+C|3518107|SP|Guarantã
+C|3518206|SP|Guararapes
+C|3518305|SP|Guararema
+C|3518404|SP|Guaratinguetá
+C|3518503|SP|Guareí
+C|3518602|SP|Guariba
+C|3518701|SP|Guarujá
+C|3518800|SP|Guarulhos
+C|3518859|SP|Guatapará
+C|3518909|SP|Guzolândia
+C|3519006|SP|Herculândia
+C|3519055|SP|Holambra
+C|3519071|SP|Hortolândia
+C|3519105|SP|Iacanga
+C|3519204|SP|Iacri
+C|3519253|SP|Iaras
+C|3519303|SP|Ibaté
+C|3519402|SP|Ibirá
+C|3519501|SP|Ibirarema
+C|3519600|SP|Ibitinga
+C|3519709|SP|Ibiúna
+C|3519808|SP|Icém
+C|3519907|SP|Iepê
+C|3520004|SP|Igaraçu do Tietê
+C|3520103|SP|Igarapava
+C|3520202|SP|Igaratá
+C|3520301|SP|Iguape
+C|3520400|SP|Ilhabela
+C|3520426|SP|Ilha Comprida
+C|3520442|SP|Ilha Solteira
+C|3520509|SP|Indaiatuba
+C|3520608|SP|Indiana
+C|3520707|SP|Indiaporã
+C|3520806|SP|Inúbia Paulista
+C|3520905|SP|Ipaussu
+C|3521002|SP|Iperó
+C|3521101|SP|Ipeúna
+C|3521150|SP|Ipiguá
+C|3521200|SP|Iporanga
+C|3521309|SP|Ipuã
+C|3521408|SP|Iracemápolis
+C|3521507|SP|Irapuã
+C|3521606|SP|Irapuru
+C|3521705|SP|Itaberá
+C|3521804|SP|Itaí
+C|3521903|SP|Itajobi
+C|3522000|SP|Itaju
+C|3522109|SP|Itanhaém
+C|3522158|SP|Itaoca
+C|3522208|SP|Itapecerica da Serra
+C|3522307|SP|Itapetininga
+C|3522406|SP|Itapeva
+C|3522505|SP|Itapevi
+C|3522604|SP|Itapira
+C|3522653|SP|Itapirapuã Paulista
+C|3522703|SP|Itápolis
+C|3522802|SP|Itaporanga
+C|3522901|SP|Itapuí
+C|3523008|SP|Itapura
+C|3523107|SP|Itaquaquecetuba
+C|3523206|SP|Itararé
+C|3523305|SP|Itariri
+C|3523404|SP|Itatiba
+C|3523503|SP|Itatinga
+C|3523602|SP|Itirapina
+C|3523701|SP|Itirapuã
+C|3523800|SP|Itobi
+C|3523909|SP|Itu
+C|3524006|SP|Itupeva
+C|3524105|SP|Ituverava
+C|3524204|SP|Jaborandi
+C|3524303|SP|Jaboticabal
+C|3524402|SP|Jacareí
+C|3524501|SP|Jaci
+C|3524600|SP|Jacupiranga
+C|3524709|SP|Jaguariúna
+C|3524808|SP|Jales
+C|3524907|SP|Jambeiro
+C|3525003|SP|Jandira
+C|3525102|SP|Jardinópolis
+C|3525201|SP|Jarinu
+C|3525300|SP|Jaú
+C|3525409|SP|Jeriquara
+C|3525508|SP|Joanópolis
+C|3525607|SP|João Ramalho
+C|3525706|SP|José Bonifácio
+C|3525805|SP|Júlio Mesquita
+C|3525854|SP|Jumirim
+C|3525904|SP|Jundiaí
+C|3526001|SP|Junqueirópolis
+C|3526100|SP|Juquiá
+C|3526209|SP|Juquitiba
+C|3526308|SP|Lagoinha
+C|3526407|SP|Laranjal Paulista
+C|3526506|SP|Lavínia
+C|3526605|SP|Lavrinhas
+C|3526704|SP|Leme
+C|3526803|SP|Lençóis Paulista
+C|3526902|SP|Limeira
+C|3527009|SP|Lindóia
+C|3527108|SP|Lins
+C|3527207|SP|Lorena
+C|3527256|SP|Lourdes
+C|3527306|SP|Louveira
+C|3527405|SP|Lucélia
+C|3527504|SP|Lucianópolis
+C|3527603|SP|Luís Antônio
+C|3527702|SP|Luiziânia
+C|3527801|SP|Lupércio
+C|3527900|SP|Lutécia
+C|3528007|SP|Macatuba
+C|3528106|SP|Macaubal
+C|3528205|SP|Macedônia
+C|3528304|SP|Magda
+C|3528403|SP|Mairinque
+C|3528502|SP|Mairiporã
+C|3528601|SP|Manduri
+C|3528700|SP|Marabá Paulista
+C|3528809|SP|Maracaí
+C|3528858|SP|Marapoama
+C|3528908|SP|Mariápolis
+C|3529005|SP|Marília
+C|3529104|SP|Marinópolis
+C|3529203|SP|Martinópolis
+C|3529302|SP|Matão
+C|3529401|SP|Mauá
+C|3529500|SP|Mendonça
+C|3529609|SP|Meridiano
+C|3529658|SP|Mesópolis
+C|3529708|SP|Miguelópolis
+C|3529807|SP|Mineiros do Tietê
+C|3529906|SP|Miracatu
+C|3530003|SP|Mira Estrela
+C|3530102|SP|Mirandópolis
+C|3530201|SP|Mirante do Paranapanema
+C|3530300|SP|Mirassol
+C|3530409|SP|Mirassolândia
+C|3530508|SP|Mococa
+C|3530607|SP|Mogi das Cruzes
+C|3530706|SP|Mogi Guaçu
+C|3530805|SP|Mogi Mirim
+C|3530904|SP|Mombuca
+C|3531001|SP|Monções
+C|3531100|SP|Mongaguá
+C|3531209|SP|Monte Alegre do Sul
+C|3531308|SP|Monte Alto
+C|3531407|SP|Monte Aprazível
+C|3531506|SP|Monte Azul Paulista
+C|3531605|SP|Monte Castelo
+C|3531704|SP|Monteiro Lobato
+C|3531803|SP|Monte Mor
+C|3531902|SP|Morro Agudo
+C|3532009|SP|Morungaba
+C|3532058|SP|Motuca
+C|3532108|SP|Murutinga do Sul
+C|3532157|SP|Nantes
+C|3532207|SP|Narandiba
+C|3532306|SP|Natividade da Serra
+C|3532405|SP|Nazaré Paulista
+C|3532504|SP|Neves Paulista
+C|3532603|SP|Nhandeara
+C|3532702|SP|Nipoã
+C|3532801|SP|Nova Aliança
+C|3532827|SP|Nova Campina
+C|3532843|SP|Nova Canaã Paulista
+C|3532868|SP|Nova Castilho
+C|3532900|SP|Nova Europa
+C|3533007|SP|Nova Granada
+C|3533106|SP|Nova Guataporanga
+C|3533205|SP|Nova Independência
+C|3533254|SP|Novais
+C|3533304|SP|Nova Luzitânia
+C|3533403|SP|Nova Odessa
+C|3533502|SP|Novo Horizonte
+C|3533601|SP|Nuporanga
+C|3533700|SP|Ocauçu
+C|3533809|SP|Óleo
+C|3533908|SP|Olímpia
+C|3534005|SP|Onda Verde
+C|3534104|SP|Oriente
+C|3534203|SP|Orindiúva
+C|3534302|SP|Orlândia
+C|3534401|SP|Osasco
+C|3534500|SP|Oscar Bressane
+C|3534609|SP|Osvaldo Cruz
+C|3534708|SP|Ourinhos
+C|3534757|SP|Ouroeste
+C|3534807|SP|Ouro Verde
+C|3534906|SP|Pacaembu
+C|3535002|SP|Palestina
+C|3535101|SP|Palmares Paulista
+C|3535200|SP|Palmeira d'Oeste
+C|3535309|SP|Palmital
+C|3535408|SP|Panorama
+C|3535507|SP|Paraguaçu Paulista
+C|3535606|SP|Paraibuna
+C|3535705|SP|Paraíso
+C|3535804|SP|Paranapanema
+C|3535903|SP|Paranapuã
+C|3536000|SP|Parapuã
+C|3536109|SP|Pardinho
+C|3536208|SP|Pariquera-Açu
+C|3536257|SP|Parisi
+C|3536307|SP|Patrocínio Paulista
+C|3536406|SP|Paulicéia
+C|3536505|SP|Paulínia
+C|3536570|SP|Paulistânia
+C|3536604|SP|Paulo de Faria
+C|3536703|SP|Pederneiras
+C|3536802|SP|Pedra Bela
+C|3536901|SP|Pedranópolis
+C|3537008|SP|Pedregulho
+C|3537107|SP|Pedreira
+C|3537156|SP|Pedrinhas Paulista
+C|3537206|SP|Pedro de Toledo
+C|3537305|SP|Penápolis
+C|3537404|SP|Pereira Barreto
+C|3537503|SP|Pereiras
+C|3537602|SP|Peruíbe
+C|3537701|SP|Piacatu
+C|3537800|SP|Piedade
+C|3537909|SP|Pilar do Sul
+C|3538006|SP|Pindamonhangaba
+C|3538105|SP|Pindorama
+C|3538204|SP|Pinhalzinho
+C|3538303|SP|Piquerobi
+C|3538501|SP|Piquete
+C|3538600|SP|Piracaia
+C|3538709|SP|Piracicaba
+C|3538808|SP|Piraju
+C|3538907|SP|Pirajuí
+C|3539004|SP|Pirangi
+C|3539103|SP|Pirapora do Bom Jesus
+C|3539202|SP|Pirapozinho
+C|3539301|SP|Pirassununga
+C|3539400|SP|Piratininga
+C|3539509|SP|Pitangueiras
+C|3539608|SP|Planalto
+C|3539707|SP|Platina
+C|3539806|SP|Poá
+C|3539905|SP|Poloni
+C|3540002|SP|Pompéia
+C|3540101|SP|Pongaí
+C|3540200|SP|Pontal
+C|3540259|SP|Pontalinda
+C|3540309|SP|Pontes Gestal
+C|3540408|SP|Populina
+C|3540507|SP|Porangaba
+C|3540606|SP|Porto Feliz
+C|3540705|SP|Porto Ferreira
+C|3540754|SP|Potim
+C|3540804|SP|Potirendaba
+C|3540853|SP|Pracinha
+C|3540903|SP|Pradópolis
+C|3541000|SP|Praia Grande
+C|3541059|SP|Pratânia
+C|3541109|SP|Presidente Alves
+C|3541208|SP|Presidente Bernardes
+C|3541307|SP|Presidente Epitácio
+C|3541406|SP|Presidente Prudente
+C|3541505|SP|Presidente Venceslau
+C|3541604|SP|Promissão
+C|3541653|SP|Quadra
+C|3541703|SP|Quatá
+C|3541802|SP|Queiroz
+C|3541901|SP|Queluz
+C|3542008|SP|Quintana
+C|3542107|SP|Rafard
+C|3542206|SP|Rancharia
+C|3542305|SP|Redenção da Serra
+C|3542404|SP|Regente Feijó
+C|3542503|SP|Reginópolis
+C|3542602|SP|Registro
+C|3542701|SP|Restinga
+C|3542800|SP|Ribeira
+C|3542909|SP|Ribeirão Bonito
+C|3543006|SP|Ribeirão Branco
+C|3543105|SP|Ribeirão Corrente
+C|3543204|SP|Ribeirão do Sul
+C|3543238|SP|Ribeirão dos Índios
+C|3543253|SP|Ribeirão Grande
+C|3543303|SP|Ribeirão Pires
+C|3543402|SP|Ribeirão Preto
+C|3543501|SP|Riversul
+C|3543600|SP|Rifaina
+C|3543709|SP|Rincão
+C|3543808|SP|Rinópolis
+C|3543907|SP|Rio Claro
+C|3544004|SP|Rio das Pedras
+C|3544103|SP|Rio Grande da Serra
+C|3544202|SP|Riolândia
+C|3544251|SP|Rosana
+C|3544301|SP|Roseira
+C|3544400|SP|Rubiácea
+C|3544509|SP|Rubinéia
+C|3544608|SP|Sabino
+C|3544707|SP|Sagres
+C|3544806|SP|Sales
+C|3544905|SP|Sales Oliveira
+C|3545001|SP|Salesópolis
+C|3545100|SP|Salmourão
+C|3545159|SP|Saltinho
+C|3545209|SP|Salto
+C|3545308|SP|Salto de Pirapora
+C|3545407|SP|Salto Grande
+C|3545506|SP|Sandovalina
+C|3545605|SP|Santa Adélia
+C|3545704|SP|Santa Albertina
+C|3545803|SP|Santa Bárbara d'Oeste
+C|3546009|SP|Santa Branca
+C|3546108|SP|Santa Clara d'Oeste
+C|3546207|SP|Santa Cruz da Conceição
+C|3546256|SP|Santa Cruz da Esperança
+C|3546306|SP|Santa Cruz das Palmeiras
+C|3546405|SP|Santa Cruz do Rio Pardo
+C|3546504|SP|Santa Ernestina
+C|3546603|SP|Santa Fé do Sul
+C|3546702|SP|Santa Gertrudes
+C|3546801|SP|Santa Isabel
+C|3546900|SP|Santa Lúcia
+C|3547007|SP|Santa Maria da Serra
+C|3547106|SP|Santa Mercedes
+C|3547205|SP|Santana da Ponte Pensa
+C|3547304|SP|Santana de Parnaíba
+C|3547403|SP|Santa Rita d'Oeste
+C|3547502|SP|Santa Rita do Passa Quatro
+C|3547601|SP|Santa Rosa de Viterbo
+C|3547650|SP|Santa Salete
+C|3547700|SP|Santo Anastácio
+C|3547809|SP|Santo André
+C|3547908|SP|Santo Antônio da Alegria
+C|3548005|SP|Santo Antônio de Posse
+C|3548054|SP|Santo Antônio do Aracanguá
+C|3548104|SP|Santo Antônio do Jardim
+C|3548203|SP|Santo Antônio do Pinhal
+C|3548302|SP|Santo Expedito
+C|3548401|SP|Santópolis do Aguapeí
+C|3548500|SP|Santos
+C|3548609|SP|São Bento do Sapucaí
+C|3548708|SP|São Bernardo do Campo
+C|3548807|SP|São Caetano do Sul
+C|3548906|SP|São Carlos
+C|3549003|SP|São Francisco
+C|3549102|SP|São João da Boa Vista
+C|3549201|SP|São João das Duas Pontes
+C|3549250|SP|São João de Iracema
+C|3549300|SP|São João do Pau d'Alho
+C|3549409|SP|São Joaquim da Barra
+C|3549508|SP|São José da Bela Vista
+C|3549607|SP|São José do Barreiro
+C|3549706|SP|São José do Rio Pardo
+C|3549805|SP|São José do Rio Preto
+C|3549904|SP|São José dos Campos
+C|3549953|SP|São Lourenço da Serra
+C|3550001|SP|São Luiz do Paraitinga
+C|3550100|SP|São Manuel
+C|3550209|SP|São Miguel Arcanjo
+C|3550308|SP|São Paulo
+C|3550407|SP|São Pedro
+C|3550506|SP|São Pedro do Turvo
+C|3550605|SP|São Roque
+C|3550704|SP|São Sebastião
+C|3550803|SP|São Sebastião da Grama
+C|3550902|SP|São Simão
+C|3551009|SP|São Vicente
+C|3551108|SP|Sarapuí
+C|3551207|SP|Sarutaiá
+C|3551306|SP|Sebastianópolis do Sul
+C|3551405|SP|Serra Azul
+C|3551504|SP|Serrana
+C|3551603|SP|Serra Negra
+C|3551702|SP|Sertãozinho
+C|3551801|SP|Sete Barras
+C|3551900|SP|Severínia
+C|3552007|SP|Silveiras
+C|3552106|SP|Socorro
+C|3552205|SP|Sorocaba
+C|3552304|SP|Sud Mennucci
+C|3552403|SP|Sumaré
+C|3552502|SP|Suzano
+C|3552551|SP|Suzanápolis
+C|3552601|SP|Tabapuã
+C|3552700|SP|Tabatinga
+C|3552809|SP|Taboão da Serra
+C|3552908|SP|Taciba
+C|3553005|SP|Taguaí
+C|3553104|SP|Taiaçu
+C|3553203|SP|Taiúva
+C|3553302|SP|Tambaú
+C|3553401|SP|Tanabi
+C|3553500|SP|Tapiraí
+C|3553609|SP|Tapiratiba
+C|3553658|SP|Taquaral
+C|3553708|SP|Taquaritinga
+C|3553807|SP|Taquarituba
+C|3553856|SP|Taquarivaí
+C|3553906|SP|Tarabai
+C|3553955|SP|Tarumã
+C|3554003|SP|Tatuí
+C|3554102|SP|Taubaté
+C|3554201|SP|Tejupá
+C|3554300|SP|Teodoro Sampaio
+C|3554409|SP|Terra Roxa
+C|3554508|SP|Tietê
+C|3554607|SP|Timburi
+C|3554656|SP|Torre de Pedra
+C|3554706|SP|Torrinha
+C|3554755|SP|Trabiju
+C|3554805|SP|Tremembé
+C|3554904|SP|Três Fronteiras
+C|3554953|SP|Tuiuti
+C|3555000|SP|Tupã
+C|3555109|SP|Tupi Paulista
+C|3555208|SP|Turiúba
+C|3555307|SP|Turmalina
+C|3555356|SP|Ubarana
+C|3555406|SP|Ubatuba
+C|3555505|SP|Ubirajara
+C|3555604|SP|Uchoa
+C|3555703|SP|União Paulista
+C|3555802|SP|Urânia
+C|3555901|SP|Uru
+C|3556008|SP|Urupês
+C|3556107|SP|Valentim Gentil
+C|3556206|SP|Valinhos
+C|3556305|SP|Valparaíso
+C|3556354|SP|Vargem
+C|3556404|SP|Vargem Grande do Sul
+C|3556453|SP|Vargem Grande Paulista
+C|3556503|SP|Várzea Paulista
+C|3556602|SP|Vera Cruz
+C|3556701|SP|Vinhedo
+C|3556800|SP|Viradouro
+C|3556909|SP|Vista Alegre do Alto
+C|3556958|SP|Vitória Brasil
+C|3557006|SP|Votorantim
+C|3557105|SP|Votuporanga
+C|3557154|SP|Zacarias
+C|3557204|SP|Chavantes
+C|3557303|SP|Estiva Gerbi
+C|4100103|PR|Abatiá
+C|4100202|PR|Adrianópolis
+C|4100301|PR|Agudos do Sul
+C|4100400|PR|Almirante Tamandaré
+C|4100459|PR|Altamira do Paraná
+C|4100509|PR|Altônia
+C|4100608|PR|Alto Paraná
+C|4100707|PR|Alto Piquiri
+C|4100806|PR|Alvorada do Sul
+C|4100905|PR|Amaporã
+C|4101002|PR|Ampére
+C|4101051|PR|Anahy
+C|4101101|PR|Andirá
+C|4101150|PR|Ângulo
+C|4101200|PR|Antonina
+C|4101309|PR|Antônio Olinto
+C|4101408|PR|Apucarana
+C|4101507|PR|Arapongas
+C|4101606|PR|Arapoti
+C|4101655|PR|Arapuã
+C|4101705|PR|Araruna
+C|4101804|PR|Araucária
+C|4101853|PR|Ariranha do Ivaí
+C|4101903|PR|Assaí
+C|4102000|PR|Assis Chateaubriand
+C|4102109|PR|Astorga
+C|4102208|PR|Atalaia
+C|4102307|PR|Balsa Nova
+C|4102406|PR|Bandeirantes
+C|4102505|PR|Barbosa Ferraz
+C|4102604|PR|Barracão
+C|4102703|PR|Barra do Jacaré
+C|4102752|PR|Bela Vista da Caroba
+C|4102802|PR|Bela Vista do Paraíso
+C|4102901|PR|Bituruna
+C|4103008|PR|Boa Esperança
+C|4103024|PR|Boa Esperança do Iguaçu
+C|4103040|PR|Boa Ventura de São Roque
+C|4103057|PR|Boa Vista da Aparecida
+C|4103107|PR|Bocaiúva do Sul
+C|4103156|PR|Bom Jesus do Sul
+C|4103206|PR|Bom Sucesso
+C|4103222|PR|Bom Sucesso do Sul
+C|4103305|PR|Borrazópolis
+C|4103354|PR|Braganey
+C|4103370|PR|Brasilândia do Sul
+C|4103404|PR|Cafeara
+C|4103453|PR|Cafelândia
+C|4103479|PR|Cafezal do Sul
+C|4103503|PR|Califórnia
+C|4103602|PR|Cambará
+C|4103701|PR|Cambé
+C|4103800|PR|Cambira
+C|4103909|PR|Campina da Lagoa
+C|4103958|PR|Campina do Simão
+C|4104006|PR|Campina Grande do Sul
+C|4104055|PR|Campo Bonito
+C|4104105|PR|Campo do Tenente
+C|4104204|PR|Campo Largo
+C|4104253|PR|Campo Magro
+C|4104303|PR|Campo Mourão
+C|4104402|PR|Cândido de Abreu
+C|4104428|PR|Candói
+C|4104451|PR|Cantagalo
+C|4104501|PR|Capanema
+C|4104600|PR|Capitão Leônidas Marques
+C|4104659|PR|Carambeí
+C|4104709|PR|Carlópolis
+C|4104808|PR|Cascavel
+C|4104907|PR|Castro
+C|4105003|PR|Catanduvas
+C|4105102|PR|Centenário do Sul
+C|4105201|PR|Cerro Azul
+C|4105300|PR|Céu Azul
+C|4105409|PR|Chopinzinho
+C|4105508|PR|Cianorte
+C|4105607|PR|Cidade Gaúcha
+C|4105706|PR|Clevelândia
+C|4105805|PR|Colombo
+C|4105904|PR|Colorado
+C|4106001|PR|Congonhinhas
+C|4106100|PR|Conselheiro Mairinck
+C|4106209|PR|Contenda
+C|4106308|PR|Corbélia
+C|4106407|PR|Cornélio Procópio
+C|4106456|PR|Coronel Domingos Soares
+C|4106506|PR|Coronel Vivida
+C|4106555|PR|Corumbataí do Sul
+C|4106571|PR|Cruzeiro do Iguaçu
+C|4106605|PR|Cruzeiro do Oeste
+C|4106704|PR|Cruzeiro do Sul
+C|4106803|PR|Cruz Machado
+C|4106852|PR|Cruzmaltina
+C|4106902|PR|Curitiba
+C|4107009|PR|Curiúva
+C|4107108|PR|Diamante do Norte
+C|4107124|PR|Diamante do Sul
+C|4107157|PR|Diamante D'Oeste
+C|4107207|PR|Dois Vizinhos
+C|4107256|PR|Douradina
+C|4107306|PR|Doutor Camargo
+C|4107405|PR|Enéas Marques
+C|4107504|PR|Engenheiro Beltrão
+C|4107520|PR|Esperança Nova
+C|4107538|PR|Entre Rios do Oeste
+C|4107546|PR|Espigão Alto do Iguaçu
+C|4107553|PR|Farol
+C|4107603|PR|Faxinal
+C|4107652|PR|Fazenda Rio Grande
+C|4107702|PR|Fênix
+C|4107736|PR|Fernandes Pinheiro
+C|4107751|PR|Figueira
+C|4107801|PR|Floraí
+C|4107850|PR|Flor da Serra do Sul
+C|4107900|PR|Floresta
+C|4108007|PR|Florestópolis
+C|4108106|PR|Flórida
+C|4108205|PR|Formosa do Oeste
+C|4108304|PR|Foz do Iguaçu
+C|4108320|PR|Francisco Alves
+C|4108403|PR|Francisco Beltrão
+C|4108452|PR|Foz do Jordão
+C|4108502|PR|General Carneiro
+C|4108551|PR|Godoy Moreira
+C|4108601|PR|Goioerê
+C|4108650|PR|Goioxim
+C|4108700|PR|Grandes Rios
+C|4108809|PR|Guaíra
+C|4108908|PR|Guairaçá
+C|4108957|PR|Guamiranga
+C|4109005|PR|Guapirama
+C|4109104|PR|Guaporema
+C|4109203|PR|Guaraci
+C|4109302|PR|Guaraniaçu
+C|4109401|PR|Guarapuava
+C|4109500|PR|Guaraqueçaba
+C|4109609|PR|Guaratuba
+C|4109658|PR|Honório Serpa
+C|4109708|PR|Ibaiti
+C|4109757|PR|Ibema
+C|4109807|PR|Ibiporã
+C|4109906|PR|Icaraíma
+C|4110003|PR|Iguaraçu
+C|4110052|PR|Iguatu
+C|4110078|PR|Imbaú
+C|4110102|PR|Imbituva
+C|4110201|PR|Inácio Martins
+C|4110300|PR|Inajá
+C|4110409|PR|Indianópolis
+C|4110508|PR|Ipiranga
+C|4110607|PR|Iporã
+C|4110656|PR|Iracema do Oeste
+C|4110706|PR|Irati
+C|4110805|PR|Iretama
+C|4110904|PR|Itaguajé
+C|4110953|PR|Itaipulândia
+C|4111001|PR|Itambaracá
+C|4111100|PR|Itambé
+C|4111209|PR|Itapejara d'Oeste
+C|4111258|PR|Itaperuçu
+C|4111308|PR|Itaúna do Sul
+C|4111407|PR|Ivaí
+C|4111506|PR|Ivaiporã
+C|4111555|PR|Ivaté
+C|4111605|PR|Ivatuba
+C|4111704|PR|Jaboti
+C|4111803|PR|Jacarezinho
+C|4111902|PR|Jaguapitã
+C|4112009|PR|Jaguariaíva
+C|4112108|PR|Jandaia do Sul
+C|4112207|PR|Janiópolis
+C|4112306|PR|Japira
+C|4112405|PR|Japurá
+C|4112504|PR|Jardim Alegre
+C|4112603|PR|Jardim Olinda
+C|4112702|PR|Jataizinho
+C|4112751|PR|Jesuítas
+C|4112801|PR|Joaquim Távora
+C|4112900|PR|Jundiaí do Sul
+C|4112959|PR|Juranda
+C|4113007|PR|Jussara
+C|4113106|PR|Kaloré
+C|4113205|PR|Lapa
+C|4113254|PR|Laranjal
+C|4113304|PR|Laranjeiras do Sul
+C|4113403|PR|Leópolis
+C|4113429|PR|Lidianópolis
+C|4113452|PR|Lindoeste
+C|4113502|PR|Loanda
+C|4113601|PR|Lobato
+C|4113700|PR|Londrina
+C|4113734|PR|Luiziana
+C|4113759|PR|Lunardelli
+C|4113809|PR|Lupionópolis
+C|4113908|PR|Mallet
+C|4114005|PR|Mamborê
+C|4114104|PR|Mandaguaçu
+C|4114203|PR|Mandaguari
+C|4114302|PR|Mandirituba
+C|4114351|PR|Manfrinópolis
+C|4114401|PR|Mangueirinha
+C|4114500|PR|Manoel Ribas
+C|4114609|PR|Marechal Cândido Rondon
+C|4114708|PR|Maria Helena
+C|4114807|PR|Marialva
+C|4114906|PR|Marilândia do Sul
+C|4115002|PR|Marilena
+C|4115101|PR|Mariluz
+C|4115200|PR|Maringá
+C|4115309|PR|Mariópolis
+C|4115358|PR|Maripá
+C|4115408|PR|Marmeleiro
+C|4115457|PR|Marquinho
+C|4115507|PR|Marumbi
+C|4115606|PR|Matelândia
+C|4115705|PR|Matinhos
+C|4115739|PR|Mato Rico
+C|4115754|PR|Mauá da Serra
+C|4115804|PR|Medianeira
+C|4115853|PR|Mercedes
+C|4115903|PR|Mirador
+C|4116000|PR|Miraselva
+C|4116059|PR|Missal
+C|4116109|PR|Moreira Sales
+C|4116208|PR|Morretes
+C|4116307|PR|Munhoz de Melo
+C|4116406|PR|Nossa Senhora das Graças
+C|4116505|PR|Nova Aliança do Ivaí
+C|4116604|PR|Nova América da Colina
+C|4116703|PR|Nova Aurora
+C|4116802|PR|Nova Cantu
+C|4116901|PR|Nova Esperança
+C|4116950|PR|Nova Esperança do Sudoeste
+C|4117008|PR|Nova Fátima
+C|4117057|PR|Nova Laranjeiras
+C|4117107|PR|Nova Londrina
+C|4117206|PR|Nova Olímpia
+C|4117214|PR|Nova Santa Bárbara
+C|4117222|PR|Nova Santa Rosa
+C|4117255|PR|Nova Prata do Iguaçu
+C|4117271|PR|Nova Tebas
+C|4117297|PR|Novo Itacolomi
+C|4117305|PR|Ortigueira
+C|4117404|PR|Ourizona
+C|4117453|PR|Ouro Verde do Oeste
+C|4117503|PR|Paiçandu
+C|4117602|PR|Palmas
+C|4117701|PR|Palmeira
+C|4117800|PR|Palmital
+C|4117909|PR|Palotina
+C|4118006|PR|Paraíso do Norte
+C|4118105|PR|Paranacity
+C|4118204|PR|Paranaguá
+C|4118303|PR|Paranapoema
+C|4118402|PR|Paranavaí
+C|4118451|PR|Pato Bragado
+C|4118501|PR|Pato Branco
+C|4118600|PR|Paula Freitas
+C|4118709|PR|Paulo Frontin
+C|4118808|PR|Peabiru
+C|4118857|PR|Perobal
+C|4118907|PR|Pérola
+C|4119004|PR|Pérola d'Oeste
+C|4119103|PR|Piên
+C|4119152|PR|Pinhais
+C|4119202|PR|Pinhalão
+C|4119251|PR|Pinhal de São Bento
+C|4119301|PR|Pinhão
+C|4119400|PR|Piraí do Sul
+C|4119509|PR|Piraquara
+C|4119608|PR|Pitanga
+C|4119657|PR|Pitangueiras
+C|4119707|PR|Planaltina do Paraná
+C|4119806|PR|Planalto
+C|4119905|PR|Ponta Grossa
+C|4119954|PR|Pontal do Paraná
+C|4120002|PR|Porecatu
+C|4120101|PR|Porto Amazonas
+C|4120150|PR|Porto Barreiro
+C|4120200|PR|Porto Rico
+C|4120309|PR|Porto Vitória
+C|4120333|PR|Prado Ferreira
+C|4120358|PR|Pranchita
+C|4120408|PR|Presidente Castelo Branco
+C|4120507|PR|Primeiro de Maio
+C|4120606|PR|Prudentópolis
+C|4120655|PR|Quarto Centenário
+C|4120705|PR|Quatiguá
+C|4120804|PR|Quatro Barras
+C|4120853|PR|Quatro Pontes
+C|4120903|PR|Quedas do Iguaçu
+C|4121000|PR|Querência do Norte
+C|4121109|PR|Quinta do Sol
+C|4121208|PR|Quitandinha
+C|4121257|PR|Ramilândia
+C|4121307|PR|Rancho Alegre
+C|4121356|PR|Rancho Alegre D'Oeste
+C|4121406|PR|Realeza
+C|4121505|PR|Rebouças
+C|4121604|PR|Renascença
+C|4121703|PR|Reserva
+C|4121752|PR|Reserva do Iguaçu
+C|4121802|PR|Ribeirão Claro
+C|4121901|PR|Ribeirão do Pinhal
+C|4122008|PR|Rio Azul
+C|4122107|PR|Rio Bom
+C|4122156|PR|Rio Bonito do Iguaçu
+C|4122172|PR|Rio Branco do Ivaí
+C|4122206|PR|Rio Branco do Sul
+C|4122305|PR|Rio Negro
+C|4122404|PR|Rolândia
+C|4122503|PR|Roncador
+C|4122602|PR|Rondon
+C|4122651|PR|Rosário do Ivaí
+C|4122701|PR|Sabáudia
+C|4122800|PR|Salgado Filho
+C|4122909|PR|Salto do Itararé
+C|4123006|PR|Salto do Lontra
+C|4123105|PR|Santa Amélia
+C|4123204|PR|Santa Cecília do Pavão
+C|4123303|PR|Santa Cruz de Monte Castelo
+C|4123402|PR|Santa Fé
+C|4123501|PR|Santa Helena
+C|4123600|PR|Santa Inês
+C|4123709|PR|Santa Isabel do Ivaí
+C|4123808|PR|Santa Izabel do Oeste
+C|4123824|PR|Santa Lúcia
+C|4123857|PR|Santa Maria do Oeste
+C|4123907|PR|Santa Mariana
+C|4123956|PR|Santa Mônica
+C|4124004|PR|Santana do Itararé
+C|4124020|PR|Santa Tereza do Oeste
+C|4124053|PR|Santa Terezinha de Itaipu
+C|4124103|PR|Santo Antônio da Platina
+C|4124202|PR|Santo Antônio do Caiuá
+C|4124301|PR|Santo Antônio do Paraíso
+C|4124400|PR|Santo Antônio do Sudoeste
+C|4124509|PR|Santo Inácio
+C|4124608|PR|São Carlos do Ivaí
+C|4124707|PR|São Jerônimo da Serra
+C|4124806|PR|São João
+C|4124905|PR|São João do Caiuá
+C|4125001|PR|São João do Ivaí
+C|4125100|PR|São João do Triunfo
+C|4125209|PR|São Jorge d'Oeste
+C|4125308|PR|São Jorge do Ivaí
+C|4125357|PR|São Jorge do Patrocínio
+C|4125407|PR|São José da Boa Vista
+C|4125456|PR|São José das Palmeiras
+C|4125506|PR|São José dos Pinhais
+C|4125555|PR|São Manoel do Paraná
+C|4125605|PR|São Mateus do Sul
+C|4125704|PR|São Miguel do Iguaçu
+C|4125753|PR|São Pedro do Iguaçu
+C|4125803|PR|São Pedro do Ivaí
+C|4125902|PR|São Pedro do Paraná
+C|4126009|PR|São Sebastião da Amoreira
+C|4126108|PR|São Tomé
+C|4126207|PR|Sapopema
+C|4126256|PR|Sarandi
+C|4126272|PR|Saudade do Iguaçu
+C|4126306|PR|Sengés
+C|4126355|PR|Serranópolis do Iguaçu
+C|4126405|PR|Sertaneja
+C|4126504|PR|Sertanópolis
+C|4126603|PR|Siqueira Campos
+C|4126652|PR|Sulina
+C|4126678|PR|Tamarana
+C|4126702|PR|Tamboara
+C|4126801|PR|Tapejara
+C|4126900|PR|Tapira
+C|4127007|PR|Teixeira Soares
+C|4127106|PR|Telêmaco Borba
+C|4127205|PR|Terra Boa
+C|4127304|PR|Terra Rica
+C|4127403|PR|Terra Roxa
+C|4127502|PR|Tibagi
+C|4127601|PR|Tijucas do Sul
+C|4127700|PR|Toledo
+C|4127809|PR|Tomazina
+C|4127858|PR|Três Barras do Paraná
+C|4127882|PR|Tunas do Paraná
+C|4127908|PR|Tuneiras do Oeste
+C|4127957|PR|Tupãssi
+C|4127965|PR|Turvo
+C|4128005|PR|Ubiratã
+C|4128104|PR|Umuarama
+C|4128203|PR|União da Vitória
+C|4128302|PR|Uniflor
+C|4128401|PR|Uraí
+C|4128500|PR|Wenceslau Braz
+C|4128534|PR|Ventania
+C|4128559|PR|Vera Cruz do Oeste
+C|4128609|PR|Verê
+C|4128625|PR|Alto Paraíso
+C|4128633|PR|Doutor Ulysses
+C|4128658|PR|Virmond
+C|4128708|PR|Vitorino
+C|4128807|PR|Xambrê
+C|4200051|SC|Abdon Batista
+C|4200101|SC|Abelardo Luz
+C|4200200|SC|Agrolândia
+C|4200309|SC|Agronômica
+C|4200408|SC|Água Doce
+C|4200507|SC|Águas de Chapecó
+C|4200556|SC|Águas Frias
+C|4200606|SC|Águas Mornas
+C|4200705|SC|Alfredo Wagner
+C|4200754|SC|Alto Bela Vista
+C|4200804|SC|Anchieta
+C|4200903|SC|Angelina
+C|4201000|SC|Anita Garibaldi
+C|4201109|SC|Anitápolis
+C|4201208|SC|Antônio Carlos
+C|4201257|SC|Apiúna
+C|4201273|SC|Arabutã
+C|4201307|SC|Araquari
+C|4201406|SC|Araranguá
+C|4201505|SC|Armazém
+C|4201604|SC|Arroio Trinta
+C|4201653|SC|Arvoredo
+C|4201703|SC|Ascurra
+C|4201802|SC|Atalanta
+C|4201901|SC|Aurora
+C|4201950|SC|Balneário Arroio do Silva
+C|4202008|SC|Balneário Camboriú
+C|4202057|SC|Balneário Barra do Sul
+C|4202073|SC|Balneário Gaivota
+C|4202081|SC|Bandeirante
+C|4202099|SC|Barra Bonita
+C|4202107|SC|Barra Velha
+C|4202131|SC|Bela Vista do Toldo
+C|4202156|SC|Belmonte
+C|4202206|SC|Benedito Novo
+C|4202305|SC|Biguaçu
+C|4202404|SC|Blumenau
+C|4202438|SC|Bocaina do Sul
+C|4202453|SC|Bombinhas
+C|4202503|SC|Bom Jardim da Serra
+C|4202537|SC|Bom Jesus
+C|4202578|SC|Bom Jesus do Oeste
+C|4202602|SC|Bom Retiro
+C|4202701|SC|Botuverá
+C|4202800|SC|Braço do Norte
+C|4202859|SC|Braço do Trombudo
+C|4202875|SC|Brunópolis
+C|4202909|SC|Brusque
+C|4203006|SC|Caçador
+C|4203105|SC|Caibi
+C|4203154|SC|Calmon
+C|4203204|SC|Camboriú
+C|4203253|SC|Capão Alto
+C|4203303|SC|Campo Alegre
+C|4203402|SC|Campo Belo do Sul
+C|4203501|SC|Campo Erê
+C|4203600|SC|Campos Novos
+C|4203709|SC|Canelinha
+C|4203808|SC|Canoinhas
+C|4203907|SC|Capinzal
+C|4203956|SC|Capivari de Baixo
+C|4204004|SC|Catanduvas
+C|4204103|SC|Caxambu do Sul
+C|4204152|SC|Celso Ramos
+C|4204178|SC|Cerro Negro
+C|4204194|SC|Chapadão do Lageado
+C|4204202|SC|Chapecó
+C|4204251|SC|Cocal do Sul
+C|4204301|SC|Concórdia
+C|4204350|SC|Cordilheira Alta
+C|4204400|SC|Coronel Freitas
+C|4204459|SC|Coronel Martins
+C|4204509|SC|Corupá
+C|4204558|SC|Correia Pinto
+C|4204608|SC|Criciúma
+C|4204707|SC|Cunha Porã
+C|4204756|SC|Cunhataí
+C|4204806|SC|Curitibanos
+C|4204905|SC|Descanso
+C|4205001|SC|Dionísio Cerqueira
+C|4205100|SC|Dona Emma
+C|4205159|SC|Doutor Pedrinho
+C|4205175|SC|Entre Rios
+C|4205191|SC|Ermo
+C|4205209|SC|Erval Velho
+C|4205308|SC|Faxinal dos Guedes
+C|4205357|SC|Flor do Sertão
+C|4205407|SC|Florianópolis
+C|4205431|SC|Formosa do Sul
+C|4205456|SC|Forquilhinha
+C|4205506|SC|Fraiburgo
+C|4205555|SC|Frei Rogério
+C|4205605|SC|Galvão
+C|4205704|SC|Garopaba
+C|4205803|SC|Garuva
+C|4205902|SC|Gaspar
+C|4206009|SC|Governador Celso Ramos
+C|4206108|SC|Grão-Pará
+C|4206207|SC|Gravatal
+C|4206306|SC|Guabiruba
+C|4206405|SC|Guaraciaba
+C|4206504|SC|Guaramirim
+C|4206603|SC|Guarujá do Sul
+C|4206652|SC|Guatambú
+C|4206702|SC|Herval d'Oeste
+C|4206751|SC|Ibiam
+C|4206801|SC|Ibicaré
+C|4206900|SC|Ibirama
+C|4207007|SC|Içara
+C|4207106|SC|Ilhota
+C|4207205|SC|Imaruí
+C|4207304|SC|Imbituba
+C|4207403|SC|Imbuia
+C|4207502|SC|Indaial
+C|4207577|SC|Iomerê
+C|4207601|SC|Ipira
+C|4207650|SC|Iporã do Oeste
+C|4207684|SC|Ipuaçu
+C|4207700|SC|Ipumirim
+C|4207759|SC|Iraceminha
+C|4207809|SC|Irani
+C|4207858|SC|Irati
+C|4207908|SC|Irineópolis
+C|4208005|SC|Itá
+C|4208104|SC|Itaiópolis
+C|4208203|SC|Itajaí
+C|4208302|SC|Itapema
+C|4208401|SC|Itapiranga
+C|4208450|SC|Itapoá
+C|4208500|SC|Ituporanga
+C|4208609|SC|Jaborá
+C|4208708|SC|Jacinto Machado
+C|4208807|SC|Jaguaruna
+C|4208906|SC|Jaraguá do Sul
+C|4208955|SC|Jardinópolis
+C|4209003|SC|Joaçaba
+C|4209102|SC|Joinville
+C|4209151|SC|José Boiteux
+C|4209177|SC|Jupiá
+C|4209201|SC|Lacerdópolis
+C|4209300|SC|Lages
+C|4209409|SC|Laguna
+C|4209458|SC|Lajeado Grande
+C|4209508|SC|Laurentino
+C|4209607|SC|Lauro Müller
+C|4209706|SC|Lebon Régis
+C|4209805|SC|Leoberto Leal
+C|4209854|SC|Lindóia do Sul
+C|4209904|SC|Lontras
+C|4210001|SC|Luiz Alves
+C|4210035|SC|Luzerna
+C|4210050|SC|Macieira
+C|4210100|SC|Mafra
+C|4210209|SC|Major Gercino
+C|4210308|SC|Major Vieira
+C|4210407|SC|Maracajá
+C|4210506|SC|Maravilha
+C|4210555|SC|Marema
+C|4210605|SC|Massaranduba
+C|4210704|SC|Matos Costa
+C|4210803|SC|Meleiro
+C|4210852|SC|Mirim Doce
+C|4210902|SC|Modelo
+C|4211009|SC|Mondaí
+C|4211058|SC|Monte Carlo
+C|4211108|SC|Monte Castelo
+C|4211207|SC|Morro da Fumaça
+C|4211256|SC|Morro Grande
+C|4211306|SC|Navegantes
+C|4211405|SC|Nova Erechim
+C|4211454|SC|Nova Itaberaba
+C|4211504|SC|Nova Trento
+C|4211603|SC|Nova Veneza
+C|4211652|SC|Novo Horizonte
+C|4211702|SC|Orleans
+C|4211751|SC|Otacílio Costa
+C|4211801|SC|Ouro
+C|4211850|SC|Ouro Verde
+C|4211876|SC|Paial
+C|4211892|SC|Painel
+C|4211900|SC|Palhoça
+C|4212007|SC|Palma Sola
+C|4212056|SC|Palmeira
+C|4212106|SC|Palmitos
+C|4212205|SC|Papanduva
+C|4212239|SC|Paraíso
+C|4212254|SC|Passo de Torres
+C|4212270|SC|Passos Maia
+C|4212304|SC|Paulo Lopes
+C|4212403|SC|Pedras Grandes
+C|4212502|SC|Penha
+C|4212601|SC|Peritiba
+C|4212650|SC|Pescaria Brava
+C|4212700|SC|Petrolândia
+C|4212809|SC|Balneário Piçarras
+C|4212908|SC|Pinhalzinho
+C|4213005|SC|Pinheiro Preto
+C|4213104|SC|Piratuba
+C|4213153|SC|Planalto Alegre
+C|4213203|SC|Pomerode
+C|4213302|SC|Ponte Alta
+C|4213351|SC|Ponte Alta do Norte
+C|4213401|SC|Ponte Serrada
+C|4213500|SC|Porto Belo
+C|4213609|SC|Porto União
+C|4213708|SC|Pouso Redondo
+C|4213807|SC|Praia Grande
+C|4213906|SC|Presidente Castello Branco
+C|4214003|SC|Presidente Getúlio
+C|4214102|SC|Presidente Nereu
+C|4214151|SC|Princesa
+C|4214201|SC|Quilombo
+C|4214300|SC|Rancho Queimado
+C|4214409|SC|Rio das Antas
+C|4214508|SC|Rio do Campo
+C|4214607|SC|Rio do Oeste
+C|4214706|SC|Rio dos Cedros
+C|4214805|SC|Rio do Sul
+C|4214904|SC|Rio Fortuna
+C|4215000|SC|Rio Negrinho
+C|4215059|SC|Rio Rufino
+C|4215075|SC|Riqueza
+C|4215109|SC|Rodeio
+C|4215208|SC|Romelândia
+C|4215307|SC|Salete
+C|4215356|SC|Saltinho
+C|4215406|SC|Salto Veloso
+C|4215455|SC|Sangão
+C|4215505|SC|Santa Cecília
+C|4215554|SC|Santa Helena
+C|4215604|SC|Santa Rosa de Lima
+C|4215653|SC|Santa Rosa do Sul
+C|4215679|SC|Santa Terezinha
+C|4215687|SC|Santa Terezinha do Progresso
+C|4215695|SC|Santiago do Sul
+C|4215703|SC|Santo Amaro da Imperatriz
+C|4215752|SC|São Bernardino
+C|4215802|SC|São Bento do Sul
+C|4215901|SC|São Bonifácio
+C|4216008|SC|São Carlos
+C|4216057|SC|São Cristóvão do Sul
+C|4216107|SC|São Domingos
+C|4216206|SC|São Francisco do Sul
+C|4216255|SC|São João do Oeste
+C|4216305|SC|São João Batista
+C|4216354|SC|São João do Itaperiú
+C|4216404|SC|São João do Sul
+C|4216503|SC|São Joaquim
+C|4216602|SC|São José
+C|4216701|SC|São José do Cedro
+C|4216800|SC|São José do Cerrito
+C|4216909|SC|São Lourenço do Oeste
+C|4217006|SC|São Ludgero
+C|4217105|SC|São Martinho
+C|4217154|SC|São Miguel da Boa Vista
+C|4217204|SC|São Miguel do Oeste
+C|4217253|SC|São Pedro de Alcântara
+C|4217303|SC|Saudades
+C|4217402|SC|Schroeder
+C|4217501|SC|Seara
+C|4217550|SC|Serra Alta
+C|4217600|SC|Siderópolis
+C|4217709|SC|Sombrio
+C|4217758|SC|Sul Brasil
+C|4217808|SC|Taió
+C|4217907|SC|Tangará
+C|4217956|SC|Tigrinhos
+C|4218004|SC|Tijucas
+C|4218103|SC|Timbé do Sul
+C|4218202|SC|Timbó
+C|4218251|SC|Timbó Grande
+C|4218301|SC|Três Barras
+C|4218350|SC|Treviso
+C|4218400|SC|Treze de Maio
+C|4218509|SC|Treze Tílias
+C|4218608|SC|Trombudo Central
+C|4218707|SC|Tubarão
+C|4218756|SC|Tunápolis
+C|4218806|SC|Turvo
+C|4218855|SC|União do Oeste
+C|4218905|SC|Urubici
+C|4218954|SC|Urupema
+C|4219002|SC|Urussanga
+C|4219101|SC|Vargeão
+C|4219150|SC|Vargem
+C|4219176|SC|Vargem Bonita
+C|4219200|SC|Vidal Ramos
+C|4219309|SC|Videira
+C|4219358|SC|Vitor Meireles
+C|4219408|SC|Witmarsum
+C|4219507|SC|Xanxerê
+C|4219606|SC|Xavantina
+C|4219705|SC|Xaxim
+C|4219853|SC|Zortéa
+C|4220000|SC|Balneário Rincão
+C|4300034|RS|Aceguá
+C|4300059|RS|Água Santa
+C|4300109|RS|Agudo
+C|4300208|RS|Ajuricaba
+C|4300307|RS|Alecrim
+C|4300406|RS|Alegrete
+C|4300455|RS|Alegria
+C|4300471|RS|Almirante Tamandaré do Sul
+C|4300505|RS|Alpestre
+C|4300554|RS|Alto Alegre
+C|4300570|RS|Alto Feliz
+C|4300604|RS|Alvorada
+C|4300638|RS|Amaral Ferrador
+C|4300646|RS|Ametista do Sul
+C|4300661|RS|André da Rocha
+C|4300703|RS|Anta Gorda
+C|4300802|RS|Antônio Prado
+C|4300851|RS|Arambaré
+C|4300877|RS|Araricá
+C|4300901|RS|Aratiba
+C|4301008|RS|Arroio do Meio
+C|4301057|RS|Arroio do Sal
+C|4301073|RS|Arroio do Padre
+C|4301107|RS|Arroio dos Ratos
+C|4301206|RS|Arroio do Tigre
+C|4301305|RS|Arroio Grande
+C|4301404|RS|Arvorezinha
+C|4301503|RS|Augusto Pestana
+C|4301552|RS|Áurea
+C|4301602|RS|Bagé
+C|4301636|RS|Balneário Pinhal
+C|4301651|RS|Barão
+C|4301701|RS|Barão de Cotegipe
+C|4301750|RS|Barão do Triunfo
+C|4301800|RS|Barracão
+C|4301859|RS|Barra do Guarita
+C|4301875|RS|Barra do Quaraí
+C|4301909|RS|Barra do Ribeiro
+C|4301925|RS|Barra do Rio Azul
+C|4301958|RS|Barra Funda
+C|4302006|RS|Barros Cassal
+C|4302055|RS|Benjamin Constant do Sul
+C|4302105|RS|Bento Gonçalves
+C|4302154|RS|Boa Vista das Missões
+C|4302204|RS|Boa Vista do Buricá
+C|4302220|RS|Boa Vista do Cadeado
+C|4302238|RS|Boa Vista do Incra
+C|4302253|RS|Boa Vista do Sul
+C|4302303|RS|Bom Jesus
+C|4302352|RS|Bom Princípio
+C|4302378|RS|Bom Progresso
+C|4302402|RS|Bom Retiro do Sul
+C|4302451|RS|Boqueirão do Leão
+C|4302501|RS|Bossoroca
+C|4302584|RS|Bozano
+C|4302600|RS|Braga
+C|4302659|RS|Brochier
+C|4302709|RS|Butiá
+C|4302808|RS|Caçapava do Sul
+C|4302907|RS|Cacequi
+C|4303004|RS|Cachoeira do Sul
+C|4303103|RS|Cachoeirinha
+C|4303202|RS|Cacique Doble
+C|4303301|RS|Caibaté
+C|4303400|RS|Caiçara
+C|4303509|RS|Camaquã
+C|4303558|RS|Camargo
+C|4303608|RS|Cambará do Sul
+C|4303673|RS|Campestre da Serra
+C|4303707|RS|Campina das Missões
+C|4303806|RS|Campinas do Sul
+C|4303905|RS|Campo Bom
+C|4304002|RS|Campo Novo
+C|4304101|RS|Campos Borges
+C|4304200|RS|Candelária
+C|4304309|RS|Cândido Godói
+C|4304358|RS|Candiota
+C|4304408|RS|Canela
+C|4304507|RS|Canguçu
+C|4304606|RS|Canoas
+C|4304614|RS|Canudos do Vale
+C|4304622|RS|Capão Bonito do Sul
+C|4304630|RS|Capão da Canoa
+C|4304655|RS|Capão do Cipó
+C|4304663|RS|Capão do Leão
+C|4304671|RS|Capivari do Sul
+C|4304689|RS|Capela de Santana
+C|4304697|RS|Capitão
+C|4304705|RS|Carazinho
+C|4304713|RS|Caraá
+C|4304804|RS|Carlos Barbosa
+C|4304853|RS|Carlos Gomes
+C|4304903|RS|Casca
+C|4304952|RS|Caseiros
+C|4305009|RS|Catuípe
+C|4305108|RS|Caxias do Sul
+C|4305116|RS|Centenário
+C|4305124|RS|Cerrito
+C|4305132|RS|Cerro Branco
+C|4305157|RS|Cerro Grande
+C|4305173|RS|Cerro Grande do Sul
+C|4305207|RS|Cerro Largo
+C|4305306|RS|Chapada
+C|4305355|RS|Charqueadas
+C|4305371|RS|Charrua
+C|4305405|RS|Chiapetta
+C|4305439|RS|Chuí
+C|4305447|RS|Chuvisca
+C|4305454|RS|Cidreira
+C|4305504|RS|Ciríaco
+C|4305587|RS|Colinas
+C|4305603|RS|Colorado
+C|4305702|RS|Condor
+C|4305801|RS|Constantina
+C|4305835|RS|Coqueiro Baixo
+C|4305850|RS|Coqueiros do Sul
+C|4305871|RS|Coronel Barros
+C|4305900|RS|Coronel Bicaco
+C|4305934|RS|Coronel Pilar
+C|4305959|RS|Cotiporã
+C|4305975|RS|Coxilha
+C|4306007|RS|Crissiumal
+C|4306056|RS|Cristal
+C|4306072|RS|Cristal do Sul
+C|4306106|RS|Cruz Alta
+C|4306130|RS|Cruzaltense
+C|4306205|RS|Cruzeiro do Sul
+C|4306304|RS|David Canabarro
+C|4306320|RS|Derrubadas
+C|4306353|RS|Dezesseis de Novembro
+C|4306379|RS|Dilermando de Aguiar
+C|4306403|RS|Dois Irmãos
+C|4306429|RS|Dois Irmãos das Missões
+C|4306452|RS|Dois Lajeados
+C|4306502|RS|Dom Feliciano
+C|4306551|RS|Dom Pedro de Alcântara
+C|4306601|RS|Dom Pedrito
+C|4306700|RS|Dona Francisca
+C|4306734|RS|Doutor Maurício Cardoso
+C|4306759|RS|Doutor Ricardo
+C|4306767|RS|Eldorado do Sul
+C|4306809|RS|Encantado
+C|4306908|RS|Encruzilhada do Sul
+C|4306924|RS|Engenho Velho
+C|4306932|RS|Entre-Ijuís
+C|4306957|RS|Entre Rios do Sul
+C|4306973|RS|Erebango
+C|4307005|RS|Erechim
+C|4307054|RS|Ernestina
+C|4307104|RS|Herval
+C|4307203|RS|Erval Grande
+C|4307302|RS|Erval Seco
+C|4307401|RS|Esmeralda
+C|4307450|RS|Esperança do Sul
+C|4307500|RS|Espumoso
+C|4307559|RS|Estação
+C|4307609|RS|Estância Velha
+C|4307708|RS|Esteio
+C|4307807|RS|Estrela
+C|4307815|RS|Estrela Velha
+C|4307831|RS|Eugênio de Castro
+C|4307864|RS|Fagundes Varela
+C|4307906|RS|Farroupilha
+C|4308003|RS|Faxinal do Soturno
+C|4308052|RS|Faxinalzinho
+C|4308078|RS|Fazenda Vilanova
+C|4308102|RS|Feliz
+C|4308201|RS|Flores da Cunha
+C|4308250|RS|Floriano Peixoto
+C|4308300|RS|Fontoura Xavier
+C|4308409|RS|Formigueiro
+C|4308433|RS|Forquetinha
+C|4308458|RS|Fortaleza dos Valos
+C|4308508|RS|Frederico Westphalen
+C|4308607|RS|Garibaldi
+C|4308656|RS|Garruchos
+C|4308706|RS|Gaurama
+C|4308805|RS|General Câmara
+C|4308854|RS|Gentil
+C|4308904|RS|Getúlio Vargas
+C|4309001|RS|Giruá
+C|4309050|RS|Glorinha
+C|4309100|RS|Gramado
+C|4309126|RS|Gramado dos Loureiros
+C|4309159|RS|Gramado Xavier
+C|4309209|RS|Gravataí
+C|4309258|RS|Guabiju
+C|4309308|RS|Guaíba
+C|4309407|RS|Guaporé
+C|4309506|RS|Guarani das Missões
+C|4309555|RS|Harmonia
+C|4309571|RS|Herveiras
+C|4309605|RS|Horizontina
+C|4309654|RS|Hulha Negra
+C|4309704|RS|Humaitá
+C|4309753|RS|Ibarama
+C|4309803|RS|Ibiaçá
+C|4309902|RS|Ibiraiaras
+C|4309951|RS|Ibirapuitã
+C|4310009|RS|Ibirubá
+C|4310108|RS|Igrejinha
+C|4310207|RS|Ijuí
+C|4310306|RS|Ilópolis
+C|4310330|RS|Imbé
+C|4310363|RS|Imigrante
+C|4310405|RS|Independência
+C|4310413|RS|Inhacorá
+C|4310439|RS|Ipê
+C|4310462|RS|Ipiranga do Sul
+C|4310504|RS|Iraí
+C|4310538|RS|Itaara
+C|4310553|RS|Itacurubi
+C|4310579|RS|Itapuca
+C|4310603|RS|Itaqui
+C|4310652|RS|Itati
+C|4310702|RS|Itatiba do Sul
+C|4310751|RS|Ivorá
+C|4310801|RS|Ivoti
+C|4310850|RS|Jaboticaba
+C|4310876|RS|Jacuizinho
+C|4310900|RS|Jacutinga
+C|4311007|RS|Jaguarão
+C|4311106|RS|Jaguari
+C|4311122|RS|Jaquirana
+C|4311130|RS|Jari
+C|4311155|RS|Jóia
+C|4311205|RS|Júlio de Castilhos
+C|4311239|RS|Lagoa Bonita do Sul
+C|4311254|RS|Lagoão
+C|4311270|RS|Lagoa dos Três Cantos
+C|4311304|RS|Lagoa Vermelha
+C|4311403|RS|Lajeado
+C|4311429|RS|Lajeado do Bugre
+C|4311502|RS|Lavras do Sul
+C|4311601|RS|Liberato Salzano
+C|4311627|RS|Lindolfo Collor
+C|4311643|RS|Linha Nova
+C|4311700|RS|Machadinho
+C|4311718|RS|Maçambará
+C|4311734|RS|Mampituba
+C|4311759|RS|Manoel Viana
+C|4311775|RS|Maquiné
+C|4311791|RS|Maratá
+C|4311809|RS|Marau
+C|4311908|RS|Marcelino Ramos
+C|4311981|RS|Mariana Pimentel
+C|4312005|RS|Mariano Moro
+C|4312054|RS|Marques de Souza
+C|4312104|RS|Mata
+C|4312138|RS|Mato Castelhano
+C|4312153|RS|Mato Leitão
+C|4312179|RS|Mato Queimado
+C|4312203|RS|Maximiliano de Almeida
+C|4312252|RS|Minas do Leão
+C|4312302|RS|Miraguaí
+C|4312351|RS|Montauri
+C|4312377|RS|Monte Alegre dos Campos
+C|4312385|RS|Monte Belo do Sul
+C|4312401|RS|Montenegro
+C|4312427|RS|Mormaço
+C|4312443|RS|Morrinhos do Sul
+C|4312450|RS|Morro Redondo
+C|4312476|RS|Morro Reuter
+C|4312500|RS|Mostardas
+C|4312609|RS|Muçum
+C|4312617|RS|Muitos Capões
+C|4312625|RS|Muliterno
+C|4312658|RS|Não-Me-Toque
+C|4312674|RS|Nicolau Vergueiro
+C|4312708|RS|Nonoai
+C|4312757|RS|Nova Alvorada
+C|4312807|RS|Nova Araçá
+C|4312906|RS|Nova Bassano
+C|4312955|RS|Nova Boa Vista
+C|4313003|RS|Nova Bréscia
+C|4313011|RS|Nova Candelária
+C|4313037|RS|Nova Esperança do Sul
+C|4313060|RS|Nova Hartz
+C|4313086|RS|Nova Pádua
+C|4313102|RS|Nova Palma
+C|4313201|RS|Nova Petrópolis
+C|4313300|RS|Nova Prata
+C|4313334|RS|Nova Ramada
+C|4313359|RS|Nova Roma do Sul
+C|4313375|RS|Nova Santa Rita
+C|4313391|RS|Novo Cabrais
+C|4313409|RS|Novo Hamburgo
+C|4313425|RS|Novo Machado
+C|4313441|RS|Novo Tiradentes
+C|4313466|RS|Novo Xingu
+C|4313490|RS|Novo Barreiro
+C|4313508|RS|Osório
+C|4313607|RS|Paim Filho
+C|4313656|RS|Palmares do Sul
+C|4313706|RS|Palmeira das Missões
+C|4313805|RS|Palmitinho
+C|4313904|RS|Panambi
+C|4313953|RS|Pantano Grande
+C|4314001|RS|Paraí
+C|4314027|RS|Paraíso do Sul
+C|4314035|RS|Pareci Novo
+C|4314050|RS|Parobé
+C|4314068|RS|Passa Sete
+C|4314076|RS|Passo do Sobrado
+C|4314100|RS|Passo Fundo
+C|4314134|RS|Paulo Bento
+C|4314159|RS|Paverama
+C|4314175|RS|Pedras Altas
+C|4314209|RS|Pedro Osório
+C|4314308|RS|Pejuçara
+C|4314407|RS|Pelotas
+C|4314423|RS|Picada Café
+C|4314456|RS|Pinhal
+C|4314464|RS|Pinhal da Serra
+C|4314472|RS|Pinhal Grande
+C|4314498|RS|Pinheirinho do Vale
+C|4314506|RS|Pinheiro Machado
+C|4314548|RS|Pinto Bandeira
+C|4314555|RS|Pirapó
+C|4314605|RS|Piratini
+C|4314704|RS|Planalto
+C|4314753|RS|Poço das Antas
+C|4314779|RS|Pontão
+C|4314787|RS|Ponte Preta
+C|4314803|RS|Portão
+C|4314902|RS|Porto Alegre
+C|4315008|RS|Porto Lucena
+C|4315057|RS|Porto Mauá
+C|4315073|RS|Porto Vera Cruz
+C|4315107|RS|Porto Xavier
+C|4315131|RS|Pouso Novo
+C|4315149|RS|Presidente Lucena
+C|4315156|RS|Progresso
+C|4315172|RS|Protásio Alves
+C|4315206|RS|Putinga
+C|4315305|RS|Quaraí
+C|4315313|RS|Quatro Irmãos
+C|4315321|RS|Quevedos
+C|4315354|RS|Quinze de Novembro
+C|4315404|RS|Redentora
+C|4315453|RS|Relvado
+C|4315503|RS|Restinga Sêca
+C|4315552|RS|Rio dos Índios
+C|4315602|RS|Rio Grande
+C|4315701|RS|Rio Pardo
+C|4315750|RS|Riozinho
+C|4315800|RS|Roca Sales
+C|4315909|RS|Rodeio Bonito
+C|4315958|RS|Rolador
+C|4316006|RS|Rolante
+C|4316105|RS|Ronda Alta
+C|4316204|RS|Rondinha
+C|4316303|RS|Roque Gonzales
+C|4316402|RS|Rosário do Sul
+C|4316428|RS|Sagrada Família
+C|4316436|RS|Saldanha Marinho
+C|4316451|RS|Salto do Jacuí
+C|4316477|RS|Salvador das Missões
+C|4316501|RS|Salvador do Sul
+C|4316600|RS|Sananduva
+C|4316709|RS|Santa Bárbara do Sul
+C|4316733|RS|Santa Cecília do Sul
+C|4316758|RS|Santa Clara do Sul
+C|4316808|RS|Santa Cruz do Sul
+C|4316907|RS|Santa Maria
+C|4316956|RS|Santa Maria do Herval
+C|4316972|RS|Santa Margarida do Sul
+C|4317004|RS|Santana da Boa Vista
+C|4317103|RS|Sant'Ana do Livramento
+C|4317202|RS|Santa Rosa
+C|4317251|RS|Santa Tereza
+C|4317301|RS|Santa Vitória do Palmar
+C|4317400|RS|Santiago
+C|4317509|RS|Santo Ângelo
+C|4317558|RS|Santo Antônio do Palma
+C|4317608|RS|Santo Antônio da Patrulha
+C|4317707|RS|Santo Antônio das Missões
+C|4317756|RS|Santo Antônio do Planalto
+C|4317806|RS|Santo Augusto
+C|4317905|RS|Santo Cristo
+C|4317954|RS|Santo Expedito do Sul
+C|4318002|RS|São Borja
+C|4318051|RS|São Domingos do Sul
+C|4318101|RS|São Francisco de Assis
+C|4318200|RS|São Francisco de Paula
+C|4318309|RS|São Gabriel
+C|4318408|RS|São Jerônimo
+C|4318424|RS|São João da Urtiga
+C|4318432|RS|São João do Polêsine
+C|4318440|RS|São Jorge
+C|4318457|RS|São José das Missões
+C|4318465|RS|São José do Herval
+C|4318481|RS|São José do Hortêncio
+C|4318499|RS|São José do Inhacorá
+C|4318507|RS|São José do Norte
+C|4318606|RS|São José do Ouro
+C|4318614|RS|São José do Sul
+C|4318622|RS|São José dos Ausentes
+C|4318705|RS|São Leopoldo
+C|4318804|RS|São Lourenço do Sul
+C|4318903|RS|São Luiz Gonzaga
+C|4319000|RS|São Marcos
+C|4319109|RS|São Martinho
+C|4319125|RS|São Martinho da Serra
+C|4319158|RS|São Miguel das Missões
+C|4319208|RS|São Nicolau
+C|4319307|RS|São Paulo das Missões
+C|4319356|RS|São Pedro da Serra
+C|4319364|RS|São Pedro das Missões
+C|4319372|RS|São Pedro do Butiá
+C|4319406|RS|São Pedro do Sul
+C|4319505|RS|São Sebastião do Caí
+C|4319604|RS|São Sepé
+C|4319703|RS|São Valentim
+C|4319711|RS|São Valentim do Sul
+C|4319737|RS|São Valério do Sul
+C|4319752|RS|São Vendelino
+C|4319802|RS|São Vicente do Sul
+C|4319901|RS|Sapiranga
+C|4320008|RS|Sapucaia do Sul
+C|4320107|RS|Sarandi
+C|4320206|RS|Seberi
+C|4320230|RS|Sede Nova
+C|4320263|RS|Segredo
+C|4320305|RS|Selbach
+C|4320321|RS|Senador Salgado Filho
+C|4320354|RS|Sentinela do Sul
+C|4320404|RS|Serafina Corrêa
+C|4320453|RS|Sério
+C|4320503|RS|Sertão
+C|4320552|RS|Sertão Santana
+C|4320578|RS|Sete de Setembro
+C|4320602|RS|Severiano de Almeida
+C|4320651|RS|Silveira Martins
+C|4320677|RS|Sinimbu
+C|4320701|RS|Sobradinho
+C|4320800|RS|Soledade
+C|4320859|RS|Tabaí
+C|4320909|RS|Tapejara
+C|4321006|RS|Tapera
+C|4321105|RS|Tapes
+C|4321204|RS|Taquara
+C|4321303|RS|Taquari
+C|4321329|RS|Taquaruçu do Sul
+C|4321352|RS|Tavares
+C|4321402|RS|Tenente Portela
+C|4321436|RS|Terra de Areia
+C|4321451|RS|Teutônia
+C|4321469|RS|Tio Hugo
+C|4321477|RS|Tiradentes do Sul
+C|4321493|RS|Toropi
+C|4321501|RS|Torres
+C|4321600|RS|Tramandaí
+C|4321626|RS|Travesseiro
+C|4321634|RS|Três Arroios
+C|4321667|RS|Três Cachoeiras
+C|4321709|RS|Três Coroas
+C|4321808|RS|Três de Maio
+C|4321832|RS|Três Forquilhas
+C|4321857|RS|Três Palmeiras
+C|4321907|RS|Três Passos
+C|4321956|RS|Trindade do Sul
+C|4322004|RS|Triunfo
+C|4322103|RS|Tucunduva
+C|4322152|RS|Tunas
+C|4322186|RS|Tupanci do Sul
+C|4322202|RS|Tupanciretã
+C|4322251|RS|Tupandi
+C|4322301|RS|Tuparendi
+C|4322327|RS|Turuçu
+C|4322343|RS|Ubiretama
+C|4322350|RS|União da Serra
+C|4322376|RS|Unistalda
+C|4322400|RS|Uruguaiana
+C|4322509|RS|Vacaria
+C|4322525|RS|Vale Verde
+C|4322533|RS|Vale do Sol
+C|4322541|RS|Vale Real
+C|4322558|RS|Vanini
+C|4322608|RS|Venâncio Aires
+C|4322707|RS|Vera Cruz
+C|4322806|RS|Veranópolis
+C|4322855|RS|Vespasiano Corrêa
+C|4322905|RS|Viadutos
+C|4323002|RS|Viamão
+C|4323101|RS|Vicente Dutra
+C|4323200|RS|Victor Graeff
+C|4323309|RS|Vila Flores
+C|4323358|RS|Vila Lângaro
+C|4323408|RS|Vila Maria
+C|4323457|RS|Vila Nova do Sul
+C|4323507|RS|Vista Alegre
+C|4323606|RS|Vista Alegre do Prata
+C|4323705|RS|Vista Gaúcha
+C|4323754|RS|Vitória das Missões
+C|4323770|RS|Westfália
+C|4323804|RS|Xangri-lá
+C|5000203|MS|Água Clara
+C|5000252|MS|Alcinópolis
+C|5000609|MS|Amambai
+C|5000708|MS|Anastácio
+C|5000807|MS|Anaurilândia
+C|5000856|MS|Angélica
+C|5000906|MS|Antônio João
+C|5001003|MS|Aparecida do Taboado
+C|5001102|MS|Aquidauana
+C|5001243|MS|Aral Moreira
+C|5001508|MS|Bandeirantes
+C|5001904|MS|Bataguassu
+C|5002001|MS|Batayporã
+C|5002100|MS|Bela Vista
+C|5002159|MS|Bodoquena
+C|5002209|MS|Bonito
+C|5002308|MS|Brasilândia
+C|5002407|MS|Caarapó
+C|5002605|MS|Camapuã
+C|5002704|MS|Campo Grande
+C|5002803|MS|Caracol
+C|5002902|MS|Cassilândia
+C|5002951|MS|Chapadão do Sul
+C|5003108|MS|Corguinho
+C|5003157|MS|Coronel Sapucaia
+C|5003207|MS|Corumbá
+C|5003256|MS|Costa Rica
+C|5003306|MS|Coxim
+C|5003454|MS|Deodápolis
+C|5003488|MS|Dois Irmãos do Buriti
+C|5003504|MS|Douradina
+C|5003702|MS|Dourados
+C|5003751|MS|Eldorado
+C|5003801|MS|Fátima do Sul
+C|5003900|MS|Figueirão
+C|5004007|MS|Glória de Dourados
+C|5004106|MS|Guia Lopes da Laguna
+C|5004304|MS|Iguatemi
+C|5004403|MS|Inocência
+C|5004502|MS|Itaporã
+C|5004601|MS|Itaquiraí
+C|5004700|MS|Ivinhema
+C|5004809|MS|Japorã
+C|5004908|MS|Jaraguari
+C|5005004|MS|Jardim
+C|5005103|MS|Jateí
+C|5005152|MS|Juti
+C|5005202|MS|Ladário
+C|5005251|MS|Laguna Carapã
+C|5005400|MS|Maracaju
+C|5005608|MS|Miranda
+C|5005681|MS|Mundo Novo
+C|5005707|MS|Naviraí
+C|5005806|MS|Nioaque
+C|5006002|MS|Nova Alvorada do Sul
+C|5006200|MS|Nova Andradina
+C|5006259|MS|Novo Horizonte do Sul
+C|5006275|MS|Paraíso das Águas
+C|5006309|MS|Paranaíba
+C|5006358|MS|Paranhos
+C|5006408|MS|Pedro Gomes
+C|5006606|MS|Ponta Porã
+C|5006903|MS|Porto Murtinho
+C|5007109|MS|Ribas do Rio Pardo
+C|5007208|MS|Rio Brilhante
+C|5007307|MS|Rio Negro
+C|5007406|MS|Rio Verde de Mato Grosso
+C|5007505|MS|Rochedo
+C|5007554|MS|Santa Rita do Pardo
+C|5007695|MS|São Gabriel do Oeste
+C|5007703|MS|Sete Quedas
+C|5007802|MS|Selvíria
+C|5007901|MS|Sidrolândia
+C|5007935|MS|Sonora
+C|5007950|MS|Tacuru
+C|5007976|MS|Taquarussu
+C|5008008|MS|Terenos
+C|5008305|MS|Três Lagoas
+C|5008404|MS|Vicentina
+C|5100102|MT|Acorizal
+C|5100201|MT|Água Boa
+C|5100250|MT|Alta Floresta
+C|5100300|MT|Alto Araguaia
+C|5100359|MT|Alto Boa Vista
+C|5100409|MT|Alto Garças
+C|5100508|MT|Alto Paraguai
+C|5100607|MT|Alto Taquari
+C|5100805|MT|Apiacás
+C|5101001|MT|Araguaiana
+C|5101209|MT|Araguainha
+C|5101258|MT|Araputanga
+C|5101308|MT|Arenápolis
+C|5101407|MT|Aripuanã
+C|5101605|MT|Barão de Melgaço
+C|5101704|MT|Barra do Bugres
+C|5101803|MT|Barra do Garças
+C|5101837|MT|Boa Esperança do Norte
+C|5101852|MT|Bom Jesus do Araguaia
+C|5101902|MT|Brasnorte
+C|5102504|MT|Cáceres
+C|5102603|MT|Campinápolis
+C|5102637|MT|Campo Novo do Parecis
+C|5102678|MT|Campo Verde
+C|5102686|MT|Campos de Júlio
+C|5102694|MT|Canabrava do Norte
+C|5102702|MT|Canarana
+C|5102793|MT|Carlinda
+C|5102850|MT|Castanheira
+C|5103007|MT|Chapada dos Guimarães
+C|5103056|MT|Cláudia
+C|5103106|MT|Cocalinho
+C|5103205|MT|Colíder
+C|5103254|MT|Colniza
+C|5103304|MT|Comodoro
+C|5103353|MT|Confresa
+C|5103361|MT|Conquista D'Oeste
+C|5103379|MT|Cotriguaçu
+C|5103403|MT|Cuiabá
+C|5103437|MT|Curvelândia
+C|5103452|MT|Denise
+C|5103502|MT|Diamantino
+C|5103601|MT|Dom Aquino
+C|5103700|MT|Feliz Natal
+C|5103809|MT|Figueirópolis D'Oeste
+C|5103858|MT|Gaúcha do Norte
+C|5103908|MT|General Carneiro
+C|5103957|MT|Glória D'Oeste
+C|5104104|MT|Guarantã do Norte
+C|5104203|MT|Guiratinga
+C|5104500|MT|Indiavaí
+C|5104526|MT|Ipiranga do Norte
+C|5104542|MT|Itanhangá
+C|5104559|MT|Itaúba
+C|5104609|MT|Itiquira
+C|5104807|MT|Jaciara
+C|5104906|MT|Jangada
+C|5105002|MT|Jauru
+C|5105101|MT|Juara
+C|5105150|MT|Juína
+C|5105176|MT|Juruena
+C|5105200|MT|Juscimeira
+C|5105234|MT|Lambari D'Oeste
+C|5105259|MT|Lucas do Rio Verde
+C|5105309|MT|Luciara
+C|5105507|MT|Vila Bela da Santíssima Trindade
+C|5105580|MT|Marcelândia
+C|5105606|MT|Matupá
+C|5105622|MT|Mirassol d'Oeste
+C|5105903|MT|Nobres
+C|5106000|MT|Nortelândia
+C|5106109|MT|Nossa Senhora do Livramento
+C|5106158|MT|Nova Bandeirantes
+C|5106174|MT|Nova Nazaré
+C|5106182|MT|Nova Lacerda
+C|5106190|MT|Nova Santa Helena
+C|5106208|MT|Nova Brasilândia
+C|5106216|MT|Nova Canaã do Norte
+C|5106224|MT|Nova Mutum
+C|5106232|MT|Nova Olímpia
+C|5106240|MT|Nova Ubiratã
+C|5106257|MT|Nova Xavantina
+C|5106265|MT|Novo Mundo
+C|5106273|MT|Novo Horizonte do Norte
+C|5106281|MT|Novo São Joaquim
+C|5106299|MT|Paranaíta
+C|5106307|MT|Paranatinga
+C|5106315|MT|Novo Santo Antônio
+C|5106372|MT|Pedra Preta
+C|5106422|MT|Peixoto de Azevedo
+C|5106455|MT|Planalto da Serra
+C|5106505|MT|Poconé
+C|5106653|MT|Pontal do Araguaia
+C|5106703|MT|Ponte Branca
+C|5106752|MT|Pontes e Lacerda
+C|5106778|MT|Porto Alegre do Norte
+C|5106802|MT|Porto dos Gaúchos
+C|5106828|MT|Porto Esperidião
+C|5106851|MT|Porto Estrela
+C|5107008|MT|Poxoréu
+C|5107040|MT|Primavera do Leste
+C|5107065|MT|Querência
+C|5107107|MT|São José dos Quatro Marcos
+C|5107156|MT|Reserva do Cabaçal
+C|5107180|MT|Ribeirão Cascalheira
+C|5107198|MT|Ribeirãozinho
+C|5107206|MT|Rio Branco
+C|5107248|MT|Santa Carmem
+C|5107263|MT|Santo Afonso
+C|5107297|MT|São José do Povo
+C|5107305|MT|São José do Rio Claro
+C|5107354|MT|São José do Xingu
+C|5107404|MT|São Pedro da Cipa
+C|5107578|MT|Rondolândia
+C|5107602|MT|Rondonópolis
+C|5107701|MT|Rosário Oeste
+C|5107743|MT|Santa Cruz do Xingu
+C|5107750|MT|Salto do Céu
+C|5107768|MT|Santa Rita do Trivelato
+C|5107776|MT|Santa Terezinha
+C|5107792|MT|Santo Antônio do Leste
+C|5107800|MT|Santo Antônio de Leverger
+C|5107859|MT|São Félix do Araguaia
+C|5107875|MT|Sapezal
+C|5107883|MT|Serra Nova Dourada
+C|5107909|MT|Sinop
+C|5107925|MT|Sorriso
+C|5107941|MT|Tabaporã
+C|5107958|MT|Tangará da Serra
+C|5108006|MT|Tapurah
+C|5108055|MT|Terra Nova do Norte
+C|5108105|MT|Tesouro
+C|5108204|MT|Torixoréu
+C|5108303|MT|União do Sul
+C|5108352|MT|Vale de São Domingos
+C|5108402|MT|Várzea Grande
+C|5108501|MT|Vera
+C|5108600|MT|Vila Rica
+C|5108808|MT|Nova Guarita
+C|5108857|MT|Nova Marilândia
+C|5108907|MT|Nova Maringá
+C|5108956|MT|Nova Monte Verde
+C|5200050|GO|Abadia de Goiás
+C|5200100|GO|Abadiânia
+C|5200134|GO|Acreúna
+C|5200159|GO|Adelândia
+C|5200175|GO|Água Fria de Goiás
+C|5200209|GO|Água Limpa
+C|5200258|GO|Águas Lindas de Goiás
+C|5200308|GO|Alexânia
+C|5200506|GO|Aloândia
+C|5200555|GO|Alto Horizonte
+C|5200605|GO|Alto Paraíso de Goiás
+C|5200803|GO|Alvorada do Norte
+C|5200829|GO|Amaralina
+C|5200852|GO|Americano do Brasil
+C|5200902|GO|Amorinópolis
+C|5201108|GO|Anápolis
+C|5201207|GO|Anhanguera
+C|5201306|GO|Anicuns
+C|5201405|GO|Aparecida de Goiânia
+C|5201454|GO|Aparecida do Rio Doce
+C|5201504|GO|Aporé
+C|5201603|GO|Araçu
+C|5201702|GO|Aragarças
+C|5201801|GO|Aragoiânia
+C|5202155|GO|Araguapaz
+C|5202353|GO|Arenópolis
+C|5202502|GO|Aruanã
+C|5202601|GO|Aurilândia
+C|5202809|GO|Avelinópolis
+C|5203104|GO|Baliza
+C|5203203|GO|Barro Alto
+C|5203302|GO|Bela Vista de Goiás
+C|5203401|GO|Bom Jardim de Goiás
+C|5203500|GO|Bom Jesus de Goiás
+C|5203559|GO|Bonfinópolis
+C|5203575|GO|Bonópolis
+C|5203609|GO|Brazabrantes
+C|5203807|GO|Britânia
+C|5203906|GO|Buriti Alegre
+C|5203939|GO|Buriti de Goiás
+C|5203962|GO|Buritinópolis
+C|5204003|GO|Cabeceiras
+C|5204102|GO|Cachoeira Alta
+C|5204201|GO|Cachoeira de Goiás
+C|5204250|GO|Cachoeira Dourada
+C|5204300|GO|Caçu
+C|5204409|GO|Caiapônia
+C|5204508|GO|Caldas Novas
+C|5204557|GO|Caldazinha
+C|5204607|GO|Campestre de Goiás
+C|5204656|GO|Campinaçu
+C|5204706|GO|Campinorte
+C|5204805|GO|Campo Alegre de Goiás
+C|5204854|GO|Campo Limpo de Goiás
+C|5204904|GO|Campos Belos
+C|5204953|GO|Campos Verdes
+C|5205000|GO|Carmo do Rio Verde
+C|5205059|GO|Castelândia
+C|5205109|GO|Catalão
+C|5205208|GO|Caturaí
+C|5205307|GO|Cavalcante
+C|5205406|GO|Ceres
+C|5205455|GO|Cezarina
+C|5205471|GO|Chapadão do Céu
+C|5205497|GO|Cidade Ocidental
+C|5205513|GO|Cocalzinho de Goiás
+C|5205521|GO|Colinas do Sul
+C|5205703|GO|Córrego do Ouro
+C|5205802|GO|Corumbá de Goiás
+C|5205901|GO|Corumbaíba
+C|5206206|GO|Cristalina
+C|5206305|GO|Cristianópolis
+C|5206404|GO|Crixás
+C|5206503|GO|Cromínia
+C|5206602|GO|Cumari
+C|5206701|GO|Damianópolis
+C|5206800|GO|Damolândia
+C|5206909|GO|Davinópolis
+C|5207105|GO|Diorama
+C|5207253|GO|Doverlândia
+C|5207352|GO|Edealina
+C|5207402|GO|Edéia
+C|5207501|GO|Estrela do Norte
+C|5207535|GO|Faina
+C|5207600|GO|Fazenda Nova
+C|5207808|GO|Firminópolis
+C|5207907|GO|Flores de Goiás
+C|5208004|GO|Formosa
+C|5208103|GO|Formoso
+C|5208152|GO|Gameleira de Goiás
+C|5208301|GO|Divinópolis de Goiás
+C|5208400|GO|Goianápolis
+C|5208509|GO|Goiandira
+C|5208608|GO|Goianésia
+C|5208707|GO|Goiânia
+C|5208806|GO|Goianira
+C|5208905|GO|Goiás
+C|5209101|GO|Goiatuba
+C|5209150|GO|Gouvelândia
+C|5209200|GO|Guapó
+C|5209291|GO|Guaraíta
+C|5209408|GO|Guarani de Goiás
+C|5209457|GO|Guarinos
+C|5209606|GO|Heitoraí
+C|5209705|GO|Hidrolândia
+C|5209804|GO|Hidrolina
+C|5209903|GO|Iaciara
+C|5209937|GO|Inaciolândia
+C|5209952|GO|Indiara
+C|5210000|GO|Inhumas
+C|5210109|GO|Ipameri
+C|5210158|GO|Ipiranga de Goiás
+C|5210208|GO|Iporá
+C|5210307|GO|Israelândia
+C|5210406|GO|Itaberaí
+C|5210562|GO|Itaguari
+C|5210604|GO|Itaguaru
+C|5210802|GO|Itajá
+C|5210901|GO|Itapaci
+C|5211008|GO|Itapirapuã
+C|5211206|GO|Itapuranga
+C|5211305|GO|Itarumã
+C|5211404|GO|Itauçu
+C|5211503|GO|Itumbiara
+C|5211602|GO|Ivolândia
+C|5211701|GO|Jandaia
+C|5211800|GO|Jaraguá
+C|5211909|GO|Jataí
+C|5212006|GO|Jaupaci
+C|5212055|GO|Jesúpolis
+C|5212105|GO|Joviânia
+C|5212204|GO|Jussara
+C|5212253|GO|Lagoa Santa
+C|5212303|GO|Leopoldo de Bulhões
+C|5212501|GO|Luziânia
+C|5212600|GO|Mairipotaba
+C|5212709|GO|Mambaí
+C|5212808|GO|Mara Rosa
+C|5212907|GO|Marzagão
+C|5212956|GO|Matrinchã
+C|5213004|GO|Maurilândia
+C|5213053|GO|Mimoso de Goiás
+C|5213087|GO|Minaçu
+C|5213103|GO|Mineiros
+C|5213400|GO|Moiporá
+C|5213509|GO|Monte Alegre de Goiás
+C|5213707|GO|Montes Claros de Goiás
+C|5213756|GO|Montividiu
+C|5213772|GO|Montividiu do Norte
+C|5213806|GO|Morrinhos
+C|5213855|GO|Morro Agudo de Goiás
+C|5213905|GO|Mossâmedes
+C|5214002|GO|Mozarlândia
+C|5214051|GO|Mundo Novo
+C|5214101|GO|Mutunópolis
+C|5214408|GO|Nazário
+C|5214507|GO|Nerópolis
+C|5214606|GO|Niquelândia
+C|5214705|GO|Nova América
+C|5214804|GO|Nova Aurora
+C|5214838|GO|Nova Crixás
+C|5214861|GO|Nova Glória
+C|5214879|GO|Nova Iguaçu de Goiás
+C|5214903|GO|Nova Roma
+C|5215009|GO|Nova Veneza
+C|5215207|GO|Novo Brasil
+C|5215231|GO|Novo Gama
+C|5215256|GO|Novo Planalto
+C|5215306|GO|Orizona
+C|5215405|GO|Ouro Verde de Goiás
+C|5215504|GO|Ouvidor
+C|5215603|GO|Padre Bernardo
+C|5215652|GO|Palestina de Goiás
+C|5215702|GO|Palmeiras de Goiás
+C|5215801|GO|Palmelo
+C|5215900|GO|Palminópolis
+C|5216007|GO|Panamá
+C|5216304|GO|Paranaiguara
+C|5216403|GO|Paraúna
+C|5216452|GO|Perolândia
+C|5216809|GO|Petrolina de Goiás
+C|5216908|GO|Pilar de Goiás
+C|5217104|GO|Piracanjuba
+C|5217203|GO|Piranhas
+C|5217302|GO|Pirenópolis
+C|5217401|GO|Pires do Rio
+C|5217609|GO|Planaltina
+C|5217708|GO|Pontalina
+C|5218003|GO|Porangatu
+C|5218052|GO|Porteirão
+C|5218102|GO|Portelândia
+C|5218300|GO|Posse
+C|5218391|GO|Professor Jamil
+C|5218508|GO|Quirinópolis
+C|5218607|GO|Rialma
+C|5218706|GO|Rianápolis
+C|5218789|GO|Rio Quente
+C|5218805|GO|Rio Verde
+C|5218904|GO|Rubiataba
+C|5219001|GO|Sanclerlândia
+C|5219100|GO|Santa Bárbara de Goiás
+C|5219209|GO|Santa Cruz de Goiás
+C|5219258|GO|Santa Fé de Goiás
+C|5219308|GO|Santa Helena de Goiás
+C|5219357|GO|Santa Isabel
+C|5219407|GO|Santa Rita do Araguaia
+C|5219456|GO|Santa Rita do Novo Destino
+C|5219506|GO|Santa Rosa de Goiás
+C|5219605|GO|Santa Tereza de Goiás
+C|5219704|GO|Santa Terezinha de Goiás
+C|5219712|GO|Santo Antônio da Barra
+C|5219738|GO|Santo Antônio de Goiás
+C|5219753|GO|Santo Antônio do Descoberto
+C|5219803|GO|São Domingos
+C|5219902|GO|São Francisco de Goiás
+C|5220009|GO|São João d'Aliança
+C|5220058|GO|São João da Paraúna
+C|5220108|GO|São Luís de Montes Belos
+C|5220157|GO|São Luiz do Norte
+C|5220207|GO|São Miguel do Araguaia
+C|5220264|GO|São Miguel do Passa Quatro
+C|5220280|GO|São Patrício
+C|5220405|GO|São Simão
+C|5220454|GO|Senador Canedo
+C|5220504|GO|Serranópolis
+C|5220603|GO|Silvânia
+C|5220686|GO|Simolândia
+C|5220702|GO|Sítio d'Abadia
+C|5221007|GO|Taquaral de Goiás
+C|5221080|GO|Teresina de Goiás
+C|5221197|GO|Terezópolis de Goiás
+C|5221304|GO|Três Ranchos
+C|5221403|GO|Trindade
+C|5221452|GO|Trombas
+C|5221502|GO|Turvânia
+C|5221551|GO|Turvelândia
+C|5221577|GO|Uirapuru
+C|5221601|GO|Uruaçu
+C|5221700|GO|Uruana
+C|5221809|GO|Urutaí
+C|5221858|GO|Valparaíso de Goiás
+C|5221908|GO|Varjão
+C|5222005|GO|Vianópolis
+C|5222054|GO|Vicentinópolis
+C|5222203|GO|Vila Boa
+C|5222302|GO|Vila Propício
+C|5300108|DF|Brasília

@@ -15,7 +15,8 @@ import java.util.Optional;
 public record CreateSchoolRequest(
     @JsonProperty(required = true) @NotBlank @Size(max = 150) String name,
     @JsonProperty(required = true) @NotBlank @Size(max = 80) @Pattern(regexp = "[a-z0-9]+(-[a-z0-9]+)*", message = "{validation.slug}") String slug,
-    @JsonProperty(required = true) @NotBlank @Size(max = 64) String timezone,
+    @Size(max = 64) String timezone,
+    @JsonSetter(nulls = Nulls.AS_EMPTY) Optional<@Valid SchoolLocationRequest> location,
     @JsonProperty(required = true) @NotBlank @Size(max = 32) String locale,
     @JsonSetter(nulls = Nulls.AS_EMPTY) Optional<@Email @Size(max = 254) String> email,
     @JsonSetter(nulls = Nulls.AS_EMPTY) Optional<@Size(max = 32) String> phone,
@@ -28,6 +29,6 @@ public record CreateSchoolRequest(
     }
 
     public SchoolService.Profile toCommand() {
-        return new SchoolService.Profile(name, slug, timezone, locale, email, phone, cnpj);
+        return new SchoolService.Profile(name, slug, timezone, locale, email, phone, cnpj, location.map(SchoolLocationRequest::toDomain));
     }
 }

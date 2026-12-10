@@ -19,6 +19,10 @@ npm run test:frontend
 
 Open the Compose web app on port 3000 for same-origin API access and web Google/Facebook sign-in. The provider and invitation callback origins are configured on School Core. Start the Vite admin through its own proxy on port 3001.
 
+## School self-service registration
+
+Use `/cadastrar-escola` on the School App origin as the landing page destination. The applicant creates an account or signs in, then selects a Brazilian state and an IBGE municipality. Core derives the timezone. A user with exactly one school-role membership goes straight to that experience when opening the School App.
+
 ## Run Expo Go through Docker
 
 From the repository root, set `EXPO_LAN_HOST` to the computer's LAN IPv4 address and connect the phone to the same network. In PowerShell:

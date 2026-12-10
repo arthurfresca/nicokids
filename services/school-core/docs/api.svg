@@ -134,6 +134,7 @@
   <text class="body" x="38" y="1228">The invitation response contains a shareable link. Accepting adds a role and preserves other memberships.</text>
   <text class="mono" x="38" y="1256">GET /v1/session/memberships · 200 · Active memberships and school activation flags</text>
   <text class="mono" x="38" y="1284">PUT /v1/schools/{schoolId}/ban · 200 · Platform moderation</text>
+  <text class="mono" x="690" y="1284">GET /v1/locations/BR/states · 200 · IBGE cities and derived time zones</text>
   <rect x="36" y="1310" width="1368" height="192" rx="10" fill="#fff" stroke="#cbd6df" />
   <text class="heading" x="52" y="1345">Social sign-in through the school web app</text>
   <text class="mono" x="52" y="1380">GET  /v1/social/providers · 200 · Enabled providers</text>

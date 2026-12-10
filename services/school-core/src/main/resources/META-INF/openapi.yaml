@@ -269,6 +269,36 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+  /v1/locations/BR/states:
+    get:
+      tags: [Schools]
+      summary: List Brazilian states and their IBGE municipalities
+      operationId: listBrazilianLocations
+      responses:
+        "200":
+          description: Brazilian location catalog with IANA school time zones.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [code, name, cities]
+                  properties:
+                    code: {type: string, example: SP}
+                    name: {type: string, example: São Paulo}
+                    cities:
+                      type: array
+                      items:
+                        type: object
+                        required: [code, state, name, timezone]
+                        properties:
+                          code: {type: integer, example: 3550308}
+                          state: {type: string, example: SP}
+                          name: {type: string, example: São Paulo}
+                          timezone: {type: string, example: America/Sao_Paulo}
+        "401":
+          $ref: "#/components/responses/Unauthorized"
   /v1/schools:
     get:
       tags: [Schools]
@@ -1367,7 +1397,10 @@ components:
     CreateSchoolRequest:
       type: object
       additionalProperties: false
-      required: [name, slug, timezone, locale]
+      required: [name, slug, locale]
+      anyOf:
+        - required: [location]
+        - required: [timezone]
       properties:
         name:
           type: string
@@ -1379,6 +1412,8 @@ components:
           minLength: 1
           maxLength: 80
           pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+        location:
+          $ref: "#/components/schemas/SchoolLocation"
         timezone:
           type: string
           minLength: 1
@@ -1428,7 +1463,7 @@ components:
                 expiresAt: {type: string, format: date-time}
     SchoolRequest:
       type: object
-      required: [name, slug, timezone, locale]
+      required: [name, slug, locale]
       properties:
         name:
           type: string
@@ -1440,6 +1475,8 @@ components:
           minLength: 1
           maxLength: 80
           pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+        location:
+          $ref: "#/components/schemas/SchoolLocation"
         timezone:
           type: string
           minLength: 1
@@ -1470,10 +1507,20 @@ components:
           type: boolean
           nullable: true
           description: Legacy field. Omit it or send the current value. Use the activation endpoint or DELETE for lifecycle changes.
+    SchoolLocation:
+      type: object
+      description: Brazilian IBGE municipality and state. When provided, the server derives the timezone from the valid pair.
+      required: [countryCode, stateCode, cityCode]
+      properties:
+        countryCode: {type: string, enum: [BR]}
+        stateCode: {type: string, example: SP}
+        cityCode: {type: integer, example: 3550308}
     SchoolResponse:
       type: object
       required: [id, name, slug, timezone, locale, email, phone, cnpj, status, active]
       properties:
+        location:
+          $ref: "#/components/schemas/SchoolLocation"
         id:
           type: string
           format: uuid

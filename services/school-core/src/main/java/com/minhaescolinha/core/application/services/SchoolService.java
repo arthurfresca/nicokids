@@ -1,6 +1,7 @@
 package com.minhaescolinha.core.application.services;
 
 import com.minhaescolinha.core.application.repositories.MembershipRepository;
+import com.minhaescolinha.core.application.repositories.LocationCatalog;
 import com.minhaescolinha.core.application.repositories.SchoolRepository;
 import com.minhaescolinha.core.application.repositories.UserRepository;
 import com.minhaescolinha.core.domain.Actor;
@@ -26,15 +27,17 @@ public class SchoolService {
     private final UserRepository users;
     private final AccountService accounts;
     private final Clock clock;
+    private final LocationCatalog locations;
 
     public SchoolService(SchoolRepository schools, SchoolAccess access, MembershipRepository memberships,
-                         UserRepository users, AccountService accounts, Clock clock) {
+                         UserRepository users, AccountService accounts, Clock clock, LocationCatalog locations) {
         this.schools = schools;
         this.access = access;
         this.memberships = memberships;
         this.users = users;
         this.accounts = accounts;
         this.clock = clock;
+        this.locations = locations;
     }
 
     public List<School> list(Actor actor) {
@@ -47,7 +50,7 @@ public class SchoolService {
 
     @Transactional
     public Created create(Actor actor, Profile profile, Optional<Owner> requestedOwner) {
-        School school = profile.toSchool(UUID.randomUUID(), SchoolStatus.PENDING);
+        School school = toSchool(profile, UUID.randomUUID(), SchoolStatus.PENDING, Optional.empty(), profile.timezone());
         if (actor.platformAdmin() && requestedOwner.isEmpty()) {
             throw CoreFailure.invalid("school.owner-required");
         }
@@ -88,7 +91,8 @@ public class SchoolService {
             SchoolAccess.requirePlatformAdmin(actor);
             throw CoreFailure.invalid("school.use-activation");
         }
-        School updated = profile.toSchool(id, status);
+        School updated = toSchool(profile, id, status, existing.location(),
+            profile.timezone() == null ? existing.timezone() : profile.timezone());
         schools.update(updated);
         return updated;
     }
@@ -128,15 +132,21 @@ public class SchoolService {
     public record Created(School school, Optional<TemporaryAccess> temporaryAccess) {}
 
     public record Profile(String name, String slug, String timezone, String locale, Optional<String> email,
-                          Optional<String> phone, Optional<String> cnpj) {
-        private School toSchool(UUID id, SchoolStatus status) {
-            try {
-                ZoneId.of(timezone);
-            } catch (DateTimeException exception) {
-                throw CoreFailure.invalid("school.invalid-timezone");
-            }
-            return new School(id, name.strip(), slug, timezone, locale.strip(),
-                email.map(ContactDetails::normalizeEmail), ContactDetails.normalizePhone(phone), cnpj, status);
+                          Optional<String> phone, Optional<String> cnpj, Optional<School.Location> location) {}
+
+    private School toSchool(Profile profile, UUID id, SchoolStatus status, Optional<School.Location> existing, String fallback) {
+        Optional<School.Location> location = profile.location().or(() -> existing);
+        String timezone = location.map(value -> locations.find(value)
+                .orElseThrow(() -> CoreFailure.invalid("school.invalid-location")).timezone())
+            .orElse(fallback);
+        if (timezone == null || timezone.isBlank()) throw CoreFailure.invalid("school.invalid-location");
+        try {
+            ZoneId.of(timezone);
+        } catch (DateTimeException exception) {
+            throw CoreFailure.invalid("school.invalid-timezone");
         }
+        return new School(id, profile.name().strip(), profile.slug(), timezone, profile.locale().strip(),
+            profile.email().map(ContactDetails::normalizeEmail), ContactDetails.normalizePhone(profile.phone()),
+            profile.cnpj(), status, location);
     }
 }

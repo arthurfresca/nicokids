@@ -6,8 +6,10 @@ export interface Actor { id: string; displayName: string; platformAdmin: boolean
 export interface Session { token: string; user: Actor }
 export interface SchoolRole { schoolId: string; schoolName: string; role: Role; schoolActive: boolean }
 export interface User { id: string; displayName: string; email: string; phone: string | null; cpf: string | null; active: boolean }
-export interface SchoolProfile { name: string; slug: string; timezone: string; locale: string; email: string | null; phone: string | null; cnpj: string | null }
-export interface School extends SchoolProfile { id: string; status: SchoolStatus; active: boolean }
+export interface SchoolLocation { countryCode: 'BR'; stateCode: string; cityCode: number }
+export interface StateLocations { code: string; name: string; cities: { code: number; name: string; timezone: string }[] }
+export interface SchoolProfile { name: string; slug: string; timezone?: string; location?: SchoolLocation | null; locale: string; email: string | null; phone: string | null; cnpj: string | null }
+export interface School extends SchoolProfile { id: string; status: SchoolStatus; active: boolean; timezone: string }
 export interface Owner { email: string; displayName: string }
 export interface TemporaryAccess { email: string; password: string; expiresAt: string }
 export interface CreatedSchool extends School { temporaryAccess?: TemporaryAccess }
@@ -72,6 +74,7 @@ export function coreClient(options: { origin?: string; locale: Locale; token?: s
     acceptInvitation: (token: string, account?: { displayName: string; password: string }) =>
       request<Membership>('/invitations/accept', 'POST', { token, account }),
     users: resources<User, UserInput>('/users'),
+    locations: (signal?: AbortSignal) => request<StateLocations[]>('/locations/BR/states', 'GET', undefined, undefined, signal),
     schools: {
       list: (signal?: AbortSignal) => request<School[]>('/schools', 'GET', undefined, undefined, signal),
       get: (id: string, signal?: AbortSignal) => request<School>(schoolPath(id), 'GET', undefined, undefined, signal),

@@ -16,6 +16,7 @@ import com.minhaescolinha.core.application.services.MembershipService;
 import com.minhaescolinha.core.application.services.PasswordHasher;
 import com.minhaescolinha.core.application.services.SchoolAccess;
 import com.minhaescolinha.core.application.services.SchoolService;
+import com.minhaescolinha.core.application.repositories.LocationCatalog;
 import com.minhaescolinha.core.application.services.StudentService;
 import java.time.Clock;
 import java.time.Duration;
@@ -68,8 +69,8 @@ class CoreConfiguration {
 
     @Bean
     SchoolService schoolService(SchoolRepository schools, SchoolAccess access, MembershipRepository memberships,
-                                UserRepository users, AccountService accounts, Clock clock) {
-        return new SchoolService(schools, access, memberships, users, accounts, clock);
+                                UserRepository users, AccountService accounts, Clock clock, LocationCatalog locations) {
+        return new SchoolService(schools, access, memberships, users, accounts, clock, locations);
     }
 
     @Bean

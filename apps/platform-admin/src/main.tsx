@@ -3,8 +3,8 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { BookOpen, ChevronLeft, ChevronRight, CircleCheck, Clock, Gauge, House, Menu, School as SchoolIcon, Users } from 'lucide-react';
 import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, collections, coreClient, fetchServiceStatus, loginFields, ownerFields, passwordChangeType,
-  schoolCollection, schoolFields, schoolProfile, schoolValues, userCollection,
-  type Collection, type CoreClient, type Locale, type ManagedCollection, type RowStatus, type Session, type Values } from '@minha-escolinha/api-client';
+  schoolCollection, schoolFields, schoolLocationFields, schoolProfile, schoolValues, userCollection,
+  type Collection, type CoreClient, type Field, type Locale, type ManagedCollection, type RowStatus, type Session, type Values } from '@minha-escolinha/api-client';
 import { brand, design, featureAccents, languageFlags, translator, type MessageKey, type Translate } from '@minha-escolinha/ui';
 import { Avatar, Form, Notice, errorText } from './ui';
 import { Confirm, Records } from './records-view';
@@ -52,7 +52,7 @@ function AdminAuth({ api, t, login, message }: { api: CoreClient; t: Translate; 
   return <><h1>{t(temporary ? 'passwordTitle' : 'welcome')}</h1><p>{t('adminIntro')}</p>
     <Form key={String(!!temporary)} initial={temporary} fields={temporary ? [...loginFields,
       { name: 'newPassword', kind: 'password', required: true, min: 12, max: 72 }] : loginFields}
-      t={t} submit={submit} label={temporary ? 'changePassword' : 'signIn'} remote={message} /></>;
+      t={t} submit={submit} label={temporary ? 'changePassword' : 'signIn'} remote={message} passwordToggle /></>;
 }
 
 function Dashboard({ api, t, locale }: { api: CoreClient; t: Translate; locale: Locale }) {
@@ -78,21 +78,32 @@ function Dashboard({ api, t, locale }: { api: CoreClient; t: Translate; locale: 
     })}</div><Health t={t} /></>;
 }
 
-function schoolRecords(api: CoreClient): Collection {
+function schoolRecords(api: CoreClient, locationFields?: Field[]): Collection {
   return {
     list: async signal => (await api.schools.list(signal)).map(s => ({
       id: s.id, title: s.name, subtitle: s.email ?? '', status: s.status.toLowerCase() as RowStatus, values: schoolValues(s),
     })),
-    create: async v => {
+    create: locationFields ? async v => {
       const result = await api.schools.create({ ...schoolProfile(v), owner: { email: v.ownerEmail.trim(), displayName: v.ownerName.trim() } });
       return { secret: result.temporaryAccess?.password, email: result.temporaryAccess?.email, expiresAt: result.temporaryAccess?.expiresAt };
-    },
-    fields: () => [...schoolFields, ...ownerFields], deleteLabel: 'deactivate',
+    } : undefined,
+    fields: () => [...schoolFields, ...(locationFields ?? []), ...ownerFields], deleteLabel: 'deactivate',
   };
+}
+function SchoolList({ api, t, locale }: { api: CoreClient; t: Translate; locale: Locale }) {
+  const catalog = useQuery({ queryKey: ['locations', 'BR'], queryFn: ({ signal }) => api.locations(signal) });
+  return <>
+    {catalog.error && <Notice error>{errorText(catalog.error, t)} <button onClick={() => void catalog.refetch()}>{t('retry')}</button></Notice>}
+    <Records t={t} locale={locale} cache={['schools', 'records']}
+      records={schoolRecords(api, catalog.data && schoolLocationFields(catalog.data, locale))}
+      view={row => <a className="button secondary" href={'#/schools/' + row.id}>{t('view')}</a>} />
+  </>;
 }
 function SchoolDetail({ id, section, t, api, locale }: { id: string; section: string; t: Translate; api: CoreClient; locale: Locale }) {
   const query = useQuery({ queryKey: ['school', id, locale], queryFn: ({ signal }) => api.schools.get(id, signal) });
   const cache = useQueryClient();
+  const catalog = useQuery({ queryKey: ['locations', 'BR'], queryFn: ({ signal }) => api.locations(signal),
+    enabled: !collections.some(key => key === section) });
   const [action, setAction] = useState<'ban' | 'unban' | 'activate' | 'deactivate'>();
   const [saved, setSaved] = useState(false);
   const school = query.data;
@@ -120,8 +131,10 @@ function SchoolDetail({ id, section, t, api, locale }: { id: string; section: st
         </>}
       </div></section>
       {school.status !== 'BANNED' && <section className="surface panel"><h2>{t('settings')}</h2>
-        <Form key={JSON.stringify(school)} fields={schoolFields} initial={schoolValues(school)} t={t}
-          submit={async v => { await api.schools.update(id, schoolProfile(v)); await refresh(); }} />
+        {catalog.error && <Notice error>{errorText(catalog.error, t)} <button onClick={() => void catalog.refetch()}>{t('retry')}</button></Notice>}
+        {catalog.isPending && <p role="status">{t('loading')}</p>}
+        {catalog.data && <Form key={JSON.stringify(school)} fields={[...schoolFields, ...schoolLocationFields(catalog.data, locale)]} initial={schoolValues(school)} t={t}
+          submit={async v => { await api.schools.update(id, schoolProfile(v)); await refresh(); }} />}
       </section>}</>}
     {action && <Confirm action={action} t={t} close={() => setAction(undefined)} run={async () => {
       if (action === 'activate') await api.schools.activate(id);
@@ -198,8 +211,7 @@ function App() {
         {tab === 'home' && <Dashboard api={api} t={t} locale={locale} />}
         {tab === 'services' && <Health t={t} />}
         {tab === 'users' && <Records key="users" t={t} locale={locale} cache={['users', 'records']} records={userCollection(api)} />}
-        {tab === 'schools' && <Records key="schools" t={t} locale={locale} cache={['schools', 'records']} records={schoolRecords(api)}
-          view={row => <a className="button secondary" href={'#/schools/' + row.id}>{t('view')}</a>} />}
+        {tab === 'schools' && <SchoolList api={api} t={t} locale={locale} />}
       </>}
     </main></div>
   </div>;

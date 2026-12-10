@@ -95,3 +95,15 @@ label { font-weight: 600; }
   .top { gap: 5px; padding: 8px; }
   .row-actions { min-width: 125px; }
 }
+.password-control { position: relative; }
+.password-control input { padding-inline-end: calc(var(--control) + 8px); }
+.password-control button { position: absolute; inset-block: 1px; inset-inline-end: 1px; width: var(--control);
+  min-height: 0; padding: 0; border: 0; background: transparent; color: var(--muted); }
+.password-control button:hover { background: var(--tint); color: var(--primary); }
+.password-control button:focus-visible { outline-offset: -3px; }
+.auth-card input::placeholder { color: var(--muted); opacity: .8; }
+@media (min-width: 620px) {
+  dialog:has(.school-form) { width: min(720px, calc(100% - 36px)); }
+  .school-form fieldset { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .school-form .notice, .school-form fieldset > button { grid-column: 1 / -1; }
+}

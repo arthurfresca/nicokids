@@ -766,6 +766,25 @@ class SchoolCoreApiIT {
     }
 
     @Test
+    void schoolLocationDerivesZoneAndRejectsAMunicipalityFromAnotherState() throws Exception {
+        String email = "location-owner@example.test";
+        user(email);
+        String owner = login(email);
+        String payload = """
+            {"name":"Amazon School","slug":"amazon-location","locale":"pt-BR","timezone":"America/Sao_Paulo",
+             "location":{"countryCode":"BR","stateCode":"AM","cityCode":1304062}}
+            """;
+        request(get("/v1/locations/BR/states"), owner, null).andExpect(status().isOk())
+            .andExpect(jsonPath("$.length()").value(27));
+        request(post(SCHOOLS), owner, payload.replace("\"AM\"", "\"SP\"")).andExpect(status().isBadRequest());
+        String id = createdId(request(post(SCHOOLS), owner, payload)
+            .andExpect(jsonPath("$.timezone").value("America/Eirunepe"))
+            .andExpect(jsonPath("$.location.cityCode").value(1304062)));
+        request(get(SCHOOLS + "/" + id), owner, null).andExpect(status().isOk())
+            .andExpect(jsonPath("$.location.stateCode").value("AM"));
+    }
+
+    @Test
     void studentClassroomCanBeChosenOnCreationTransferredAndClearedWithSchoolIsolation() throws Exception {
         String own = school("classroom-student-owner");
         String other = school("classroom-student-other");

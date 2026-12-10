@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description" viewBox="0 0 1440 1555" width="1440" height="1555">
   <title id="title">School Core data model</title>
-  <desc id="description">PostgreSQL · core.public · migrations through V4__student_classroom.sql</desc>
+  <desc id="description">PostgreSQL · core.public · migrations through V5__school_location.sql</desc>
   <style>
     text { fill: #192b39; font-family: system-ui, sans-serif; }
     .title { font-size: 38px; font-weight: 750; }
@@ -37,7 +37,7 @@
   <text class="mono" x="517" y="342">active · boolean · default false · only if ACTIVE</text>
   <text class="mono" x="517" y="367">created_at · timestamptz · default now()</text>
   <text class="mono" x="517" y="389">status · text · default PENDING</text>
-  <text class="small" x="517" y="410">CHECK PENDING / ACTIVE / INACTIVE / BANNED</text>
+  <text class="small" x="517" y="410">country_code · char(2)? · state_code · char(2)? · city_code · integer?</text>
   <rect x="964" y="126" width="440" height="300" rx="10" fill="#fff" stroke="#cbd6df" />
   <rect x="965" y="127" width="438" height="43" rx="9" fill="#e8f0f8" stroke="none" />
   <text class="heading" x="981" y="154">memberships</text>

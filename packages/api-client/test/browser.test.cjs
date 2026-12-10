@@ -55,6 +55,8 @@ async function fixture(page, role, platformAdmin = false) {
     if (path === '/invitations/accept' && method === 'POST') return json({ id: 'membership', schoolId, role,
       email: 'test@example.org', displayName: req.postDataJSON().account?.displayName, revokedAt: null });
     if (path === '/social/providers') return json([]);
+    if (path === '/locations/BR/states') return json([{ code: 'AM', name: 'Amazonas',
+      cities: [{ code: 1304062, name: 'Tabatinga', timezone: 'America/Eirunepe' }] }]);
     if (path === '/schools') return json([data]);
     if (path === '/users') return json([]);
     if (path.endsWith('/health')) return json({ status: 'UP' });
@@ -85,6 +87,57 @@ async function browserPage(width, run) {
   const page = await browser.newPage({ viewport: { width, height: 850 } });
   try { await run(page); } finally { await page.close(); }
 }
+test('a sole school administrator opens the dashboard and registration has a dedicated URL', async () => {
+  for (const width of [390, 1280]) await browserPage(width, async page => {
+    await fixture(page, 'SCHOOL_ADMIN');
+    await page.goto(schoolOrigin);
+    await page.getByRole('button', { name: 'EN', exact: true }).click();
+    await signIn(page);
+    await page.getByText('Hello, Test Account', { exact: true }).waitFor();
+    assert.equal(await page.getByRole('button', { name: 'Register school', exact: true }).count(), 0);
+    await page.goto(schoolOrigin + '/cadastrar-escola');
+    await page.getByRole('button', { name: 'EN', exact: true }).click();
+    await page.getByText('I already have an account', { exact: true }).click();
+    await signIn(page);
+    await page.getByRole('heading', { name: 'Location', exact: true }).waitFor();
+    assert.equal(await page.getByText('Country', { exact: true }).count(), 0);
+    const state = page.getByRole('button', { name: 'Select a state ▾', exact: true });
+    const city = page.getByRole('button', { name: 'Select the state first ▾', exact: true });
+    const [stateBox, cityBox] = await Promise.all([state.boundingBox(), city.boundingBox()]);
+    assert.ok(stateBox && cityBox);
+    if (width >= 900) {
+      assert.ok(cityBox.x > stateBox.x && Math.abs(cityBox.y - stateBox.y) < 2);
+    } else {
+      assert.ok(cityBox.y > stateBox.y);
+    }
+    await state.click();
+    await page.getByRole('button', { name: 'Amazonas', exact: true }).click();
+    await page.getByRole('button', { name: 'Select a city ▾', exact: true }).click();
+    await page.getByRole('button', { name: 'Tabatinga', exact: true }).click();
+    await page.getByRole('button', { name: 'Tabatinga ▾', exact: true }).waitFor();
+  });
+});
+test('both sign-in screens hide the password initially and toggle visibility without submitting', async () => {
+  for (const [origin, language] of [[adminOrigin, 'English'], [schoolOrigin, 'EN']]) {
+    await browserPage(390, async page => {
+      const calls = await fixture(page, 'SCHOOL_ADMIN');
+      await page.goto(origin);
+      await page.getByRole('button', { name: language, exact: true }).click();
+      const password = page.locator('input[type=password]');
+      await page.getByPlaceholder('Enter your email').waitFor();
+      await page.getByPlaceholder('Enter your password').waitFor();
+      await password.fill('example-password');
+      const toggle = page.getByRole('button', { name: 'Show password', exact: true });
+      const [fieldBox, toggleBox] = await Promise.all([password.boundingBox(), toggle.boundingBox()]);
+      assert.ok(fieldBox && toggleBox && toggleBox.x >= fieldBox.x && toggleBox.x + toggleBox.width <= fieldBox.x + fieldBox.width);
+      await toggle.click();
+      assert.equal(await page.getByLabel(/Password/).first().getAttribute('type'), 'text');
+      await page.getByRole('button', { name: 'Hide password', exact: true }).click();
+      assert.equal(await password.inputValue(), 'example-password');
+      assert.equal(calls.some(call => call.path === '/session' && call.method === 'POST'), false);
+    });
+  }
+});
 test('the school management home renders the reference artwork and working category tiles', async () => {
   await browserPage(390, async page => {
     await fixture(page, 'SCHOOL_ADMIN');

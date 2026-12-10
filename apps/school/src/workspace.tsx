@@ -1,15 +1,16 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Image, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { Redirect, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { schoolRouteAccess, collections, schoolCollection, schoolFields, schoolProfile, schoolValues, type Role } from '@minha-escolinha/api-client';
+import { schoolRouteAccess, collections, schoolCollection, schoolFields, schoolLocationFields, schoolProfile, schoolValues,
+  type Role, type SchoolRole, type Values } from '@minha-escolinha/api-client';
 import { brand, design, featureAccents, roleMessage } from '@minha-escolinha/ui';
 import { AccessFrame, SignIn } from './access';
 import { Records } from './records';
 import { StudentClassrooms } from './student-classrooms';
 import { useAccount } from './session';
-import { Avatar, BrandMark, Button, Dialog, Form, LanguageButton, Loading, Notice, errorText, ui } from './ui';
+import { Avatar, BrandMark, Button, Dialog, Form, LanguageButton, Loading, Notice, errorText, ui, type FormGroup } from './ui';
 
 const sections = ['home', ...collections, 'settings'] as const;
 const icons = {
@@ -22,6 +23,11 @@ const icons = {
 };
 type Section = typeof sections[number];
 const c = design.color;
+const schoolFormGroups: FormGroup[] = [
+  { title: 'schoolDetailsHeading', fields: ['name', 'slug', 'locale'] },
+  { title: 'schoolLocationHeading', help: 'schoolLocationHelp', fields: ['stateCode', 'cityCode'] },
+  { title: 'schoolContactHeading', fields: ['email', 'phone', 'cnpj'] },
+];
 const schoolRoute = (schoolId: string, section: Section = 'home') =>
   ({ pathname: '/schools/[schoolId]/[section]' as const, params: { schoolId, section } });
 
@@ -56,20 +62,19 @@ export function Placeholder() {
   if (memberships.isPending || memberships.isError) return <MembershipStatus />;
   return <AccessFrame><Text style={ui.title} accessibilityRole="header">{t('coming')}</Text>
     <Text style={ui.muted}>{t('comingDetail')}</Text>
-    {memberships.data?.some(role => role.role === 'SCHOOL_ADMIN') &&
+    {(memberships.data?.length ?? 0) > 1 &&
       <Button label={t('otherContext')} variant="line" onPress={() => router.replace('/')} />}
     <AccountActions />
   </AccessFrame>;
 }
 
 export function Home() {
-  const { api, t, session, memberships, chooseContext, context } = useAccount();
+  const { t, session, memberships, chooseContext, context } = useAccount();
   const router = useRouter();
-  const [creating, setCreating] = useState(false);
   if (!session) return <SignIn />;
   if (memberships.isPending || memberships.isError) return <MembershipStatus />;
   const roles = memberships.data ?? [];
-  if (roles.length && roles.every(role => role.role !== 'SCHOOL_ADMIN')) return <Placeholder />;
+  if (roles.length === 1) return <SingleProfile profile={roles[0]} />;
   function select(schoolId: string, role: Role) {
     chooseContext(role);
     router.push(role === 'SCHOOL_ADMIN' ? schoolRoute(schoolId) : '/coming-soon');
@@ -82,15 +87,43 @@ export function Home() {
       <Button variant={role.role === 'SCHOOL_ADMIN' ? 'primary' : 'line'} label={t(roleMessage(role.role))}
         selected={context === role.role} onPress={() => select(role.schoolId, role.role)} />
     </View>)}
-    {!session.user.platformAdmin && <Button label={t('createSchool')} variant="line" onPress={() => setCreating(true)} />}
     <AccountActions />
-    {creating && <Dialog title={t('createSchool')} t={t} close={() => setCreating(false)}>
-      <Form fields={schoolFields} t={t} submit={async values => {
-        const school = await api.schools.create(schoolProfile(values));
-        setCreating(false); await memberships.refetch(); select(school.id, 'SCHOOL_ADMIN');
-      }} />
-    </Dialog>}
   </AccessFrame>;
+}
+
+function SingleProfile({ profile }: { profile: SchoolRole }) {
+  const { chooseContext, context, t } = useAccount();
+  useEffect(() => { if (context !== profile.role) chooseContext(profile.role); }, [chooseContext, context, profile.role]);
+  if (context !== profile.role) return <AccessFrame><Loading t={t} /></AccessFrame>;
+  return <Redirect href={profile.role === 'SCHOOL_ADMIN' ? schoolRoute(profile.schoolId) : '/coming-soon'} />;
+}
+
+export function RegisterSchool() {
+  const { api, session, memberships, t, chooseContext, logout } = useAccount();
+  const router = useRouter();
+  if (!session) return <SignIn registerFirst />;
+  if (session.user.platformAdmin) return <AccessFrame><Notice text={t('forbidden')} error /><AccountActions /></AccessFrame>;
+  return <AccessFrame registration>
+    <Text accessibilityRole="header" style={ui.title}>{t('createSchool')}</Text>
+    <Text style={ui.muted}>{t('schoolDetailsHelp')}</Text>
+    <SchoolForm submit={async values => {
+      const school = await api.schools.create(schoolProfile(values));
+      await memberships.refetch();
+      chooseContext('SCHOOL_ADMIN');
+      router.replace(schoolRoute(school.id));
+    }} creating />
+    <View style={{ alignSelf: 'flex-start' }}><Button label={t('signOut')} variant="line" onPress={logout} /></View>
+  </AccessFrame>;
+}
+
+function SchoolForm({ initial, submit, creating }: { initial?: Values; submit: (values: Values) => Promise<void>; creating?: boolean }) {
+  const { api, locale, t } = useAccount();
+  const catalog = useQuery({ queryKey: ['locations', 'BR'], queryFn: ({ signal }) => api.locations(signal) });
+  if (catalog.isPending) return <Loading t={t} />;
+  if (catalog.error) return <><Notice text={errorText(catalog.error, t)} error />
+    <Button label={t('retry')} onPress={() => void catalog.refetch()} /></>;
+  return <Form fields={[...schoolFields, ...schoolLocationFields(catalog.data ?? [], locale)]}
+    initial={initial} t={t} locale={locale} submit={submit} groups={schoolFormGroups} label={creating ? 'createSchool' : 'save'} />;
 }
 
 export function SchoolRoute({ schoolId, section }: { schoolId?: string; section?: string }) {
@@ -112,7 +145,7 @@ function BackButton() {
 }
 
 function Workspace({ schoolId, section }: { schoolId: string; section: Section }) {
-  const { api, t, locale, session, chooseContext } = useAccount();
+  const { api, t, locale, session, chooseContext, memberships } = useAccount();
   const { width } = useWindowDimensions();
   const wide = width >= design.size.desktop;
   const router = useRouter();
@@ -138,7 +171,7 @@ function Workspace({ schoolId, section }: { schoolId: string; section: Section }
         <Text style={{ color: c.railText, fontWeight: '700' }}>{brand}</Text>
       </View>
       {menu('rail')}
-      <View style={{ marginTop: 'auto' }}><Button label={t('otherContext')} variant="rail" onPress={changeSchool} /></View>
+      {(memberships.data?.length ?? 0) > 1 && <View style={{ marginTop: 'auto' }}><Button label={t('otherContext')} variant="rail" onPress={changeSchool} /></View>}
     </View>}
     <View style={{ flex: 1, minWidth: 0 }}>
       <View style={[ui.row, { backgroundColor: c.surface, borderBottomColor: c.line, borderBottomWidth: 1, padding: 10, justifyContent: 'space-between' }]}>
@@ -165,7 +198,7 @@ function Workspace({ schoolId, section }: { schoolId: string; section: Section }
       </ScrollView>
       {!wide && <ScrollView horizontal style={{ flexGrow: 0, borderTopWidth: 1, borderTopColor: c.line, backgroundColor: c.surface }}
         contentContainerStyle={{ alignItems: 'center', gap: 3, paddingHorizontal: 10, paddingVertical: 6 }}>
-        {menu('line')}<Button label={t('otherContext')} variant="line" onPress={changeSchool} />
+        {menu('line')}{(memberships.data?.length ?? 0) > 1 && <Button label={t('otherContext')} variant="line" onPress={changeSchool} />}
       </ScrollView>}
     </View>
   </SafeAreaView>;
@@ -223,7 +256,7 @@ function Settings({ school }: { school: import('@minha-escolinha/api-client').Sc
   const cache = useQueryClient();
   const [saved, setSaved] = useState(false);
   return <View style={ui.surface}>{saved && <Notice text={t('success')} />}
-    <Form key={JSON.stringify(school)} fields={schoolFields} initial={schoolValues(school)} t={t} submit={async values => {
+    <SchoolForm key={JSON.stringify(school)} initial={schoolValues(school)} submit={async values => {
       setSaved(false);
       await api.schools.update(school.id, schoolProfile(values));
       setSaved(true);

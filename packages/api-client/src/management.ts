@@ -1,10 +1,12 @@
-import { roles, type CoreClient, type Role, type SchoolProfile } from './core';
+import { roles, type CoreClient, type Role, type SchoolProfile, type StateLocations } from './core';
 
 export type FieldKind = 'text' | 'email' | 'password' | 'int' | 'date' | 'flag' | 'role' | 'select';
 export interface Field {
   name: string; kind: FieldKind; required?: boolean; initial?: string; max?: number; min?: number;
   pattern?: RegExp; choices?: readonly Role[];
   options?: readonly { value: string; label: string }[];
+  optionsFor?: (values: Values) => readonly { value: string; label: string }[];
+  clearOnChange?: string;
 }
 export type Values = Record<string, string>;
 export type Validation = 'required' | 'invalid' | 'validEmail' | 'validPassword' | 'validDate' | 'validNumber';
@@ -36,11 +38,23 @@ const memberRole: Field = { name: 'role', kind: 'role', initial: 'TEACHER', choi
 const activeStatus = (active: boolean) => active ? 'active' : 'inactive';
 export const schoolFields: Field[] = [
   nameField, { name: 'slug', kind: 'text', required: true, max: 80, pattern: /^[a-z0-9]+(-[a-z0-9]+)*$/ },
-  { name: 'timezone', kind: 'text', required: true, initial: 'America/Sao_Paulo', max: 64 },
   { name: 'locale', kind: 'text', required: true, initial: 'pt-BR', max: 32 },
   { ...emailField, required: false }, { name: 'phone', kind: 'text', max: 32 },
   { name: 'cnpj', kind: 'text', max: 14, pattern: /^[A-Z0-9]{12}[0-9]{2}$/ },
 ];
+export function schoolLocationFields(states: StateLocations[], locale: string): Field[] {
+  const order = (a: { label: string }, b: { label: string }) => a.label.localeCompare(b.label, locale);
+  return [
+    { name: 'stateCode', kind: 'select', required: true, clearOnChange: 'cityCode',
+      options: states.map(state => ({ value: state.code, label: state.name })).sort(order) },
+    { name: 'cityCode', kind: 'select', required: true, optionsFor: values => (states.find(state => state.code === values.stateCode)?.cities ?? [])
+      .map(city => ({ value: String(city.code), label: city.name })).sort(order) },
+  ];
+}
+
+export function fieldOptions(field: Field, values: Values) {
+  return field.optionsFor?.(values) ?? field.options ?? [];
+}
 export const ownerFields: Field[] = [
   { name: 'ownerName', kind: 'text', required: true, max: 120 },
   { ...emailField, name: 'ownerEmail' },
@@ -69,7 +83,7 @@ export function validate(fields: readonly Field[], values: Values): Record<strin
     else if (field.kind === 'date' && (!/^\d{4}-\d{2}-\d{2}$/.test(value)
       || Number.isNaN(Date.parse(value)) || new Date(value).toISOString().slice(0, 10) !== value
       || value > localDateString(new Date()))) errors[field.name] = 'validDate';
-    else if (field.kind === 'select' && !field.options?.some(option => option.value === value)) errors[field.name] = 'invalid';
+    else if (field.kind === 'select' && !fieldOptions(field, values).some(option => option.value === value)) errors[field.name] = 'invalid';
     else if ((field.kind !== 'int' && field.max !== undefined && value.length > field.max)
       || (field.pattern && !field.pattern.test(value))) errors[field.name] = 'invalid';
   }
@@ -103,10 +117,14 @@ function selectedRole(values: Values): Role {
   return roles.find(role => values.role === role) ?? 'TEACHER';
 }
 export function schoolProfile(values: Values): SchoolProfile {
-  return { name: values.name.trim(), slug: values.slug.trim(), timezone: values.timezone.trim(),
+  return { name: values.name.trim(), slug: values.slug.trim(),
+    location: values.stateCode && values.cityCode ? { countryCode: 'BR', stateCode: values.stateCode, cityCode: Number(values.cityCode) } : undefined,
     locale: values.locale.trim(), email: optional(values.email), phone: optional(values.phone), cnpj: optional(values.cnpj) };
 }
-export function schoolValues(school: SchoolProfile) { return strings(school); }
+export function schoolValues(school: SchoolProfile) {
+  return { ...strings(school),
+    stateCode: school.location?.stateCode ?? '', cityCode: school.location ? String(school.location.cityCode) : '' };
+}
 
 export function userCollection(api: CoreClient): Collection {
   const input = (v: Values) => ({
