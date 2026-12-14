@@ -4,8 +4,8 @@ import { Redirect, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { schoolRouteAccess, collections, schoolCollection, schoolFields, schoolLocationFields, schoolProfile, schoolValues,
-  type Role, type SchoolRole, type Values } from '@minha-escolinha/api-client';
-import { brand, design, featureAccents, roleMessage } from '@minha-escolinha/ui';
+  type Role, type SchoolRole, type Values } from '@nicokids/api-client';
+import { brand, design, featureAccents, roleMessage } from '@nicokids/ui';
 import { AccessFrame, SignIn } from './access';
 import { Records } from './records';
 import { StudentClassrooms } from './student-classrooms';
@@ -251,7 +251,7 @@ function Metric({ item, schoolId, open }: { item: typeof collections[number]; sc
       </Text>}
   </Shortcut>;
 }
-function Settings({ school }: { school: import('@minha-escolinha/api-client').School }) {
+function Settings({ school }: { school: import('@nicokids/api-client').School }) {
   const { t, api } = useAccount();
   const cache = useQueryClient();
   const [saved, setSaved] = useState(false);

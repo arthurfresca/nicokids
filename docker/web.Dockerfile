@@ -12,7 +12,7 @@ COPY packages ./packages
 FROM workspace AS build
 ARG APP
 ENV CI=1
-RUN npm run build --workspace "@minha-escolinha/${APP}" \
+RUN npm run build --workspace "@nicokids/${APP}" \
     && mkdir /web \
     && cp -a "apps/${APP}/dist/." /web/
 

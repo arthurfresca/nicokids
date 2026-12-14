@@ -1,6 +1,6 @@
 openapi: "3.0.3"
 info:
-  title: Minha Escolinha Communication API
+  title: NicoKids Communication API
   version: "0.1.0"
   description: The health endpoint is the only implemented API operation for this service.
 servers:

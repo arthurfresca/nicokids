@@ -1,4 +1,4 @@
-export const brand = 'Minha Escolinha';
+export const brand = 'NicoKids';
 export { languageFlags } from './flags';
 export { design, featureAccents } from './tokens';
 export { translator, type Language, type MessageKey, type Translate } from './messages';

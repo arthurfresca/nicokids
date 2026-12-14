@@ -1,5 +1,5 @@
 {
-  "name": "@minha-escolinha/platform-admin",
+  "name": "@nicokids/platform-admin",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -9,9 +9,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@minha-escolinha/ui": "*",
+    "@nicokids/ui": "*",
     "@tanstack/react-query": "^5.90.0",
-    "@minha-escolinha/api-client": "*",
+    "@nicokids/api-client": "*",
     "lucide-react": "1.88.0",
     "react": "19.3.0",
     "react-dom": "19.3.0"

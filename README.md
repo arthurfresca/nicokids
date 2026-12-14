@@ -1,4 +1,4 @@
-# Minha Escolinha
+# NicoKids
 
 A school platform with independent services for School Core, Billing, Communication, and Digital Agenda.
 
@@ -28,6 +28,8 @@ Start Docker Desktop in Linux container mode. From the repository root:
 docker compose up --build -d
 docker compose ps
 ```
+
+The default Compose project is `nicokids`. To reuse an existing stack and its persistent volumes after the rename, run `docker compose ls --all` to find the project's previous name and set `COMPOSE_PROJECT_NAME` to that name in your local `.env` before starting the stack.
 
 Open the school app at <http://localhost:3000> and the platform admin at <http://localhost:3001>. Each service has its own PostgreSQL container and persistent volume. The web containers proxy each health URL to its corresponding service. Local database passwords have development defaults. Compose accepts `CORE_DB_PASSWORD`, `COMMUNICATION_DB_PASSWORD`, `AGENDA_DB_PASSWORD` and `BILLING_DB_PASSWORD` overrides when initializing fresh volumes.
 
@@ -64,6 +66,8 @@ Flyway migrations own the PostgreSQL schema. The generated jOOQ table classes ar
 ```powershell
 mvn -f services/school-core/pom.xml -Pjooq-codegen jooq-codegen:generate
 ```
+
+After upgrading an existing checkout to NicoKids, regenerate the jOOQ sources and include `clean` in the first Maven build of each service to clear compiled classes from the previous namespace.
 
 ## Run the native app
 

@@ -1,6 +1,6 @@
 openapi: "3.0.3"
 info:
-  title: Minha Escolinha School Core API
+  title: NicoKids School Core API
   version: "0.1.0"
   description: "School Core REST API for registration, sessions, users, schools, memberships, classrooms, students, and invitations. Error messages default to Brazilian Portuguese. Send Accept-Language with an English locale for English error messages."
 servers:
@@ -80,7 +80,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "403":
-          description: A valid temporary password must be replaced before login. The problem type is urn:minha-escolinha:password-change-required.
+          description: A valid temporary password must be replaced before login. The problem type is urn:nicokids:password-change-required.
           content:
             application/problem+json:
               schema:

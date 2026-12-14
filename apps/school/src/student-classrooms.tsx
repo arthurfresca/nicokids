@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ageInYears, schoolCollection, type Field, type Row } from '@minha-escolinha/api-client';
+import { ageInYears, schoolCollection, type Field, type Row } from '@nicokids/api-client';
 import { Button, Dialog, Form, Loading, Notice, errorText, ui } from './ui';
 import { Records } from './records';
 import { useAccount } from './session';

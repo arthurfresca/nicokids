@@ -1,8 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AppState, Platform } from 'react-native';
 import { focusManager, QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
-import { coreClient, type CoreClient, type Locale, type Session, type SchoolRole, type Role } from '@minha-escolinha/api-client';
-import { translator, type Translate } from '@minha-escolinha/ui';
+import { coreClient, type CoreClient, type Locale, type Session, type SchoolRole, type Role } from '@nicokids/api-client';
+import { translator, type Translate } from '@nicokids/ui';
 
 const cache = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: 20000 } } });
 const origin = process.env.EXPO_PUBLIC_API_URL?.trim();

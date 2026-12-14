@@ -15,7 +15,7 @@ From the repository root, use Node.js 22.13+ and Docker Desktop in Linux-contain
 npm ci
 docker compose up -d school-core platform-admin
 npm run admin:dev
-npm run build --workspace @minha-escolinha/platform-admin
+npm run build --workspace @nicokids/platform-admin
 npm run typecheck
 npm run test:frontend
 ```

@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text,
   TextInput, View, useWindowDimensions, type TextInputProps } from 'react-native';
-import { ApiError, fieldOptions, initialValues, validate, type Field, type Values } from '@minha-escolinha/api-client';
+import { ApiError, fieldOptions, initialValues, validate, type Field, type Values } from '@nicokids/api-client';
 import { SvgXml } from 'react-native-svg';
 import { DateField } from './date-field';
 import BookOpen from 'lucide-react-native/icons/book-open';
 import Eye from 'lucide-react-native/icons/eye';
 import EyeOff from 'lucide-react-native/icons/eye-off';
-import { design, initials, languageFlags, roleMessage, type Language, type MessageKey, type Translate } from '@minha-escolinha/ui';
+import { design, initials, languageFlags, roleMessage, type Language, type MessageKey, type Translate } from '@nicokids/ui';
 
 const c = design.color;
 export function BrandMark() {

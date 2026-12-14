@@ -1,16 +1,16 @@
 {
   "expo": {
-    "name": "Minha Escolinha",
-    "slug": "minha-escolinha",
-    "scheme": "minha-escolinha",
+    "name": "NicoKids",
+    "slug": "nicokids",
+    "scheme": "nicokids",
     "plugins": [
       "expo-router"
     ],
     "ios": {
-      "bundleIdentifier": "com.minhaescolinha.app"
+      "bundleIdentifier": "com.nicokids.app"
     },
     "android": {
-      "package": "com.minhaescolinha.app"
+      "package": "com.nicokids.app"
     },
     "web": {
       "bundler": "metro",

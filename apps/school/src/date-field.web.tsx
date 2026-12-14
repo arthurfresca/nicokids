@@ -1,5 +1,5 @@
-import { localDateString } from '@minha-escolinha/api-client';
-import { design } from '@minha-escolinha/ui';
+import { localDateString } from '@nicokids/api-client';
+import { design } from '@nicokids/ui';
 import type { DateFieldProps } from './date-field';
 
 export function DateField({ label, value, onChange, disabled, locale }: DateFieldProps) {

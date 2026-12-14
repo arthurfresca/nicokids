@@ -4,8 +4,8 @@ import { BookOpen, ChevronLeft, ChevronRight, CircleCheck, Clock, Gauge, House, 
 import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, collections, coreClient, fetchServiceStatus, loginFields, ownerFields, passwordChangeType,
   schoolCollection, schoolFields, schoolLocationFields, schoolProfile, schoolValues, userCollection,
-  type Collection, type CoreClient, type Field, type Locale, type ManagedCollection, type RowStatus, type Session, type Values } from '@minha-escolinha/api-client';
-import { brand, design, featureAccents, languageFlags, translator, type MessageKey, type Translate } from '@minha-escolinha/ui';
+  type Collection, type CoreClient, type Field, type Locale, type ManagedCollection, type RowStatus, type Session, type Values } from '@nicokids/api-client';
+import { brand, design, featureAccents, languageFlags, translator, type MessageKey, type Translate } from '@nicokids/ui';
 import { Avatar, Form, Notice, errorText } from './ui';
 import { Confirm, Records } from './records-view';
 import './styles.css';

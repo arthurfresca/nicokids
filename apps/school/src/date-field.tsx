@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Platform, View } from 'react-native';
 import DateTimePicker, { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
-import { localDateString } from '@minha-escolinha/api-client';
-import { type Translate } from '@minha-escolinha/ui';
+import { localDateString } from '@nicokids/api-client';
+import { type Translate } from '@nicokids/ui';
 import { Button, ui } from './ui';
 
 export type DateFieldProps = {

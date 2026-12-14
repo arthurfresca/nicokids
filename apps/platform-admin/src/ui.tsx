@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
-import { ApiError, fieldOptions, initialValues, validate, type Field, type Values } from '@minha-escolinha/api-client';
-import { initials, type MessageKey, type Translate, roleMessage } from '@minha-escolinha/ui';
+import { ApiError, fieldOptions, initialValues, validate, type Field, type Values } from '@nicokids/api-client';
+import { initials, type MessageKey, type Translate, roleMessage } from '@nicokids/ui';
 
 export function errorText(error: unknown, t: Translate) {
   return error instanceof ApiError ? (error.status >= 500 ? t('serverError') : error.detail || t('forbidden')) : t('network');

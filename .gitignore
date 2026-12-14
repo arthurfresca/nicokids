@@ -40,4 +40,4 @@ target/
 *.tsbuildinfo
 
 # jOOQ code generation
-/services/school-core/src/main/java/com/minhaescolinha/core/infrastructure/persistence/generated/
+/services/school-core/src/main/java/com/nicokids/core/infrastructure/persistence/generated/

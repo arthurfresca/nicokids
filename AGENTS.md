@@ -1,6 +1,6 @@
-# Minha Escolinha
+# NicoKids
 
-This file is the repository-wide guide for agents. Minha Escolinha is a school platform for school administration, communication, and daily childcare records. The platform team uses a separate web admin.
+This file is the repository-wide guide for agents. NicoKids is a school platform for school administration, communication, and daily childcare records. The platform team uses a separate web admin.
 
 ## Agent behavior
 
@@ -67,7 +67,7 @@ From the repository root, run `mvn -f services/school-core/pom.xml test` for Sch
 
 ## Technology and repository layout
 
-The backend uses Java 21, Maven, and Spring Boot 3.5.8 under the `com.minhaescolinha` namespace. The four services are independently deployable and each owns a PostgreSQL 17 database and migrations. Use service APIs for cross-service reads and store external IDs as references. Keep REST timeouts bounded so a service outage does not stall unrelated operations. School Core login should remain independent of billing and school activity services.
+The backend uses Java 21, Maven, and Spring Boot 3.5.8 under the `com.nicokids` namespace. The four services are independently deployable and each owns a PostgreSQL 17 database and migrations. Use service APIs for cross-service reads and store external IDs as references. Keep REST timeouts bounded so a service outage does not stall unrelated operations. School Core login should remain independent of billing and school activity services.
 
 | Path | Responsibility | Current state |
 | --- | --- | --- |
@@ -124,6 +124,7 @@ These are design decisions for future work. The root data-model PNGs are proposa
 
 ## Local development and verification
 
+- NicoKids uses the `@nicokids` npm scope and the `nicokids` Compose project name. Follow the README to select the original Compose project when reusing existing local volumes. Regenerate jOOQ sources under `com.nicokids` before building an existing checkout.
 - School Core logs one INFO access summary per request, with a generated request ID, HTTP method, matched route, status, and duration. Failures log the same ID, with WARN for client errors and ERROR for server errors. Log exception class names and stack frames when available. Keep request bodies, credentials, query strings, and exception messages out of these logs.
 - Give Core exception handlers precedence over default MVC details when returning field validation and malformed input errors. Keep API error copy in messages.properties (Brazilian Portuguese and the fallback) and messages_en.properties. Use message keys in business failures and validation annotations. The MVC locale resolver uses Accept-Language. Return user-facing validation details for registration and keep stack traces in server logs.
 

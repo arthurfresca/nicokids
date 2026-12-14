@@ -1,7 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { editorFields, listPage, type Collection, type Locale, type Row, type Values } from '@minha-escolinha/api-client';
-import { roleMessage, type MessageKey, type Translate } from '@minha-escolinha/ui';
+import { editorFields, listPage, type Collection, type Locale, type Row, type Values } from '@nicokids/api-client';
+import { roleMessage, type MessageKey, type Translate } from '@nicokids/ui';
 import { Dialog, Form, Notice, TableSkeleton, errorText } from './ui';
 
 export function Confirm({ action, t, close, run }: {

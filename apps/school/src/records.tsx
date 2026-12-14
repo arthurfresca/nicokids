@@ -1,8 +1,8 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { Platform, Share, Text, View } from 'react-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { editorFields, listPage, type Collection, type Row, type RowStatus, type Values } from '@minha-escolinha/api-client';
-import { design, roleMessage } from '@minha-escolinha/ui';
+import { editorFields, listPage, type Collection, type Row, type RowStatus, type Values } from '@nicokids/api-client';
+import { design, roleMessage } from '@nicokids/ui';
 import { useAccount } from './session';
 import { Button, Dialog, Form, Input, Loading, Notice, RecordSkeleton, errorText, ui } from './ui';
 

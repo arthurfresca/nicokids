@@ -24,7 +24,7 @@ export interface UserInput { email: string; displayName: string; cpf: string | n
 export interface Registration { email: string; displayName: string; password: string; phone?: string; cpf?: string }
 export const roles = ['SCHOOL_ADMIN', 'TEACHER', 'GUARDIAN'] as const;
 export const schoolStatuses = ['PENDING', 'ACTIVE', 'INACTIVE', 'BANNED'] as const;
-export const passwordChangeType = 'urn:minha-escolinha:password-change-required';
+export const passwordChangeType = 'urn:nicokids:password-change-required';
 
 export class ApiError extends Error {
   constructor(readonly status: number, readonly detail?: string, readonly type?: string) {

@@ -3,8 +3,8 @@ import { Image, KeyboardAvoidingView, Platform, ScrollView, Text, View, useWindo
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useQuery } from '@tanstack/react-query';
-import { ApiError, loginFields, passwordChangeType, registrationFields, type Provider, type Session, type Values } from '@minha-escolinha/api-client';
-import { brand, design } from '@minha-escolinha/ui';
+import { ApiError, loginFields, passwordChangeType, registrationFields, type Provider, type Session, type Values } from '@nicokids/api-client';
+import { brand, design } from '@nicokids/ui';
 import { publicClient, useAccount } from './session';
 import { BrandMark, Button, Form, LanguageButton, Loading, Notice, errorText, ui } from './ui';
 

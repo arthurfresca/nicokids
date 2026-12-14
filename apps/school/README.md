@@ -12,7 +12,7 @@ Install Node.js 22.13+ and run these commands from the root:
 npm ci
 docker compose up --build -d school-core school-web
 npm run school:start
-npm run build --workspace @minha-escolinha/school
+npm run build --workspace @nicokids/school
 npm run typecheck
 npm run test:frontend
 ```
@@ -51,7 +51,7 @@ The Docker volume `school-expo-home` keeps the session across container rebuilds
 Set the public `EXPO_PUBLIC_API_URL` to the reachable school gateway origin for a native development build. Use `http://10.0.2.2:3000` for the standard Android emulator, `http://localhost:3000` for the iOS simulator, and a reachable LAN address for a physical device. Build the installed dev client with `npx expo run:android` or `npx expo run:ios` from this directory. iOS simulator builds require macOS and Xcode. Use an HTTPS gateway for a deployed native build. Set the variable before building because Expo embeds it in the bundle.
 
 ```sh
-npm exec --workspace @minha-escolinha/school -- expo export --platform android --platform ios
+npm exec --workspace @nicokids/school -- expo export --platform android --platform ios
 npx playwright install chromium
 npm run test:frontend:web
 ```

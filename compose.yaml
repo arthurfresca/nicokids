@@ -1,4 +1,4 @@
-name: minha-escolinha
+name: nicokids
 services:
   school-core:
     build:
