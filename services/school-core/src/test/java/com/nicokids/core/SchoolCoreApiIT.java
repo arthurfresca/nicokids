@@ -1053,7 +1053,7 @@ class SchoolCoreApiIT {
         request(post("/v1/registration"), null, """
             {"email":"validation-private@example.test","displayName":"Sample User","password":"privatepw"}
             """).andExpect(status().isBadRequest())
-            .andExpect(jsonPath("$.detail").value("Senha: use de 12 a 72 caracteres e no máximo 72 bytes em UTF-8."));
+            .andExpect(jsonPath("$.detail").value("Senha: use de 10 a 72 caracteres e no máximo 72 bytes em UTF-8."));
 
         String logs = output.getAll();
         assertThat(logs).contains("method=POST route=/v1/registration status=400", "HTTP failure requestId=",
@@ -1115,8 +1115,11 @@ class SchoolCoreApiIT {
         JsonNode second = body(request(post(SCHOOLS), admin, withSchoolOwner(schoolCreateBody("reuse-provision-owner"),
             owner, "Name should not change")).andExpect(status().isCreated()));
         assertThat(second.has("temporaryAccess")).isFalse();
+        request(post(SESSION + "/temporary-password"), null, """
+            {"email":"%s","temporaryPassword":"%s","newPassword":"simple123"}
+            """.formatted(owner, temporary)).andExpect(status().isBadRequest());
         String rotation = """
-            {"email":"%s","temporaryPassword":"%s","newPassword":"example-password"}
+            {"email":"%s","temporaryPassword":"%s","newPassword":"simple1234"}
             """.formatted(owner, temporary);
         String token = body(request(post(SESSION + "/temporary-password"), null, rotation).andExpect(status().isOk()))
             .required("token").asText();

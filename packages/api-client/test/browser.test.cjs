@@ -56,7 +56,11 @@ async function fixture(page, role, platformAdmin = false) {
       email: 'test@example.org', displayName: req.postDataJSON().account?.displayName, revokedAt: null });
     if (path === '/social/providers') return json([]);
     if (path === '/locations/BR/states') return json([{ code: 'AM', name: 'Amazonas',
-      cities: [{ code: 1304062, name: 'Tabatinga', timezone: 'America/Eirunepe' }] }]);
+      cities: [
+        { code: 1304062, name: 'Tabatinga', timezone: 'America/Eirunepe' },
+        ...['Anamã', 'Anori', 'Apuí', 'Autazes', 'Borba', 'Coari'].map((name, index) =>
+          ({ code: 1300000 + index, name, timezone: 'America/Manaus' })),
+      ] }]);
     if (path === '/schools') return json([data]);
     if (path === '/users') return json([]);
     if (path.endsWith('/health')) return json({ status: 'UP' });
@@ -93,7 +97,13 @@ test('a sole school administrator opens the dashboard and registration has a ded
     await page.goto(schoolOrigin);
     await page.getByRole('button', { name: 'EN', exact: true }).click();
     await signIn(page);
-    await page.getByText('Hello, Test Account', { exact: true }).waitFor();
+    await page.getByRole('heading', { name: 'Hello, Test Account!' }).waitFor();
+    await page.getByText('Welcome to the Maple School dashboard.', { exact: true }).waitFor();
+    if (width >= 900) {
+      const metrics = await page.getByRole('button', { name: /^Students, / }).boundingBox();
+      const attendance = await page.getByRole('button', { name: /^Attendance today, / }).boundingBox();
+      assert.ok(metrics && attendance && attendance.x + attendance.width - metrics.x > 800);
+    }
     assert.equal(await page.getByRole('button', { name: 'Register school', exact: true }).count(), 0);
     await page.goto(schoolOrigin + '/cadastrar-escola');
     await page.getByRole('button', { name: 'EN', exact: true }).click();
@@ -113,6 +123,11 @@ test('a sole school administrator opens the dashboard and registration has a ded
     await state.click();
     await page.getByRole('button', { name: 'Amazonas', exact: true }).click();
     await page.getByRole('button', { name: 'Select a city ▾', exact: true }).click();
+    const search = page.getByRole('textbox', { name: 'Search', exact: true });
+    await search.fill('anama');
+    await page.getByRole('button', { name: 'Anamã', exact: true }).waitFor();
+    assert.equal(await page.getByRole('button', { name: 'Tabatinga', exact: true }).count(), 0);
+    await search.fill('tabatinga');
     await page.getByRole('button', { name: 'Tabatinga', exact: true }).click();
     await page.getByRole('button', { name: 'Tabatinga ▾', exact: true }).waitFor();
   });
@@ -144,12 +159,23 @@ test('the school management home renders the reference artwork and working categ
     await page.goto(schoolOrigin + '/schools/' + schoolId + '/home');
     await page.getByRole('button', { name: 'EN', exact: true }).click();
     await signIn(page);
-    await page.getByText('Hello, Test Account', { exact: true }).waitFor();
-    const students = page.getByRole('button', { name: 'Students', exact: true }).first();
-    const artwork = students.locator('img[src*="direction-icons/students"]');
+    await page.getByRole('heading', { name: 'Hello, Test Account!' }).waitFor();
+    const artwork = page.locator('img[src*="dashboard-logo"]');
     await artwork.waitFor();
     await artwork.evaluate(image => image.decode());
-    await students.click();
+    await page.getByRole('button', { name: 'Menus', exact: true }).click();
+    await page.getByText('Illustrative preview. This feature is still in development.').waitFor();
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    await page.getByRole('button', { name: 'Teachers', exact: true }).click();
+    await page.getByRole('heading', { name: 'Teachers' }).waitFor();
+    await artwork.waitFor();
+    await page.getByRole('button', { name: 'More', exact: true }).click();
+    await page.getByRole('button', { name: 'Invitations', exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    await page.getByRole('button', { name: 'Overview', exact: true }).click();
+    await page.getByRole('button', { name: 'Register student', exact: true }).click();
+    await page.getByRole('heading', { name: 'Add', exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
     await page.getByRole('heading', { name: 'Students' }).waitFor();
   });
 });

@@ -6,8 +6,8 @@ import { Button, Dialog, Form, Loading, Notice, errorText, ui } from './ui';
 import { Records } from './records';
 import { useAccount } from './session';
 
-export function StudentClassrooms({ schoolId, section, wide }: {
-  schoolId: string; section: 'students' | 'classrooms'; wide: boolean;
+export function StudentClassrooms({ schoolId, section, wide, openCreate }: {
+  schoolId: string; section: 'students' | 'classrooms'; wide: boolean; openCreate?: boolean;
 }) {
   const { api, t, locale, session } = useAccount();
   const cache = useQueryClient();
@@ -44,7 +44,7 @@ export function StudentClassrooms({ schoolId, section, wide }: {
   return <>
     {saved && <Notice text={t('success')} />}
     {classrooms.error && section === 'students' && <Notice text={errorText(classrooms.error, t)} error />}
-    <Records scope={[schoolId, section]} wide={wide}
+    <Records scope={[schoolId, section]} wide={wide} openCreate={openCreate}
       records={section === 'students' ? { ...records, fields: editing =>
         editing ? records.fields(true) : [...records.fields(false), roomField] } : records}
       describe={section === 'students' ? row => age(row) + ' · ' + roomName(row.values.classroomId) : undefined}

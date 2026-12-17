@@ -87,6 +87,8 @@ test('issuing and accepting an invitation use distinct Core contracts', async ()
 test('forms enforce required values, UTF-8 password length and real calendar dates', () => {
   const values = initialValues(registrationFields);
   assert.equal(validate(registrationFields, values).displayName, 'required');
+  assert.equal(validate(registrationFields, { ...values, password: 'a'.repeat(9) }).password, 'validPassword');
+  assert.equal(validate(registrationFields, { ...values, password: 'a'.repeat(10) }).password, undefined);
   assert.equal(validate(registrationFields, { displayName: 'Test', email: 'bad', password: 'é'.repeat(37) }).password, 'validPassword');
   assert.equal(validate([{ kind: 'date', name: 'birthDate' }], { birthDate: '2023-02-29' }).birthDate, 'validDate');
   const school = schoolProfile({ ...initialValues(schoolFields), name: ' School ', slug: ' school ' });

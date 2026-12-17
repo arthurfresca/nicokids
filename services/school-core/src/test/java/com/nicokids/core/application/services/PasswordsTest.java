@@ -9,14 +9,14 @@ import org.junit.jupiter.api.Test;
 class PasswordsTest {
     @Test
     void acceptsMinimumLengthAndMaximumUtf8ByteLength() {
-        assertThatCode(() -> Passwords.requireValid("a".repeat(12))).doesNotThrowAnyException();
+        assertThatCode(() -> Passwords.requireValid("a".repeat(10))).doesNotThrowAnyException();
         assertThatCode(() -> Passwords.requireValid("\u00e9".repeat(36))).doesNotThrowAnyException();
     }
 
     @Test
     void rejectsShortBlankAndOversizedPasswords() {
-        assertThatThrownBy(() -> Passwords.requireValid("a".repeat(11))).isInstanceOf(CoreFailure.class);
-        assertThatThrownBy(() -> Passwords.requireValid(" ".repeat(12))).isInstanceOf(CoreFailure.class);
+        assertThatThrownBy(() -> Passwords.requireValid("a".repeat(9))).isInstanceOf(CoreFailure.class);
+        assertThatThrownBy(() -> Passwords.requireValid(" ".repeat(10))).isInstanceOf(CoreFailure.class);
         assertThatThrownBy(() -> Passwords.requireValid("\u00e9".repeat(37))).isInstanceOf(CoreFailure.class);
     }
 }

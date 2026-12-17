@@ -1,14 +1,14 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { Platform, Share, Text, View } from 'react-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { editorFields, listPage, type Collection, type Row, type RowStatus, type Values } from '@nicokids/api-client';
+import { editorFields, listPage, type Collection, type Role, type Row, type RowStatus, type Values } from '@nicokids/api-client';
 import { design, roleMessage } from '@nicokids/ui';
 import { useAccount } from './session';
 import { Button, Dialog, Form, Input, Loading, Notice, RecordSkeleton, errorText, ui } from './ui';
 
-export function Records({ records, scope, wide, describe, actions, onChanged }: {
+export function Records({ records, scope, wide, describe, actions, onChanged, role, openCreate }: {
   records: Collection; scope: string[]; wide: boolean; describe?: (row: Row) => string;
-  actions?: (row: Row) => ReactNode; onChanged?: () => void;
+  actions?: (row: Row) => ReactNode; onChanged?: () => void; role?: Role; openCreate?: boolean;
 }) {
   const { locale, t, session } = useAccount();
   const cache = useQueryClient();
@@ -18,7 +18,7 @@ export function Records({ records, scope, wide, describe, actions, onChanged }: 
   const [filtering, setFiltering] = useState(false);
   const [direction, setDirection] = useState<'asc' | 'desc'>('asc');
   const [page, setPage] = useState(1);
-  const [editor, setEditor] = useState<Row | 'new'>();
+  const [editor, setEditor] = useState<Row | 'new' | undefined>(openCreate && records.create ? 'new' : undefined);
   const [remove, setRemove] = useState<Row>();
   const [link, setLink] = useState('');
   const [copied, setCopied] = useState(false);
@@ -26,7 +26,7 @@ export function Records({ records, scope, wide, describe, actions, onChanged }: 
   const [mutationError, setMutationError] = useState('');
   const [busy, setBusy] = useState(false);
   const lock = useRef(false);
-  const rows = query.data ?? [];
+  const rows = (query.data ?? []).filter(row => !role || row.role === role);
   const result = listPage(rows.filter(row => !status || row.status === status), search, row => [row.title, row.subtitle, row.role && t(roleMessage(row.role)), t(row.status)]
     .filter(Boolean).join(' '), direction, page, 12, locale);
   async function save(values: Values) {

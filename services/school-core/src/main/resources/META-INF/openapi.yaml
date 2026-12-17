@@ -125,7 +125,7 @@ paths:
               properties:
                 email: {type: string, format: email, maxLength: 254}
                 temporaryPassword: {type: string, format: password, maxLength: 72, writeOnly: true}
-                newPassword: {type: string, format: password, minLength: 12, maxLength: 72, writeOnly: true}
+                newPassword: {type: string, format: password, minLength: 10, maxLength: 72, writeOnly: true}
       responses:
         "200":
           description: New bearer session after replacing the temporary credential.
@@ -897,7 +897,7 @@ paths:
               example:
                 title: Bad Request
                 status: 400
-                detail: "Senha: use de 12 a 72 caracteres e no máximo 72 bytes em UTF-8."
+                detail: "Senha: use de 10 a 72 caracteres e no máximo 72 bytes em UTF-8."
                 instance: /v1/registration
         "409":
           description: The email already belongs to an account. Sign in using the existing method.
@@ -1165,7 +1165,7 @@ components:
         displayName: {type: string, minLength: 1, maxLength: 120}
         phone: {type: string, maxLength: 32, nullable: true}
         cpf: {type: string, pattern: '^[0-9]{11}$', nullable: true}
-        password: {type: string, format: password, minLength: 12, maxLength: 72, writeOnly: true, description: Maximum 72 UTF-8 bytes.}
+        password: {type: string, format: password, minLength: 10, maxLength: 72, writeOnly: true, description: Maximum 72 UTF-8 bytes.}
     StudentRequest:
       type: object
       required: [name, active]
@@ -1232,7 +1232,7 @@ components:
           required: [displayName, password]
           properties:
             displayName: {type: string, minLength: 1, maxLength: 120}
-            password: {type: string, format: password, minLength: 12, maxLength: 72, writeOnly: true, description: Maximum 72 UTF-8 bytes.}
+            password: {type: string, format: password, minLength: 10, maxLength: 72, writeOnly: true, description: Maximum 72 UTF-8 bytes.}
     Health:
       type: object
       required: [status]
@@ -1358,10 +1358,10 @@ components:
         password:
           type: string
           format: password
-          minLength: 12
+          minLength: 10
           maxLength: 72
           writeOnly: true
-          description: Password of at least 12 characters and at most 72 UTF-8 bytes.
+          description: Password of at least 10 characters and at most 72 UTF-8 bytes.
     UpdateUserRequest:
       type: object
       required: [email, displayName, active]
@@ -1389,10 +1389,10 @@ components:
         password:
           type: string
           format: password
-          minLength: 12
+          minLength: 10
           maxLength: 72
           writeOnly: true
-          description: Omit or send null to preserve the existing password. A replacement must have at least 12 characters and at most 72 UTF-8 bytes.
+          description: Omit or send null to preserve the existing password. A replacement must have at least 10 characters and at most 72 UTF-8 bytes.
           nullable: true
     CreateSchoolRequest:
       type: object

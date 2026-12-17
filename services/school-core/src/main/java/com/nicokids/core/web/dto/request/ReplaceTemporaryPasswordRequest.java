@@ -9,5 +9,5 @@ public record ReplaceTemporaryPasswordRequest(
     @JsonProperty(required = true) @NotBlank @Email @Size(max = 254) String email,
     @JsonProperty(required = true) @NotBlank @Size(max = 72) String temporaryPassword,
     @JsonProperty(required = true) @NotBlank
-    @Size(min = 12, max = 72, message = "{validation.password.size}") String newPassword
+    @Size(min = 10, max = 72, message = "{validation.password.size}") String newPassword
 ) {}

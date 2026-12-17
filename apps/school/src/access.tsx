@@ -3,22 +3,22 @@ import { Image, KeyboardAvoidingView, Platform, ScrollView, Text, View, useWindo
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useQuery } from '@tanstack/react-query';
-import { ApiError, loginFields, passwordChangeType, registrationFields, type Provider, type Session, type Values } from '@nicokids/api-client';
-import { brand, design } from '@nicokids/ui';
+import { ApiError, loginFields, newPasswordField, passwordChangeType, registrationFields, type Provider, type Session, type Values } from '@nicokids/api-client';
+import { design } from '@nicokids/ui';
 import { publicClient, useAccount } from './session';
-import { BrandMark, Button, Form, LanguageButton, Loading, Notice, errorText, ui } from './ui';
+import { Button, Form, LanguageButton, Loading, Notice, SchoolBrand, errorText, ui } from './ui';
 
 const invitationKey = 'school-social-invitation';
 export function AccessFrame({ children, registration = false }: { children: ReactNode; registration?: boolean }) {
   const { locale, changeLanguage, t } = useAccount();
   const { width } = useWindowDimensions();
   const wide = width >= 900;
-  const identity = <View style={ui.row}><BrandMark /><Text style={ui.label}>{brand}</Text></View>;
+  const identity = <SchoolBrand t={t} />;
   const language = <LanguageButton locale={locale} changeLanguage={changeLanguage} />;
   if (registration && Platform.OS === 'web') return <SafeAreaView style={ui.background}>
     <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled">
       <View style={{ flex: 1, flexDirection: wide ? 'row' : 'column' }}>
-        {wide && <View style={{ width: '36%', maxWidth: 470, backgroundColor: design.color.rail, gap: 24, padding: 40,
+        {wide && <View style={{ width: '36%', maxWidth: 470, backgroundColor: design.school.peach, gap: 24, padding: 40,
           borderRightWidth: 1, borderRightColor: design.color.line }}>
           {identity}
           <View style={{ marginTop: 72, gap: 14 }}>
@@ -28,7 +28,7 @@ export function AccessFrame({ children, registration = false }: { children: Reac
             <Text style={[ui.muted, { fontSize: 16, lineHeight: 24 }]}>{t('schoolSetupHelp')}</Text>
           </View>
         </View>}
-        <View style={{ flex: 1, minWidth: 0, backgroundColor: design.color.surface, paddingHorizontal: wide ? 36 : 20,
+        <View style={{ flex: 1, minWidth: 0, backgroundColor: design.school.surface, paddingHorizontal: wide ? 36 : 20,
           paddingVertical: wide ? 30 : 20, gap: 24 }}>
           <View style={[ui.row, { width: '100%', maxWidth: 680, alignSelf: 'center', justifyContent: wide ? 'flex-end' : 'space-between' }]}>
             {!wide && identity}{language}
@@ -136,7 +136,7 @@ export function SignIn({ token, registerFirst = false }: { token?: string; regis
       }} /><Button label={t('cancel')} variant="line" onPress={() => router.replace('/')} />
     </> : <>
       <Form key={mode + String(!!temporary)} initial={temporary ?? (mode === 'login' ? { email: suggestedEmail } : undefined)}
-        t={t} fields={temporary ? [...loginFields, { name: 'newPassword', kind: 'password', required: true, min: 12, max: 72 }]
+        t={t} fields={temporary ? [...loginFields, newPasswordField]
           : mode === 'invite' ? registrationFields.filter(field => field.name === 'displayName' || field.name === 'password')
             : mode === 'register' ? registrationFields : loginFields}
         label={temporary ? 'changePassword' : mode === 'invite' ? 'accept' : mode === 'register' ? 'signUp' : 'signIn'}

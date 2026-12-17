@@ -2,7 +2,7 @@ import { createRoot } from 'react-dom/client';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { BookOpen, ChevronLeft, ChevronRight, CircleCheck, Clock, Gauge, House, Menu, School as SchoolIcon, Users } from 'lucide-react';
 import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ApiError, collections, coreClient, fetchServiceStatus, loginFields, ownerFields, passwordChangeType,
+import { ApiError, collections, coreClient, fetchServiceStatus, loginFields, newPasswordField, ownerFields, passwordChangeType,
   schoolCollection, schoolFields, schoolLocationFields, schoolProfile, schoolValues, userCollection,
   type Collection, type CoreClient, type Field, type Locale, type ManagedCollection, type RowStatus, type Session, type Values } from '@nicokids/api-client';
 import { brand, design, featureAccents, languageFlags, translator, type MessageKey, type Translate } from '@nicokids/ui';
@@ -51,7 +51,7 @@ function AdminAuth({ api, t, login, message }: { api: CoreClient; t: Translate; 
   }
   return <><h1>{t(temporary ? 'passwordTitle' : 'welcome')}</h1><p>{t('adminIntro')}</p>
     <Form key={String(!!temporary)} initial={temporary} fields={temporary ? [...loginFields,
-      { name: 'newPassword', kind: 'password', required: true, min: 12, max: 72 }] : loginFields}
+      newPasswordField] : loginFields}
       t={t} submit={submit} label={temporary ? 'changePassword' : 'signIn'} remote={message} passwordToggle /></>;
 }
 

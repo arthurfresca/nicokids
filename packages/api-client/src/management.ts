@@ -60,9 +60,10 @@ export const ownerFields: Field[] = [
   { ...emailField, name: 'ownerEmail' },
 ];
 export const loginFields: Field[] = [emailField, { name: 'password', kind: 'password', required: true, max: 72 }];
+export const newPasswordField: Field = { name: 'newPassword', kind: 'password', required: true, min: 10, max: 72 };
 export const registrationFields: Field[] = [
   { name: 'displayName', kind: 'text', required: true, max: 120 },
-  emailField, { name: 'password', kind: 'password', required: true, min: 12, max: 72 },
+  emailField, { ...newPasswordField, name: 'password' },
   { name: 'phone', kind: 'text', max: 32 }, { name: 'cpf', kind: 'text', max: 11, pattern: /^\d{11}$/ },
 ];
 

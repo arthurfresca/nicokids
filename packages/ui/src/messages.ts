@@ -1,4 +1,22 @@
 export const messages = {
+  dashboardTagline: ["Escola e família conectadas", "Connecting schools and families"],
+  dashboardGreeting: ["Olá, {name}!", "Hello, {name}!"],
+  dashboardWelcome: ["Bem-vindo(a) à gestão da escola {school}.", "Welcome to the {school} dashboard."],
+  dashboardHome: ["Início", "Home"],
+  dashboardTeachers: ["Professores", "Teachers"],
+  dashboardGuardians: ["Responsáveis", "Guardians"],
+  dashboardPermissions: ["Permissões", "Permissions"],
+  dashboardAttendance: ["Presença hoje", "Attendance today"],
+  dashboardMenus: ["Cardápios", "Menus"],
+  dashboardAnnouncements: ["Comunicados", "Announcements"],
+  dashboardReports: ["Relatórios", "Reports"],
+  dashboardNotifications: ["Notificações", "Notifications"],
+  dashboardQuickActions: ["Ações rápidas", "Quick actions"],
+  dashboardCreateStudent: ["Cadastrar aluno", "Register student"],
+  dashboardNewAnnouncement: ["Novo comunicado", "New announcement"],
+  dashboardViewReports: ["Ver relatórios", "View reports"],
+  dashboardMore: ["Mais", "More"],
+  dashboardPreview: ["Prévia ilustrativa. Este recurso ainda está em desenvolvimento.", "Illustrative preview. This feature is still in development."],
   schoolSetupTitle: ["Prepare a escola para receber sua equipe.", "Get your school ready for your team."],
   schoolSetupHelp: ["Crie a escola para organizar turmas, cadastrar alunos e convidar sua equipe.", "Create your school to organize classrooms, add students, and invite your team."],
   schoolDetailsHeading: ["Dados da escola", "School details"],
@@ -534,8 +552,8 @@ export const messages = {
     "Enter a valid email address."
   ],
   "validPassword": [
-    "Use de 12 a 72 caracteres e no máximo 72 bytes.",
-    "Use 12 to 72 characters and at most 72 bytes."
+    "Use de 10 a 72 caracteres e no máximo 72 bytes.",
+    "Use 10 to 72 characters and at most 72 bytes."
   ],
   "validDate": [
     "Informe uma data válida no formato indicado.",

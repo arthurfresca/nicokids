@@ -15,7 +15,7 @@ public record RegistrationRequest(
     @JsonProperty(required = true) @NotBlank @Size(max = 120) String displayName,
     @JsonSetter(nulls = Nulls.AS_EMPTY) Optional<@Size(max = 32) String> phone,
     @JsonSetter(nulls = Nulls.AS_EMPTY) Optional<@Pattern(regexp = "[0-9]{11}", message = "{validation.cpf}") String> cpf,
-    @JsonProperty(required = true) @NotBlank @Size(min = 12, max = 72, message = "{validation.password.size}") String password
+    @JsonProperty(required = true) @NotBlank @Size(min = 10, max = 72, message = "{validation.password.size}") String password
 ) {
     public User.Profile toProfile() {
         return new User.Profile(email, displayName, phone, cpf, true);

@@ -1,4 +1,11 @@
 export const design = {
+  school: {
+    ink: '#142959', blue: '#1499e2', navy: '#1962a2', pink: '#ed4593', action: '#b32365',
+    violet: '#8455e7', green: '#05ad85', orange: '#f78425', surface: '#fcfbff',
+    peach: '#fff0fa', lilac: '#e8defb', sky: '#dce9fc', background: '#f4f2fc',
+    gradient: ['#fcf4fc', '#f5f7ff', '#eaf4ff'],
+    banner: ['#ffedf9', '#ebeefc', '#ffdef1'],
+  },
   color: {
     background: '#f7f8ff', surface: '#ffffff', ink: '#17234b', muted: '#4d5a78',
     line: '#dfe4f4', primary: '#245da3', primaryHover: '#194a84', tint: '#e6f3ff',

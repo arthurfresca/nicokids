@@ -144,4 +144,5 @@
   <text class="body" x="38" y="1534">Problem details default to Brazilian Portuguese. Send Accept-Language: en for English.</text>
   <text class="mono" x="38" y="1570">PUT /v1/schools/{schoolId}/activation · 200 · Confirm payment and activate</text>
   <text class="mono" x="38" y="1602">POST /v1/session/temporary-password · 200 · Replace temporary credential before sign-in</text>
+  <text class="body" x="38" y="1626">New passwords require at least 10 characters and support up to 72 UTF-8 bytes.</text>
 </svg>

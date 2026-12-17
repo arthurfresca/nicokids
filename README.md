@@ -35,7 +35,7 @@ Open the school app at <http://localhost:3000> and the platform admin at <http:/
 
 ## Platform admin and School Core API
 
-Set `CORE_BOOTSTRAP_EMAIL` and `CORE_BOOTSTRAP_PASSWORD` in your PowerShell session or local `.env` before starting Compose. Use a unique password of at least 12 characters and at most 72 UTF-8 bytes. On a fresh database School Core creates the first platform admin once. You can remove the bootstrap variables after that account is created. Start only School Core, its database, and the React admin with `docker compose up --build -d school-core platform-admin`. Open <http://localhost:3001> to sign in.
+Set `CORE_BOOTSTRAP_EMAIL` and `CORE_BOOTSTRAP_PASSWORD` in your PowerShell session or local `.env` before starting Compose. Use a unique password of at least 10 characters and at most 72 UTF-8 bytes. On a fresh database School Core creates the first platform admin once. You can remove the bootstrap variables after that account is created. Start only School Core, its database, and the React admin with `docker compose up --build -d school-core platform-admin`. Open <http://localhost:3001> to sign in.
 
 The admin proxy exposes the same REST API used by the React app at `http://localhost:3001/api/school-core/v1`. Sign in with `POST /session` and a JSON body containing `email` and `password`. Send the returned token as `Authorization: Bearer <token>`. Use `GET /session` to inspect the signed-in account and `DELETE /session` to revoke the token.
 

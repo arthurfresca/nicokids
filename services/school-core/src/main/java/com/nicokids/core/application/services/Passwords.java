@@ -11,7 +11,7 @@ final class Passwords {
     }
 
     static void requireValid(String password) {
-        if (password == null || password.isBlank() || password.length() < 12 || !supportedByBcrypt(password)) {
+        if (password == null || password.isBlank() || password.length() < 10 || !supportedByBcrypt(password)) {
             throw CoreFailure.invalid("password.policy");
         }
     }

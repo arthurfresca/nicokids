@@ -1,18 +1,25 @@
-import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text,
+import { createContext, useContext, useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
+import { ActivityIndicator, FlatList, Image, Keyboard, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text,
   TextInput, View, useWindowDimensions, type TextInputProps } from 'react-native';
 import { ApiError, fieldOptions, initialValues, validate, type Field, type Values } from '@nicokids/api-client';
 import { SvgXml } from 'react-native-svg';
 import { DateField } from './date-field';
-import BookOpen from 'lucide-react-native/icons/book-open';
 import Eye from 'lucide-react-native/icons/eye';
 import EyeOff from 'lucide-react-native/icons/eye-off';
-import { design, initials, languageFlags, roleMessage, type Language, type MessageKey, type Translate } from '@nicokids/ui';
+import Check from 'lucide-react-native/icons/check';
+import ChevronDown from 'lucide-react-native/icons/chevron-down';
+import { brand, design, initials, languageFlags, roleMessage, type Language, type MessageKey, type Translate } from '@nicokids/ui';
 
-const c = design.color;
-export function BrandMark() {
-  return <View style={{ width: 36, height: 36, borderRadius: 12, backgroundColor: c.sky, alignItems: 'center', justifyContent: 'center' }}>
-    <BookOpen size={21} color={c.skyInk} />
+const c = {
+  ...design.color,
+  background: design.school.background, surface: design.school.surface, ink: design.school.ink,
+  primary: design.school.navy, tint: design.school.sky, sky: design.school.sky,
+};
+export function SchoolBrand({ t }: { t: Translate }) {
+  return <View style={{ alignItems: 'center', flexShrink: 1 }}>
+    <Image source={require('./direction-icons/dashboard-logo.png')} accessibilityLabel={brand}
+      style={{ width: 200, height: 39, maxWidth: '100%' }} resizeMode="contain" />
+    <Text style={ui.tagline}>{t('dashboardTagline')}</Text>
   </View>;
 }
 export function LanguageButton({ locale, changeLanguage }: { locale: Language; changeLanguage: () => void }) {
@@ -26,6 +33,8 @@ export const ui = StyleSheet.create({
   text: { color: c.ink, fontSize: design.font.body }, muted: { color: c.muted, fontSize: design.font.body },
   label: { color: c.ink, fontWeight: '600' },
   title: { color: c.ink, fontSize: 28, fontWeight: '700', letterSpacing: -.8 },
+  tagline: { color: c.ink, fontSize: 12, fontWeight: '600', marginTop: -3, textAlign: 'center' },
+  pageHeading: { padding: 18, gap: 4, backgroundColor: design.school.peach, borderRadius: design.radius.panel },
   section: { color: c.ink, fontSize: 18, fontWeight: '700' },
   field: { borderRadius: design.radius.field, borderWidth: 1, borderColor: c.line, color: c.ink, backgroundColor: c.surface, paddingHorizontal: 12, minHeight: design.size.control, fontSize: 16 },
   invalid: { color: c.danger },
@@ -41,7 +50,7 @@ export function Button({ label, onPress, disabled, variant = 'primary', selected
   label: string; onPress: () => void; disabled?: boolean; variant?: 'primary' | 'line' | 'danger' | 'rail'; selected?: boolean; icon?: ReactNode;
 }) {
   const fill = variant === 'line' ? c.surface : variant === 'danger' ? c.danger : variant === 'rail'
-    ? (selected ? c.railSelected : c.rail) : c.primary;
+    ? (selected ? c.railSelected : c.rail) : design.school.action;
   const foreground = variant === 'rail' ? c.railText : variant === 'line' ? c.ink : c.white;
   return <Pressable accessibilityRole="button" accessibilityState={{ disabled, selected }} disabled={disabled} onPress={onPress}
     style={({ pressed }) => [ui.button, { backgroundColor: fill, borderColor: variant === 'line' ? c.line : fill, opacity: disabled ? .55 : pressed ? .8 : 1 }]}>
@@ -76,21 +85,47 @@ export function RecordSkeleton({ label }: { label: string }) {
 export function Input(props: TextInputProps) {
   return <TextInput placeholderTextColor={c.muted} {...props} style={[ui.field, props.style]} />;
 }
-export function Dialog({ title, t, children, close }: { title: string; t: Translate; children: ReactNode; close: () => void }) {
+type FieldPanel = { title: string; content: ReactNode };
+const FieldPanelContext = createContext<((panel: FieldPanel | null) => void) | null>(null);
+
+export function useFieldDialog(t: Translate) {
+  const showInParent = useContext(FieldPanelContext);
+  const [panel, setPanel] = useState<FieldPanel | null>(null);
+  const show = showInParent ?? setPanel;
+  const close = () => show(null);
+  return {
+    open: (title: string, content: (close: () => void) => ReactNode) => {
+      Keyboard.dismiss();
+      show({ title, content: content(close) });
+    },
+    dialog: panel && <Dialog title={panel.title} t={t} close={close} scroll={false}>{panel.content}</Dialog>,
+  };
+}
+
+export function Dialog({ title, t, children, close, scroll = true }: {
+  title: string; t: Translate; children: ReactNode; close: () => void; scroll?: boolean;
+}) {
+  const [panel, setPanel] = useState<FieldPanel | null>(null);
+  const dismiss = panel ? () => setPanel(null) : close;
   useEffect(() => {
     if (Platform.OS !== 'web') return;
-    const dismiss = (event: KeyboardEvent) => { if (event.key === 'Escape') close(); };
-    window.addEventListener('keydown', dismiss);
-    return () => window.removeEventListener('keydown', dismiss);
-  }, [close]);
-  return <Modal transparent animationType="none" visible onRequestClose={close}>
+    const onEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') dismiss(); };
+    window.addEventListener('keydown', onEscape);
+    return () => window.removeEventListener('keydown', onEscape);
+  }, [dismiss]);
+  return <Modal transparent animationType="none" visible onRequestClose={dismiss}>
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       style={{ flex: 1, backgroundColor: '#182b2277', justifyContent: 'center', padding: 16 }}>
       <View accessibilityViewIsModal style={[ui.surface, { width: '100%', maxWidth: 550, maxHeight: '90%', alignSelf: 'center' }]}>
         <View style={[ui.row, { justifyContent: 'space-between' }]}>
-          <Text accessibilityRole="header" style={ui.section}>{title}</Text><Button label={t('close')} variant="line" onPress={close} />
+          <Text accessibilityRole="header" style={ui.section}>{panel?.title ?? title}</Text>
+          <Button label={t(panel ? 'back' : 'close')} variant="line" onPress={dismiss} />
         </View>
-        <ScrollView keyboardShouldPersistTaps="handled">{children}</ScrollView>
+        <FieldPanelContext.Provider value={setPanel}>
+          {scroll ? <ScrollView style={panel ? { display: 'none' } : undefined} keyboardShouldPersistTaps="handled">{children}</ScrollView>
+            : children}
+          {panel?.content}
+        </FieldPanelContext.Provider>
       </View>
     </KeyboardAvoidingView>
   </Modal>;
@@ -178,40 +213,50 @@ export function Form({ fields, initial, t, submit, label = 'save', locale = 'pt-
   </View>;
 }
 
+type Choice = { value: string; label: string };
+
 function ChoiceField({ name, value, options, disabled, t, onChange }: {
-  name: string; value: string; options: readonly { value: string; label: string }[]; disabled: boolean;
+  name: string; value: string; options: readonly Choice[]; disabled: boolean;
   t: Translate; onChange: (value: string) => void;
 }) {
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState('');
-  const [limit, setLimit] = useState(40);
-  const fold = (text: string) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase();
-  const search = fold(query.trim());
-  const filtered = options.filter(option => fold(option.label).includes(search));
+  const { open, dialog } = useFieldDialog(t);
   const placeholder = name === 'stateCode' ? 'selectState' : name === 'cityCode'
     ? (options.length ? 'selectCity' : 'selectStateFirst') : 'select';
   const selected = options.find(option => option.value === value)?.label;
   const label = selected ?? t(placeholder);
   return <View style={{ gap: 8 }}>
     <Pressable accessibilityRole="button" accessibilityLabel={label + ' ▾'}
-      accessibilityState={{ expanded: open, disabled: disabled || !options.length }}
-      disabled={disabled || !options.length} onPress={() => { setQuery(''); setLimit(40); setOpen(!open); }}
+      accessibilityState={{ disabled: disabled || !options.length }}
+      disabled={disabled || !options.length} onPress={() => open(t(name as MessageKey), close =>
+        <ChoiceOptions value={value} options={options} t={t} select={next => { onChange(next); close(); }} />)}
       style={({ pressed }) => [ui.field, { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
         gap: 8, opacity: pressed || disabled ? .7 : 1, backgroundColor: options.length ? c.surface : c.background }]}>
       <Text style={[selected ? ui.text : ui.muted, { flex: 1 }]}>{label}</Text>
-      <Text style={ui.muted}>▾</Text>
+      <ChevronDown color={c.muted} size={18} />
     </Pressable>
-    {open && <>
-      {options.length > 6 && <Input accessibilityLabel={t('search')} placeholder={t('search')} value={query}
-        onChangeText={text => { setQuery(text); setLimit(40); }} />}
-      {!filtered.length && <Notice text={t('emptySearch')} />}
-      <ScrollView nestedScrollEnabled style={{ maxHeight: 220 }} keyboardShouldPersistTaps="handled">
-        <View style={{ gap: 5 }}>{filtered.slice(0, limit).map(option => <Button key={option.value} label={option.label}
-          selected={option.value === value} disabled={disabled} variant={option.value === value ? 'primary' : 'line'}
-          onPress={() => { onChange(option.value); setOpen(false); }} />)}
-          {filtered.length > limit && <Button label={t('showMoreOptions')} variant="line" onPress={() => setLimit(count => count + 40)} />}
-        </View>
-      </ScrollView>
-    </>}
+    {dialog}
+  </View>;
+}
+
+function ChoiceOptions({ value, options, t, select }: {
+  value: string; options: readonly Choice[]; t: Translate; select: (value: string) => void;
+}) {
+  const [query, setQuery] = useState('');
+  const fold = (text: string) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase();
+  const search = fold(query.trim());
+  const filtered = search ? options.filter(option => fold(option.label).includes(search)) : options;
+  return <View style={{ gap: 8, flexShrink: 1 }}>
+    {options.length > 6 && <Input accessibilityLabel={t('search')} placeholder={t('search')} value={query}
+      autoCorrect={false} onChangeText={setQuery} />}
+    <FlatList data={filtered} keyExtractor={option => option.value} keyboardShouldPersistTaps="handled"
+      style={{ maxHeight: 340 }} ListEmptyComponent={<Notice text={t('emptySearch')} />}
+      renderItem={({ item }) => <Pressable accessibilityRole="button" accessibilityState={{ selected: item.value === value }}
+        onPress={() => select(item.value)}
+        style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48, padding: 12,
+          borderBottomWidth: 1, borderBottomColor: c.line,
+          backgroundColor: pressed || item.value === value ? c.tint : c.surface })}>
+        <Text style={[ui.text, { flex: 1 }]}>{item.label}</Text>
+        {item.value === value && <Check color={c.primary} size={18} />}
+      </Pressable>} />
   </View>;
 }
