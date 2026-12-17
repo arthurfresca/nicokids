@@ -22,6 +22,16 @@ Install frontend dependencies with `npm ci` using Node.js 22.13 or later. Run `n
 
 ## Run the web stack
 
+### Public landing page
+
+The Portuguese marketing site lives in `apps/landing` and runs as plain HTML, CSS, and JavaScript. From the repository root, run `npx --yes http-server apps/landing -a 127.0.0.1 -p 3010` to preview it at <http://localhost:3010>.
+
+Set the official contact address in `apps/landing/site-config.js` to enable the email draft link. In its default configuration the form prepares and copies a draft locally. The demo uses fictional data.
+
+In the GitHub repository, open **Settings → Pages** and choose **GitHub Actions** as the publishing source. The **Publish NicoKids landing page** workflow runs after changes to the landing page or its workflow reach `main`. It can also be run manually from the Actions tab on `main`. The workflow publishes only `apps/landing` and reports the deployed URL.
+
+### Local services
+
 Start Docker Desktop in Linux container mode. From the repository root:
 
 ```powershell

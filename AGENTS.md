@@ -77,6 +77,7 @@ The backend uses Java 21, Maven, and Spring Boot 3.5.8 under the `com.nicokids` 
 | `services/digital-agenda` | Attendance and daily childcare records | Health endpoint and API documentation |
 | `apps/platform-admin` | Platform team console | React 19 and TypeScript with Vite. Local sign-in and School Core management |
 | `apps/school` | School staff and family experience | Expo 54, Expo Router, React Native, and React Native Web shell for web, Android, and iOS |
+| `apps/landing` | Public NicoKids landing page | Buildless HTML, CSS, and JavaScript deployed to GitHub Pages by `.github/workflows/landing-pages.yml` |
 | `packages/ui` | Shared brand, design tokens, and reusable UI | TypeScript workspace package |
 | `packages/api-client` | Shared frontend API client | TypeScript workspace package |
 
